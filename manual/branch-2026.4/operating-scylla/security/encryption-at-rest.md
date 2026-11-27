@@ -8,8 +8,8 @@ meet regulatory requirements. In particular, it provides an additional level of
 protection for your data persisted in storage or its backups.
 
 When ScyllaDB’s Encryption at Rest is used together with Encryption in Transit
-([Node to Node](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/security/node-node-encryption.md) and
-[Client to Node](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/security/client-node-encryption.md)), you
+([Node to Node](https://docs.scylladb.com/manual/stable/operating-scylla/security/node-node-encryption.md) and
+[Client to Node](https://docs.scylladb.com/manual/stable/operating-scylla/security/client-node-encryption.md)), you
 benefit from end to end data encryption.
 
 ## About Encryption at Rest
@@ -35,7 +35,7 @@ same time.
 ### When is Data Encrypted?
 
 As SSTables are immutable, they are encrypted only once, as a result of memtable
-flush, compaction, or upgrade (with [Nodetool upgradesstables](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/upgradesstables.md)). Similarly, system
+flush, compaction, or upgrade (with [Nodetool upgradesstables](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/upgradesstables.md)). Similarly, system
 artifacts are encrypted when they are written. Encryption configuration takes
 effect at the time of write, and is persisted in the given SSTable’s metadata
 file (`Scylla.db`), or the given system artifact’s (e.g. commit log’s)
@@ -408,7 +408,7 @@ and [generating a key](https://learn.microsoft.com/en-us/azure/key-vault/keys/qu
 
 ## Set the KMIP Host
 
-If you are using [KMIP](https://docs.scylladb.com/manual/branch-2026.4/reference/glossary.md#term-Key-Management-Interoperability-Protocol-KMIP)
+If you are using [KMIP](https://docs.scylladb.com/manual/stable/reference/glossary.md#term-Key-Management-Interoperability-Protocol-KMIP)
 to encrypt tables or system information, add the KMIP server information to the
 `scylla.yaml` configuration file.
 
@@ -426,7 +426,7 @@ to encrypt tables or system information, add the KMIP server information to the
           password: <password> (optional)
           max_command_retries: <int> (optional; default 3)
           key_cache_expiry: <key cache expiry period>
-          key_cache_refresh: <key cache refresh/prune period>
+          key_cache_refresh: <key cache refresh period>
    #   <name>:
    ```
 
@@ -446,8 +446,8 @@ to encrypt tables or system information, add the KMIP server information to the
    * `username` - The KMIP server user name.
    * `password` - The KMIP server password.
    * `max_command_retries` - The number of attempts to connect to the KMIP server before trying the next host in the list.
-   * `key_cache_expiry` - Key cache expiry period, after which keys will be re-requested from server. Default is 30s.
-   * `key_cache_refresh` - Key cache refresh period - the frequency at which cache is checked for expired entries. Default is 100s.
+   * `key_cache_expiry` - Key cache expiry period - a cached key is removed if it has not been read, or has not been successfully reloaded, within this period. It is then re-requested from the key provider on next use. Default is 100s.
+   * `key_cache_refresh` - Key cache refresh period - a cached key is reloaded in the background between one and two refresh periods after it was loaded; should be less than half of `key_cache_expiry`. Default is 30s.
 
    Example:
    ```yaml
@@ -458,7 +458,7 @@ to encrypt tables or system information, add the KMIP server information to the
          keyfile: /etc/kmip/key.pem
    ```
 2. Save the file.
-3. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/drain.md).
+3. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/drain.md).
 4. Restart the scylla-server service.
 
    Supported OS
@@ -516,7 +516,7 @@ Before configuring AWS KMS integration, ensure you have:
           truststore: <truststore for SSL connection> (optional)
           priority_string: <KMS TLS priority string> (optional)
           key_cache_expiry: <key cache expiry period>
-          key_cache_refresh: <key cache refresh/prune period>
+          key_cache_refresh: <key cache refresh period>
    #   <name>:
    ```
 
@@ -538,8 +538,8 @@ Before configuring AWS KMS integration, ensure you have:
    * `keyfile` - The name of the key for the certificate. It is generated together with the certificate.
    * `truststore` - The location and key for the truststore to present to the KMS server.
    * `priority_string` - The KMS TLS priority string.
-   * `key_cache_expiry` - Key cache expiry period, after which keys will be re-requested from server. Default is 600s.
-   * `key_cache_refresh` - Key cache refresh period - the frequency at which cache is checked for expired entries. Default is 1200s.
+   * `key_cache_expiry` - Key cache expiry period - a cached key is removed if it has not been read, or has not been successfully reloaded, within this period. It is then re-requested from the key provider on next use. Default is 1200s.
+   * `key_cache_refresh` - Key cache refresh period - a cached key is reloaded in the background between one and two refresh periods after it was loaded; should be less than half of `key_cache_expiry`. Default is 300s.
 
    Examples:
 
@@ -603,7 +603,7 @@ Before configuring AWS KMS integration, ensure you have:
         environment variable.
       * If neither is defined, defaults to the `default` profile.
 2. Save the file.
-3. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/drain.md).
+3. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/drain.md).
 4. Restart the scylla-server service.
 
    Supported OS
@@ -656,7 +656,7 @@ Before configuring GCP KMS integration, ensure you have:
           truststore: <truststore for SSL connection> (optional)
           priority_string: <KMS TLS priority string> (optional)
           key_cache_expiry: <key cache expiry period>
-          key_cache_refresh: <key cache refresh/prune period>
+          key_cache_refresh: <key cache refresh period>
    #   <name>:
    ```
 
@@ -672,8 +672,8 @@ Before configuring GCP KMS integration, ensure you have:
    * `keyfile` - The name of the key for the certificate. It is generated together with the certificate.
    * `truststore` - The location and key for the truststore to present to the KMS server.
    * `priority_string` - The KMS TLS priority string.
-   * `key_cache_expiry` - Key cache expiry period, after which keys will be re-requested from server. Default is 600s.
-   * `key_cache_refresh` - Key cache refresh period - the frequency at which cache is checked for expired entries. Default is 1200s.
+   * `key_cache_expiry` - Key cache expiry period - a cached key is removed if it has not been read, or has not been successfully reloaded, within this period. It is then re-requested from the key provider on next use. Default is 1200s.
+   * `key_cache_refresh` - Key cache refresh period - a cached key is reloaded in the background between one and two refresh periods after it was loaded; should be less than half of `key_cache_expiry`. Default is 300s.
 
    Examples:
 
@@ -728,7 +728,7 @@ Before configuring GCP KMS integration, ensure you have:
       If running on GCE, it uses the metadata server to obtain credentials
       for the service account attached to the VM instance.
 2. Save the file.
-3. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/drain.md).
+3. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/drain.md).
 4. Restart the scylla-server service.
 
    Supported OS
@@ -782,7 +782,7 @@ but this is offered only for testing purposes.
          truststore: <PEM file with CA certificates for TLS> (optional)
          priority_string: <TLS priority string> (optional)
          key_cache_expiry: <key cache expiry period> (optional)
-         key_cache_refresh: <key cache refresh/prune period> (optional)
+         key_cache_refresh: <key cache refresh period> (optional)
    #   <name>:
    ```
 
@@ -795,8 +795,8 @@ but this is offered only for testing purposes.
    * `master_key` - The <vaultname>/<keyname> of your key. This parameter is required.
    * `truststore` - Path to a PEM file with CA certificates to validate the server’s TLS certificate.
    * `priority_string` - The TLS priority string for TLS handshakes.
-   * `key_cache_expiry` - Key cache expiry period, after which keys will be re-requested from Azure Key Vault. Default is 600s.
-   * `key_cache_refresh` - Key cache refresh period - the frequency at which the cache is checked for expired entries. Default is 1200s.
+   * `key_cache_expiry` - Key cache expiry period - a cached key is removed if it has not been read, or has not been successfully reloaded, within this period. It is then re-requested from the key provider on next use. Default is 1200s.
+   * `key_cache_refresh` - Key cache refresh period - a cached key is reloaded in the background between one and two refresh periods after it was loaded; should be less than half of `key_cache_expiry`. Default is 300s.
 
    Example:
 
@@ -844,7 +844,7 @@ but this is offered only for testing purposes.
       with an assigned managed identity, ScyllaDB will be querying the IMDS
       for access tokens.
 2. Save the file.
-3. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/drain.md)
+3. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/drain.md)
 4. Restart the scylla-server service.
 
 Supported OS
@@ -1092,7 +1092,7 @@ Azure Key Provider
      azure_host: my-azure1
    ```
 2. Save the file.
-3. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/drain.md).
+3. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/drain.md).
 4. Restart the scylla-server service.
 
    Supported OS
@@ -1146,7 +1146,7 @@ commands on each node:
    ```yaml
    allow_per_table_encryption: false
    ```
-2. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/drain.md).
+2. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/drain.md).
 3. Restart the scylla-server service.
 
    Supported OS
@@ -1244,7 +1244,7 @@ Azure Key Provider
 
 1. Create the keyspace if it doesn’t exist.
 2. Create the table using the following `CREATE TABLE` CQL statement, adding
-   any [additional options](https://docs.scylladb.com/manual/branch-2026.4/cql/ddl.md#create-table-statement).
+   any [additional options](https://docs.scylladb.com/manual/stable/cql/ddl.md#create-table-statement).
 
    Local Key Provider
    ```cql
@@ -1514,7 +1514,7 @@ ALTER TABLE myks.mytable (pk text primary key, c0 int) WITH
 #### NOTE
 Existing SSTables will remain unencrypted until the next compaction
 re-creates them using the new encryption configuration. To encrypt them
-immediately instead, run [nodetool upgradesstables](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/upgradesstables.md) **on each node**:
+immediately instead, run [nodetool upgradesstables](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/upgradesstables.md) **on each node**:
 
 ```none
 nodetool upgradesstables --include-all-sstables <keyspace> <table>
@@ -1587,7 +1587,7 @@ remain encrypted with the old key until the next compaction automatically
 re-encrypts them with the new key. In the meantime, ScyllaDB will still be
 able to read them as long as the old key remains available. If the old key is
 gone, the old data will be unreadable. If you don’t want to wait for
-compaction, run [nodetool upgradesstables](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/upgradesstables.md) **on each node**:
+compaction, run [nodetool upgradesstables](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/upgradesstables.md) **on each node**:
 
 ```none
 nodetool upgradesstables --include-all-sstables <keyspace> <table>
@@ -1621,7 +1621,7 @@ If you disable encryption, the SSTables that existed before this change will
 remain encrypted until the next compaction. In the meantime, ScyllaDB will
 still be able to read them as long as the key remains available. If the key
 is gone, the old data will be unreadable. If you don’t want to wait for
-compaction, run [nodetool upgradesstables](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/upgradesstables.md) **on each node**:
+compaction, run [nodetool upgradesstables](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/upgradesstables.md) **on each node**:
 
 ```none
 nodetool upgradesstables --include-all-sstables <keyspace> <table>
@@ -1863,7 +1863,7 @@ Azure Key Provider
      azure_host: my-azure1
    ```
 2. Save the file.
-3. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/drain.md).
+3. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/drain.md).
 4. Restart the scylla-server service.
 
    Supported OS
@@ -1915,7 +1915,7 @@ Local Key Provider
         key_provider: LocalFileSystemKeyProviderFactory
         secret_key_file: /etc/scylla/encryption_keys/secret_key_20250613
       ```
-   2. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/drain.md).
+   2. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/drain.md).
    3. Restart the scylla-server service to load the updated configuration.
 
       Supported OS
@@ -1963,7 +1963,7 @@ docker exec -it some-scylla supervisorctl restart scylla
      }
    ;
    ```
-2. Optionally, force the upgrade of all SSTables by running [nodetool upgradesstables](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/upgradesstables.md) on each node.
+2. Optionally, force the upgrade of all SSTables by running [nodetool upgradesstables](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/upgradesstables.md) on each node.
    This will re-encrypt old SSTables with the new key. If you do not run
    this command, old SSTables will remain encrypted with the old key until
    they are naturally compacted.
@@ -1998,11 +1998,13 @@ KMIP Key Provider
    encryption operations when refreshing its key cache. However, ScyllaDB
    will still be able to use this key to decrypt old data.
 3. Clear the old key from the key cache:
-   * You can choose to wait for the KMIP host’s `key_cache_expiry`
-     interval (default is 30 seconds), after which ScyllaDB will
-     automatically clear the key cache, or
+   * You can wait for the key cache to pick up the new key. Cached keys
+     are reloaded in the background between one and two
+     `key_cache_refresh` periods after they were loaded, so the new key
+     is picked up within about four times `key_cache_refresh` (2 minutes
+     with the default of 30s), or
    * You can clear the key cache of each node manually by draining the node
-     with [nodetool drain](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/drain.md)
+     with [nodetool drain](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/drain.md)
      and then restarting the scylla-server service:
 
      Supported OS
@@ -2031,7 +2033,7 @@ docker exec -it some-scylla supervisorctl restart scylla
 
 (without restarting *some-scylla* container)
 
-1. Optionally, force the upgrade of all SSTables by running [nodetool upgradesstables](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/upgradesstables.md) on each node.
+1. Optionally, force the upgrade of all SSTables by running [nodetool upgradesstables](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/upgradesstables.md) on each node.
    This will re-encrypt old SSTables with the new key. If you do not run
    this command, old SSTables will remain encrypted with the old key until
    they are naturally compacted.
@@ -2059,17 +2061,17 @@ decrypting old data.
 
 When a key is rotated, previously written out system artifacts and
 SSTables are not affected, meaning that they remain encrypted with the old
-key version. Additionally, for a few minutes after the rotation, ScyllaDB
-may be generating new system artifacts and SSTables with the old key
-version, due to cached data encryption keys created before the rotation
-(keys are cached for 10 minutes by default, depending on the
-`key_cache_expiry` option). Eventually, the cached data encryption keys
-will be evicted and the old SSTables will be re-encrypted with the new key
-version when they are naturally compacted. If you prefer not to wait for
-this process to complete on its own, you can run the following steps on
-each node:
+key version. Additionally, after the rotation, ScyllaDB may be generating
+new system artifacts and SSTables with the old key version, due to cached
+data encryption keys created before the rotation (cached keys are
+refreshed periodically, see `key_cache_refresh`). The cached data
+encryption keys are replaced on their next background reload (within
+about four times `key_cache_refresh`) and the old SSTables will be
+re-encrypted with the new key version when they are naturally compacted.
+If you prefer not to wait for this process to complete on its own, you can
+run the following steps on each node:
 
-1. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/drain.md).
+1. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/drain.md).
 2. Restart the scylla-server service to discard any cached data encryption
    keys wrapped with the old key version:
 
@@ -2099,7 +2101,7 @@ docker exec -it some-scylla supervisorctl restart scylla
 
 (without restarting *some-scylla* container)
 
-1. Force the upgrade of all SSTables with [nodetool upgradesstables](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/upgradesstables.md) to re-encrypt
+1. Force the upgrade of all SSTables with [nodetool upgradesstables](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/upgradesstables.md) to re-encrypt
    them with the new key version:
    ```none
    nodetool upgradesstables --include-all-sstables
@@ -2119,17 +2121,17 @@ when decrypting old data.
 
 When a key is rotated, previously written out system artifacts and
 SSTables are not affected, meaning that they remain encrypted with the old
-key version. Additionally, for a few minutes after the rotation, ScyllaDB
-may be generating new system artifacts and SSTables with the old key
-version, due to cached data encryption keys created before the rotation
-(keys are cached for 10 minutes by default, depending on the
-`key_cache_expiry` option). Eventually, the cached data encryption keys
-will be evicted and the old SSTables will be re-encrypted with the new key
-version when they are naturally compacted. If you prefer not to wait for
-this process to complete on its own, you can run the following steps on
-each node:
+key version. Additionally, after the rotation, ScyllaDB may be generating
+new system artifacts and SSTables with the old key version, due to cached
+data encryption keys created before the rotation (cached keys are
+refreshed periodically, see `key_cache_refresh`). The cached data
+encryption keys are replaced on their next background reload (within
+about four times `key_cache_refresh`) and the old SSTables will be
+re-encrypted with the new key version when they are naturally compacted.
+If you prefer not to wait for this process to complete on its own, you can
+run the following steps on each node:
 
-1. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/drain.md).
+1. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/drain.md).
 2. Restart the scylla-server service to discard any cached data encryption
    keys wrapped with the old key version:
 
@@ -2159,7 +2161,7 @@ docker exec -it some-scylla supervisorctl restart scylla
 
 (without restarting *some-scylla* container)
 
-1. Force the upgrade of all SSTables with [nodetool upgradesstables](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/upgradesstables.md) to re-encrypt
+1. Force the upgrade of all SSTables with [nodetool upgradesstables](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/upgradesstables.md) to re-encrypt
    them with the new key version:
    ```none
    nodetool upgradesstables --include-all-sstables
@@ -2181,17 +2183,17 @@ used for encryption.
 
 When a key is rotated, previously written out system artifacts and
 SSTables are not affected, meaning that they remain encrypted with the old
-key version. Additionally, for a few minutes after the rotation, ScyllaDB
-may be generating new system artifacts and SSTables with the old key
-version, due to cached data encryption keys created before the rotation
-(keys are cached for 10 minutes by default, depending on the
-`key_cache_expiry` option). Eventually, the cached data encryption keys
-will be evicted and the old SSTables will be re-encrypted with the new key
-version when they are naturally compacted. If you prefer not to wait for
-this process to complete on its own, you can run the following steps on
-each node:
+key version. Additionally, after the rotation, ScyllaDB may be generating
+new system artifacts and SSTables with the old key version, due to cached
+data encryption keys created before the rotation (cached keys are
+refreshed periodically, see `key_cache_refresh`). The cached data
+encryption keys are replaced on their next background reload (within
+about four times `key_cache_refresh`) and the old SSTables will be
+re-encrypted with the new key version when they are naturally compacted.
+If you prefer not to wait for this process to complete on its own, you can
+run the following steps on each node:
 
-1. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/drain.md).
+1. Drain the node with [nodetool drain](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/drain.md).
 2. Restart the scylla-server service to discard any cached data encryption
    keys wrapped with the old key version:
 
@@ -2221,7 +2223,7 @@ docker exec -it some-scylla supervisorctl restart scylla
 
 (without restarting *some-scylla* container)
 
-1. Force the upgrade of all SSTables with [nodetool upgradesstables](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/upgradesstables.md) to re-encrypt
+1. Force the upgrade of all SSTables with [nodetool upgradesstables](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/upgradesstables.md) to re-encrypt
    them with the new key version:
    ```none
    nodetool upgradesstables --include-all-sstables
@@ -2235,5 +2237,5 @@ data encrypted with that key will be unreadable.
 
 ## Additional Resources
 
-* [nodetool upgradesstables](https://docs.scylladb.com/manual/branch-2026.4/operating-scylla/nodetool-commands/upgradesstables.md)
-* [CREATE TABLE parameters](https://docs.scylladb.com/manual/branch-2026.4/cql/ddl.md#create-table-statement)
+* [nodetool upgradesstables](https://docs.scylladb.com/manual/stable/operating-scylla/nodetool-commands/upgradesstables.md)
+* [CREATE TABLE parameters](https://docs.scylladb.com/manual/stable/cql/ddl.md#create-table-statement)
