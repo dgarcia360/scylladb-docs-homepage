@@ -38,6 +38,13 @@ Debian/Ubuntu
    > sudo gpg --homedir /tmp --no-default-keyring --keyring /tmp/temp.gpg --export --armor c503c686b007f39e | sudo gpg --dearmor | sudo tee /etc/apt/keyrings/scylladb.gpg > /dev/null
    > ```
 
+   > The `gpg` command starts the `dirmngr` process, which keeps running in the background.
+   > Stop the process, as it is no longer needed:
+   > ```console
+   > sudo pkill dirmngr
+   > ```
+
+   > Add the ScyllaDB APT repository:
    > ```console
    > sudo wget -O /etc/apt/sources.list.d/scylla.list https://downloads.scylladb.com/deb/debian/scylla-2026.4.list
    > ```

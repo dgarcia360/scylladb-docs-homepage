@@ -124,7 +124,7 @@ See the full code example [here](https://github.com/scylladb/scylla-code-samples
 1. On each Apache Cassandra node, take a snapshot for every keyspace using the [nodetool snapshot](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/snapshot.md) command. This will flush all SSTables to disk and generate a `snapshots` folder with an epoch timestamp for each underlying table in that keyspace.
 
    Folder path post snapshot: `/var/lib/cassandra/data/keyspace/table-[uuid]/snapshots/[epoch_timestamp]/`
-2. We strongly advise against running the sstableloader tool directly on the ScyllaDB cluster, as it will consume resources from ScyllaDB. Instead you should run the sstableloader from intermediate node/s. To do that, you need to install the `scylla-tools-core` package (it includes the sstableloader tool).
+2. We strongly advise against running the sstableloader tool directly on the ScyllaDB cluster, as it will consume resources from ScyllaDB. Instead you should run the sstableloader from intermediate node/s.
 
    You need to make sure you have connectivity to both the Apache Cassandra and ScyllaDB clusters. There are two ways to do that; both require having a file system in place (RAID is optional):
    - Option 1 (recommended): copy the SSTable files from the Apache Cassandra cluster to a local folder on the intermediate node.

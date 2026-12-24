@@ -1,8 +1,13 @@
 # Configure ScyllaDB
 
-System configuration steps are performed automatically by the ScyllaDB RPM and deb packages. For information on getting started with ScyllaDB, see [Getting Started](https://docs.scylladb.com/manual/master/getting-started/index.md).
+After you install ScyllaDB from the RPM or DEB packages, you must run the `scylla_setup` script.
+The script performs the system configuration steps described on this page.
 
-All ScyllaDB AMIs and Docker images are pre-configured by a script with the following steps. This document is provided as a reference.
+ScyllaDB cloud images (such as AMIs) run these steps automatically, but only for the recommended instance types.
+If you use another instance type, run `scylla_setup` yourself.
+In ScyllaDB Operator deployments, you don’t run `scylla_setup`.
+The ScyllaDB Docker image runs a subset of the steps, and node-level configuration is handled by ScyllaDB Operator.
+See the [ScyllaDB Operator documentation](https://operator.docs.scylladb.com/) for details.
 
 <a id="system-configuration-files-and-scripts"></a>
 
@@ -102,7 +107,7 @@ On the ScyllaDB AMI, the RAID configuration is handled automatically in the `/us
 
 ## CPU Pinning
 
-When installing ScyllaDB, it is highly recommended to use the [scylla_setup](https://docs.scylladb.com/manual/master/getting-started/system-configuration.md) script.
+After you install ScyllaDB, run the [scylla_setup](#system-configuration-scripts) script.
 ScyllaDB should not share CPUs with any CPU consuming process. In addition, when running ScyllaDB on AWS, we recommend pinning all NIC IRQs to CPU0 (due to the same reason). As a result, ScyllaDB should be prevented from running on CPU0 and its hyper-threading siblings. To verify that ScyllaDB is pinning CPU0, use the command below:
 If the node has four or fewer CPUs, don’t use this option.
 

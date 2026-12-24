@@ -503,16 +503,6 @@ through CQL and are automatically applied by all nodes in the cluster. See
 > * **Default value:** `true`
 > * Liveness: `False`
 
-<a id="confprop-commitlog-use-fragmented-entries"></a>
-
-### commitlog_use_fragmented_entries
-
-> Whether or not to allow commitlog entries to fragment across segments, allowing for larger entry sizes.
-
-> * **Type:** `bool`
-> * **Default value:** `true`
-> * Liveness: `False`
-
 <a id="confprop-strongly-consistent-tables-start-on-damaged-commitlog"></a>
 
 ### strongly_consistent_tables_start_on_damaged_commitlog
@@ -1579,7 +1569,7 @@ through CQL and are automatically applied by all nodes in the cluster. See
 
 ### enable_in_memory_data_store
 
-> Enable in memory mode (system tables are always persisted).
+> Enable in memory mode (system tables and strongly consistent keyspaces are always persisted).
 
 > * **Type:** `bool`
 > * **Default value:** `false`
@@ -1599,7 +1589,7 @@ through CQL and are automatically applied by all nodes in the cluster. See
 
 ### enable_commitlog
 
-> Enable commitlog.
+> Enable commitlog. Strongly consistent keyspaces always use the commitlog.
 
 > * **Type:** `bool`
 > * **Default value:** `true`

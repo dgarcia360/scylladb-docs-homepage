@@ -1,6 +1,7 @@
 # ScyllaDB Manual
 
-> ScyllaDB Manual  documentation
+> ScyllaDB Manual documentation
+> Index of all ScyllaDB documentation projects, including drivers, tools, and tutorials: https://docs.scylladb.com/llms.txt
 
 
 2026, ScyllaDB. All rights reserved.

@@ -161,21 +161,24 @@ This document highlights ScyllaDB’s key data modeling features.
 The Apache Cassandra Query Language (CQL) is the primary language for communicating with the ScyllaDB database.
 It allows you to create keyspaces and tables, insert and query tables, and more.
 
-> * [Reserved CQL Keywords and Types (Appendices)](https://docs.scylladb.com/manual/master/cql/appendices.md)
-> * [Compaction](https://docs.scylladb.com/manual/master/cql/compaction.md)
-> * [Consistency Levels](https://docs.scylladb.com/manual/master/cql/consistency.md)
-> * [Consistency Levels Calculator](https://docs.scylladb.com/manual/master/cql/consistency-calculator.md)
 > * [Data Definition](https://docs.scylladb.com/manual/master/cql/ddl.md)
 > * [Data Manipulation](https://docs.scylladb.com/manual/master/cql/dml.md)
 > * [Data Types](https://docs.scylladb.com/manual/master/cql/types.md)
-> * [Definitions](https://docs.scylladb.com/manual/master/cql/definitions.md)
-> * [Global Secondary Indexes](https://docs.scylladb.com/manual/master/cql/secondary-indexes.md)
-> * [CQL Guardrails](https://docs.scylladb.com/manual/master/cql/guardrails.md)
-> * [Expiring Data with Time to Live (TTL)](https://docs.scylladb.com/manual/master/cql/time-to-live.md)
-> * [Functions](https://docs.scylladb.com/manual/master/cql/functions.md)
-> * [JSON Support](https://docs.scylladb.com/manual/master/cql/json.md)
 > * [Materialized Views](https://docs.scylladb.com/manual/master/cql/mv.md)
+> * [Global Secondary Indexes](https://docs.scylladb.com/manual/master/cql/secondary-indexes.md)
+> * [Expiring Data with Time to Live (TTL)](https://docs.scylladb.com/manual/master/cql/time-to-live.md)
+> * [Consistency Levels](https://docs.scylladb.com/manual/master/cql/consistency.md)
+> * [Consistency Levels Calculator](https://docs.scylladb.com/manual/master/cql/consistency-calculator.md)
+> * [Compaction](https://docs.scylladb.com/manual/master/cql/compaction.md)
+> * [Functions](https://docs.scylladb.com/manual/master/cql/functions.md)
+> * [Wasm Support for User-Defined Functions](https://docs.scylladb.com/manual/master/cql/wasm.md)
+> * [JSON Support](https://docs.scylladb.com/manual/master/cql/json.md)
+> * [DESCRIBE SCHEMA](https://docs.scylladb.com/manual/master/cql/describe-schema.md)
 > * [Configuring a Cluster with CQL](https://docs.scylladb.com/manual/master/cql/cluster-config.md)
+> * [Service Levels](https://docs.scylladb.com/manual/master/cql/service-levels.md)
+> * [CQL Guardrails](https://docs.scylladb.com/manual/master/cql/guardrails.md)
+> * [Definitions](https://docs.scylladb.com/manual/master/cql/definitions.md)
+> * [Reserved CQL Keywords and Types (Appendices)](https://docs.scylladb.com/manual/master/cql/appendices.md)
 
 ## ScyllaDB CQL Extensions - CQL Extensions Provided by ScyllaDB
 
@@ -2135,8 +2138,13 @@ the following environment variables:
 > - `AWS_SESSION_TOKEN`
 
 The ScyllaDB S3 client resolves credentials in this order: environment
-variables, the EC2 Instance Metadata Service, and finally the AWS Security
-Token Service (STS). STS additionally requires `iam_role_arn` to be set.
+variables, then the EC2 Instance Metadata Service. When `iam_role_arn` is
+set, the client uses those credentials only to call the AWS Security Token
+Service (STS) `AssumeRole` for that role, and accesses S3 with the
+temporary credentials of the role. The trust policy of the role must allow
+the identity behind those credentials to assume it: if `AssumeRole` fails,
+the client does not fall back to the node’s own credentials, and S3 requests
+fail.
 
 `iam_role_arn` must be the ARN of the IAM **role** to assume
 (`arn:aws:iam::<account>:role/<name>`) - not the ARN of the instance profile
@@ -3705,7 +3713,6 @@ role_options: `role_option` ( AND `role_option` )*
 role_option: PASSWORD '=' `string`
            :| LOGIN '=' `boolean`
            :| SUPERUSER '=' `boolean`
-           :| OPTIONS '=' `map_literal`
 ```
 
 For instance:
@@ -3714,7 +3721,6 @@ For instance:
 CREATE ROLE new_role;
 CREATE ROLE alice WITH PASSWORD = 'password_a' AND LOGIN = true;
 CREATE ROLE bob WITH PASSWORD = 'password_b' AND LOGIN = true AND SUPERUSER = true;
-CREATE ROLE carlos WITH OPTIONS = { 'custom_option1' : 'option1_value', 'custom_option2' : 99 };
 ```
 
 #### WARNING
@@ -3768,7 +3774,6 @@ create_role_statement: CREATE ROLE [ IF NOT EXISTS ] `role_name`
 hashed_password: `string`
 role_option: LOGIN '=' `boolean`
            :| SUPERUSER '=' `boolean`
-           :| OPTIONS '=' `map_literal`
 ```
 
 When that statement is executed, ScyllaDB will not hash the provided hashed password; it will be inserted into
@@ -5017,6 +5022,27 @@ The REST API equivalents, `POST /storage_service/tablets/snapshots` and `POST /s
 same selection as a `tables` list in the JSON request body, with one `{"keyspace": ..., "table": ...}` entry per table
 (`table` omitted to select a whole keyspace).
 
+**Listing cluster backups**
+
+To find the backups stored at one or more locations, send `POST /storage_service/tablets/backup/list` to any node.
+The request body is the array of locations, each with `endpoint`, `bucket` and optionally `prefix` (a `datacenter`
+member, as in a backup request, is ignored), or an object that holds this array as `locations` and, optionally, a
+`tables` list as for the backup. The `snapshot`, `keyspace` and `table` query parameters narrow the listing;
+without them, every backup at the locations is listed:
+
+```shell
+curl -X POST "http://localhost:10000/storage_service/tablets/backup/list?snapshot=mysnapshot&keyspace=mykeyspace" \
+  -H "Content-Type: application/json" \
+  -d '[{"endpoint": "s3.us-east-2.amazonaws.com", "bucket": "bucket-foo", "prefix": "backups/mysnapshot"}]'
+```
+
+The response has one entry per location. Each entry lists the manifests found there, one per table and snapshot, with
+the snapshot name, the table, its size in bytes, the number of SSTables and nodes, and the datacenters the data came from.
+The size counts the Data and Index components of the SSTables, as the manifest records them. A manifest written by a
+version that did not record these sizes lists a size of 0.
+The node that handles the request reads every location itself, so its endpoint configuration must give it access to all
+of them. A backup that is still running shows only the tables uploaded so far.
+
 To restore, see [Restore a cluster backup](https://docs.scylladb.com/manual/master/operating-scylla/procedures/backup-restore/restore.md#restore-cluster-backup).
 
 ### Per-node backup
@@ -5301,7 +5327,9 @@ For example, with ScyllaDB Manager you can control the intensity of a repair, in
 
 Before running ScyllaDB, it is critical that the scylla_setup script has been executed.
 ScyllaDB doesn’t require manual optimization &emdash; it is the task of the scylla_setup script to determine the optimal configuration.
-But, if `scylla_setup` has not run, the system won’t be configured optimally. Refer to the [System Configuration](https://docs.scylladb.com/manual/master/getting-started/system-configuration.md) guide for details.
+But, if `scylla_setup` has not run, the system won’t be configured optimally.
+ScyllaDB cloud images run the script automatically only for the recommended instance types. For other instance types, run it yourself.
+Refer to the [System Configuration](https://docs.scylladb.com/manual/master/getting-started/system-configuration.md) guide for details.
 
 ## Benchmarking Best Practices
 
@@ -6402,7 +6430,7 @@ See the full code example [here](https://github.com/scylladb/scylla-code-samples
 1. On each Apache Cassandra node, take a snapshot for every keyspace using the [nodetool snapshot](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/snapshot.md) command. This will flush all SSTables to disk and generate a `snapshots` folder with an epoch timestamp for each underlying table in that keyspace.
 
    Folder path post snapshot: `/var/lib/cassandra/data/keyspace/table-[uuid]/snapshots/[epoch_timestamp]/`
-2. We strongly advise against running the sstableloader tool directly on the ScyllaDB cluster, as it will consume resources from ScyllaDB. Instead you should run the sstableloader from intermediate node/s. To do that, you need to install the `scylla-tools-core` package (it includes the sstableloader tool).
+2. We strongly advise against running the sstableloader tool directly on the ScyllaDB cluster, as it will consume resources from ScyllaDB. Instead you should run the sstableloader from intermediate node/s.
 
    You need to make sure you have connectivity to both the Apache Cassandra and ScyllaDB clusters. There are two ways to do that; both require having a file system in place (RAID is optional):
    - Option 1 (recommended): copy the SSTable files from the Apache Cassandra cluster to a local folder on the intermediate node.
@@ -12484,10 +12512,8 @@ they should be easy to detect. Here is a list of these unimplemented features:
   internal cache is already rather advanced and there is no need to place
   another cache in front of the it. We wrote more about this here:
   [https://www.scylladb.com/2017/07/31/database-caches-not-good/](https://www.scylladb.com/2017/07/31/database-caches-not-good/)
-* The DescribeTable is missing some information about size estimates
-  (IndexSizeBytes and ItemCount - TableSizeBytes is available), and also
-  part of the information about indexes enabled on the table.
-  [https://github.com/scylladb/scylla/issues/5320](https://github.com/scylladb/scylla/issues/5320)
+* The DescribeTable response is missing some information about size estimates
+  (IndexSizeBytes and ItemCount - TableSizeBytes is available).
   [https://github.com/scylladb/scylla/issues/7550](https://github.com/scylladb/scylla/issues/7550)
 * The PartiQL syntax (SQL-like SELECT/UPDATE/INSERT/DELETE expressions)
   and the operations ExecuteStatement, BatchExecuteStatement and
@@ -13231,16 +13257,6 @@ through CQL and are automatically applied by all nodes in the cluster. See
 ### commitlog_use_o_dsync
 
 > Whether or not to use O_DSYNC mode for commitlog segments IO. Can improve commitlog latency on some file systems.
-
-> * **Type:** `bool`
-> * **Default value:** `true`
-> * Liveness: `False`
-
-<a id="confprop-commitlog-use-fragmented-entries"></a>
-
-### commitlog_use_fragmented_entries
-
-> Whether or not to allow commitlog entries to fragment across segments, allowing for larger entry sizes.
 
 > * **Type:** `bool`
 > * **Default value:** `true`
@@ -14312,7 +14328,7 @@ through CQL and are automatically applied by all nodes in the cluster. See
 
 ### enable_in_memory_data_store
 
-> Enable in memory mode (system tables are always persisted).
+> Enable in memory mode (system tables and strongly consistent keyspaces are always persisted).
 
 > * **Type:** `bool`
 > * **Default value:** `false`
@@ -14332,7 +14348,7 @@ through CQL and are automatically applied by all nodes in the cluster. See
 
 ### enable_commitlog
 
-> Enable commitlog.
+> Enable commitlog. Strongly consistent keyspaces always use the commitlog.
 
 > * **Type:** `bool`
 > * **Default value:** `true`
@@ -17932,8 +17948,8 @@ improve the capabilities of cqlsh.
 ### pytz
 
 By default, cqlsh displays all timestamps with a UTC timezone.  To support display of timestamps with another timezone,
-the [pytz](http://pytz.sourceforge.net/) library must be installed.  See the `timezone` option in [cqlshrc]() for
-specifying a timezone to use.
+the [pytz](http://pytz.sourceforge.net/) library must be installed.  To specify the timezone to use, set the `timezone`
+option in the `[ui]` section of the [cqlshrc]() file.
 
 ### cython
 
@@ -17944,10 +17960,7 @@ compile the python modules that are central to the performance of `COPY`.
 
 The `cqlshrc` file holds configuration options for cqlsh.  By default, this is in the user’s home directory:
 
-`~/.cassandra/cqlsh`, but a custom location can be specified with the `--cqlshrc` option.
-
-Example config values and documentation can be found in the `conf/cqlshrc.sample` file of a tarball installation.  You
-can also view the latest version of [cqlshrc online](https://github.com/scylladb/scylla-cqlsh/blob/master/conf/cqlshrc.sample).
+`~/.cassandra/cqlshrc`, but a custom location can be specified with the `--cqlshrc` option.
 
 ## Command Line Options
 
@@ -20538,18 +20551,19 @@ Note that sharing the stack trace as part of your support ticket or Github issue
 
 ## Install Debug Binary files
 
-Install the Debug binaries according to your OS distribution
+Install the Debug binaries according to your OS distribution. The version of the Debug binaries must be the same as
+the version of the installed `scylla-server` package. The following commands install the matching version:
 
 RPM based distributions
 
 ```none
-yum install scylla-debuginfo
+yum install scylla-debuginfo-$(rpm -q --qf '%{VERSION}-%{RELEASE}' scylla-server)
 ```
 
 DEB based distributions
 
 ```none
-apt-get install scylla-server-dbg
+apt-get install scylla-server-dbg=$(dpkg-query -W -f='${Version}' scylla-server)
 ```
 
 ## Validate the debug binary file name
@@ -21880,16 +21894,48 @@ This troubleshooting guide describes what to do when ScyllaDB keeps using disk s
 
 When performing a `DROP` or `TRUNCATE` operation on a table or keyspace, disk usage is not seen to be reduced.
 Usually this is verified by using an external utility like the `du` Linux command.
-This is caused by the fact that by default, ScyllaDB creates a snapshot of every dropped table. Space won’t be reclaimed until the snapshot is dropped.
+This is caused by the fact that by default, ScyllaDB creates a snapshot of every dropped or truncated table. Space won’t be reclaimed until the snapshot is removed.
 
 ## Solution
 
-1. Locate `/var/lib/scylla/data/<your_keyspace>/<your_table>`. Inside that directory you will see a `snapshots` subdirectory with your dropped data. Follow the procedure to use nodetool to [remove the snapshot](https://docs.scylladb.com/manual/master/operating-scylla/procedures/backup-restore/delete-snapshot.md).
-2. If you are deleting an entire keyspace, repeat the procedure above for every table inside the keyspace.
-3. This behavior is controlled by the `auto_snapshot` flag in `/etc/scylla/scylla.yaml`, which set to true by default. To stop taking snapshots on deletion, set that flag to false and restart all your scylla nodes.
+Snapshots are stored locally on each node, so run the following steps on every node in the cluster.
 
-#### NOTE
-Alternatively you can use the `rm` Linux utility to remove the files. If you do, keep in mind that the `rm` Linux utility is not aware if some snapshots are still associated with existing keyspaces, but nodetool is.
+1. Run [nodetool listsnapshots](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/listsnapshots.md) to find the snapshot. Snapshots of dropped tables are also listed.
+2. Run [nodetool clearsnapshot](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/clearsnapshot.md) to remove the snapshot.
+   * If you dropped or truncated a table and its keyspace still exists, run:
+     ```shell
+     nodetool clearsnapshot -t <snapshot_name> <keyspace_name>
+     ```
+   * If you dropped an entire keyspace, run the command without the keyspace name,
+     because `nodetool` rejects the name of a keyspace that does not exist:
+     ```shell
+     nodetool clearsnapshot -t <snapshot_name>
+     ```
+
+     Each table’s snapshot usually has a different name, which starts with `pre-drop-`.
+     Run the command once for each of these names that `nodetool listsnapshots` shows for the keyspace.
+
+   #### CAUTION
+   `nodetool clearsnapshot -t` removes every snapshot with the given name: in the given keyspace,
+   or in all keyspaces if you omit the keyspace name. Before you run it, check in the `nodetool listsnapshots`
+   output that only the snapshots you want to remove have that name.
+
+Snapshots taken on `DROP` or `TRUNCATE` are also removed automatically when they expire.
+The expiration time is controlled by the `auto_snapshot_ttl` option in `/etc/scylla/scylla.yaml`,
+which is set to `864000` seconds (10 days) in the default `scylla.yaml`. If the option is not set, the default is `0`,
+which means that snapshots never expire. `nodetool listsnapshots` shows when each snapshot expires.
+
+If the node restarts before a snapshot expires, the snapshot is not removed automatically.
+Remove it with `nodetool clearsnapshot`.
+
+Taking snapshots on `DROP` and `TRUNCATE` is controlled by the `auto_snapshot` option in `/etc/scylla/scylla.yaml`, which is set to `true` by default.
+Both options can be updated without restarting the node. See [Configuration Parameters](https://docs.scylladb.com/manual/master/reference/configuration-parameters.md).
+
+#### WARNING
+If you set `auto_snapshot` to `false`, you cannot recover data lost because a table or keyspace was dropped or truncated by mistake.
+
+#### CAUTION
+Do not remove snapshot files with the `rm` Linux utility. Use `nodetool`. See [ScyllaDB Snapshots](https://docs.scylladb.com/manual/master/kb/snapshots.md) for details.
 
 
 # dropquarantinedsstables.md
@@ -27690,6 +27736,13 @@ Debian/Ubuntu
    > sudo gpg --homedir /tmp --no-default-keyring --keyring /tmp/temp.gpg --export --armor c503c686b007f39e | sudo gpg --dearmor | sudo tee /etc/apt/keyrings/scylladb.gpg > /dev/null
    > ```
 
+   > The `gpg` command starts the `dirmngr` process, which keeps running in the background.
+   > Stop the process, as it is no longer needed:
+   > ```console
+   > sudo pkill dirmngr
+   > ```
+
+   > Add the ScyllaDB APT repository:
    > ```console
    > sudo wget -O /etc/apt/sources.list.d/scylla.list https://downloads.scylladb.com/deb/debian/scylla-2026.4.list
    > ```
@@ -34199,7 +34252,7 @@ In ScyllaDB, data is transferred between nodes during:
 * Repair - a row-level background process to compare and sync data between nodes.
 
 By default, the row-level repair mechanism used for the repair process is also
-used during node operations (instead of streaming). We refer to it as
+used for some node operations (instead of streaming). We refer to it as
 Repair-Based Node Operations (RBNO).
 
 RBNO is more robust, reliable, and safer for data consistency than streaming.
@@ -34209,21 +34262,27 @@ time-saver when adding or removing large nodes. In addition, with RBNO enabled,
 you don’t need to run repair before or after node operations, such as replace
 or removenode.
 
-RBNO is enabled for the following node operations:
+By default, RBNO is enabled for the following node operations:
 
-* bootstrap
-* decommission
 * rebuild
 * removenode
 * replace
 
+By default, the bootstrap and decommission operations use streaming.
+
 The following configuration options can be used to enable or disable RBNO:
 
 * `enable_repair_based_node_ops= true|false` - Enables or disables RBNO.
-* `allowed_repair_based_node_ops= "replace,removenode,rebuild,bootstrap,decommission"` -
+* `allowed_repair_based_node_ops= "replace,removenode,rebuild"` -
   Specifies the node operations for which the RBNO mechanism is enabled.
+  The example shows the default value. You can also add `bootstrap` and
+  `decommission`.
 
 See [Configuration Parameters](https://docs.scylladb.com/manual/master/reference/configuration-parameters.md) for details.
+
+#### NOTE
+RBNO and the options above apply only to keyspaces that use vnodes. They do
+not affect keyspaces with [tablets](https://docs.scylladb.com/manual/master/architecture/tablets.md) enabled.
 
 
 # repair.md
@@ -40196,9 +40255,9 @@ selector: ( `column_name`
 where_clause: `relation` ( AND `relation` )*
 group_by_clause: `column_name` (',' `column_name` )*
 relation: `column_name` `operator` `term`
-        : '(' `column_name` ( ',' `column_name` )* ')' `operator` `tuple_literal`
-        : TOKEN '(' `column_name` ( ',' `column_name` )* ')' `operator` `term`
-        : `column_name` IS [ NOT ] NULL
+        | '(' `column_name` ( ',' `column_name` )* ')' `operator` `tuple_literal`
+        | TOKEN '(' `column_name` ( ',' `column_name` )* ')' `operator` `term`
+        | `column_name` IS [ NOT ] NULL
 operator: '=' | '<' | '>' | '<=' | '>=' | IN | NOT IN | CONTAINS | CONTAINS KEY | LIKE
 ordering_clause: `column_name` [ ASC | DESC ] ( ',' `column_name` [ ASC | DESC ] )*
 timeout: `duration`
@@ -45475,9 +45534,14 @@ docker start some-scylla
 
 # Configure ScyllaDB
 
-System configuration steps are performed automatically by the ScyllaDB RPM and deb packages. For information on getting started with ScyllaDB, see [Getting Started](https://docs.scylladb.com/manual/master/getting-started/index.md).
+After you install ScyllaDB from the RPM or DEB packages, you must run the `scylla_setup` script.
+The script performs the system configuration steps described on this page.
 
-All ScyllaDB AMIs and Docker images are pre-configured by a script with the following steps. This document is provided as a reference.
+ScyllaDB cloud images (such as AMIs) run these steps automatically, but only for the recommended instance types.
+If you use another instance type, run `scylla_setup` yourself.
+In ScyllaDB Operator deployments, you don’t run `scylla_setup`.
+The ScyllaDB Docker image runs a subset of the steps, and node-level configuration is handled by ScyllaDB Operator.
+See the [ScyllaDB Operator documentation](https://operator.docs.scylladb.com/) for details.
 
 <a id="system-configuration-files-and-scripts"></a>
 
@@ -45577,7 +45641,7 @@ On the ScyllaDB AMI, the RAID configuration is handled automatically in the `/us
 
 ## CPU Pinning
 
-When installing ScyllaDB, it is highly recommended to use the [scylla_setup](https://docs.scylladb.com/manual/master/getting-started/system-configuration.md) script.
+After you install ScyllaDB, run the [scylla_setup](#system-configuration-scripts) script.
 ScyllaDB should not share CPUs with any CPU consuming process. In addition, when running ScyllaDB on AWS, we recommend pinning all NIC IRQs to CPU0 (due to the same reason). As a result, ScyllaDB should be prevented from running on CPU0 and its hyper-threading siblings. To verify that ScyllaDB is pinning CPU0, use the command below:
 If the node has four or fewer CPUs, don’t use this option.
 
@@ -47009,7 +47073,16 @@ SELECT * from system_traces.sessions_time_idx where minutes in ('2016-09-07 16:5
 
 ### Storing
 
-Slow query logging results are stored in the `node_slow_log` table for 24 hours. This setting cannot be changed.
+Slow query logging results are stored in the `node_slow_log` and `node_slow_log_time_idx` tables.
+By default, the records expire after 24 hours (86400 seconds). To change this TTL, set the `ttl` parameter
+(in seconds) in the `slow_query` REST API call shown above.
+
+The same TTL applies to the `sessions`, `sessions_time_idx`, and `events` records of a slow query.
+If the query is also traced for another reason, for example, by probabilistic tracing, these records are kept
+for 24 hours or for the slow query TTL, whichever is longer.
+
+The `ttl` setting applies only to the node where you call the REST API. When the node restarts, the TTL
+returns to the default of 24 hours.
 
 #### `node_slow_log` table column descriptions
 
@@ -48135,9 +48208,6 @@ Nonroot install
 ./install.sh --upgrade --nonroot
 ```
 
-#### NOTE
-The installation script does not upgrade scylla-tools. You will have to upgrade them separately.
-
 ### Uninstall
 
 Root uninstall:
@@ -48972,7 +49042,7 @@ Debian/Ubuntu
 To downgrade to 2026.x.y on Debian or Ubuntu, run:
 
 ```console
-sudo apt-get install scylla=2026.x.y\* scylla-server=2026.x.y\* scylla-tools=2026.x.y\* scylla-tools-core=2026.x.y\* scylla-kernel-conf=2026.x.y\* scylla-conf=2026.x.y\*
+sudo apt-get install scylla=2026.x.y\* scylla-server=2026.x.y\* scylla-kernel-conf=2026.x.y\* scylla-conf=2026.x.y\*
 ```
 
 Answer ‘y’ to the first two questions.
@@ -48995,7 +49065,7 @@ Ubuntu or Debian, you need to additionally downgrade
 the `scylla-machine-image` package.
 
 ```console
-sudo apt-get install scylla=2026.x.y\* scylla-server=2026.x.y\* scylla-tools=2026.x.y\* scylla-tools-core=2026.x.y\* scylla-kernel-conf=2026.x.y\* scylla-conf=2026.x.y\*
+sudo apt-get install scylla=2026.x.y\* scylla-server=2026.x.y\* scylla-kernel-conf=2026.x.y\* scylla-conf=2026.x.y\*
 sudo apt-get install scylla-machine-image=2026.x.y\*
 ```
 
@@ -49091,6 +49161,47 @@ To upgrade all tables (old and new format) in both keyspaces:
 
 This article contains useful tips & tricks for using the perf utility with ScyllaDB.
 The perf utility is particularly useful when debugging a pegged shard.
+
+## Install the debug symbols
+
+By default, ScyllaDB is installed without debug symbols. Without them, `perf` cannot resolve function names in
+the ScyllaDB binary, and its reports show only system calls and unresolved addresses.
+Install the ScyllaDB debug symbols package before you use `perf`.
+
+The version of the debug symbols package must be the same as the version of the installed `scylla-server` package.
+Otherwise, `perf` cannot resolve the function names.
+
+To check if the package is installed and if the versions match:
+
+RPM based distributions
+
+```none
+rpm -q scylla-server scylla-debuginfo
+```
+
+DEB based distributions
+
+```none
+dpkg -l scylla-server scylla-server-dbg
+```
+
+To install the package version that matches the installed ScyllaDB version:
+
+RPM based distributions
+
+```none
+sudo yum install scylla-debuginfo-$(rpm -q --qf '%{VERSION}-%{RELEASE}' scylla-server)
+```
+
+DEB based distributions
+
+```none
+sudo apt-get install scylla-server-dbg=$(dpkg-query -W -f='${Version}' scylla-server)
+```
+
+The same packages are used to decode stack traces. See [Decoding Stack Traces](https://docs.scylladb.com/manual/master/kb/decode-stack-trace.md).
+
+## Find the CPU of a shard
 
 Due to its thread-per-core nature, looking at aggregates is rarely useful as it tends to hide bad behavior that is localized to specific CPUs. Looking at an individual CPU will make those anomalies easier to see. Once you notice that a ScyllaDB shard requires investigation (for example, when the ScyllaDB Monitor shard view shows that a particular shard is more loaded than others), you can use the `seastar-cpu-map.sh` script described [here](https://docs.scylladb.com/manual/master/kb/map-cpu.md) to determine which Linux CPU hosts that ScyllaDB shard. For example:
 .. code-block:: bash

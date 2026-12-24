@@ -1,6 +1,7 @@
 # ScyllaDB Manual
 
-> ScyllaDB Manual  documentation
+> ScyllaDB Manual documentation
+> Index of all ScyllaDB documentation projects, including drivers, tools, and tutorials: https://docs.scylladb.com/llms.txt
 
 
 2026, ScyllaDB. All rights reserved.
@@ -351,7 +352,7 @@
 - [Storage Service](https://docs.scylladb.com/manual/master/reference/api/storage-service.md): Page content
 - [Stream Manager](https://docs.scylladb.com/manual/master/reference/api/stream-manager.md): Page content
 - [How to Switch Snitches](https://docs.scylladb.com/manual/master/operating-scylla/procedures/config-change/switch-snitch.md): Changing the network topology by switching to another type of snitch
-- [Configure ScyllaDB](https://docs.scylladb.com/manual/master/getting-started/system-configuration.md): System configuration steps are performed automatically by the ScyllaDB RPM and deb packages. For inf...
+- [Configure ScyllaDB](https://docs.scylladb.com/manual/master/getting-started/system-configuration.md): After you install ScyllaDB from the RPM or DEB packages, you must run the `scylla_setup` script.
 - [System Requirements](https://docs.scylladb.com/manual/master/getting-started/system-requirements.md): ScyllaDB runs on 64-bit Linux. The x86_64 and AArch64 architectures are supported (AArch64 support i...
 - [System](https://docs.scylladb.com/manual/master/reference/api/system.md): Page content
 - [Nodetool tablestats](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/tablestats.md): Provides statistics about one or more tables.

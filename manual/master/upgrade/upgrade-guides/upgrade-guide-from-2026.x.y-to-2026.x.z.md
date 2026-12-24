@@ -189,7 +189,7 @@ Debian/Ubuntu
 To downgrade to 2026.x.y on Debian or Ubuntu, run:
 
 ```console
-sudo apt-get install scylla=2026.x.y\* scylla-server=2026.x.y\* scylla-tools=2026.x.y\* scylla-tools-core=2026.x.y\* scylla-kernel-conf=2026.x.y\* scylla-conf=2026.x.y\*
+sudo apt-get install scylla=2026.x.y\* scylla-server=2026.x.y\* scylla-kernel-conf=2026.x.y\* scylla-conf=2026.x.y\*
 ```
 
 Answer ‘y’ to the first two questions.
@@ -212,7 +212,7 @@ Ubuntu or Debian, you need to additionally downgrade
 the `scylla-machine-image` package.
 
 ```console
-sudo apt-get install scylla=2026.x.y\* scylla-server=2026.x.y\* scylla-tools=2026.x.y\* scylla-tools-core=2026.x.y\* scylla-kernel-conf=2026.x.y\* scylla-conf=2026.x.y\*
+sudo apt-get install scylla=2026.x.y\* scylla-server=2026.x.y\* scylla-kernel-conf=2026.x.y\* scylla-conf=2026.x.y\*
 sudo apt-get install scylla-machine-image=2026.x.y\*
 ```
 

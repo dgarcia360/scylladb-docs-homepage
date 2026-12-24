@@ -90,9 +90,6 @@ Nonroot install
 ./install.sh --upgrade --nonroot
 ```
 
-#### NOTE
-The installation script does not upgrade scylla-tools. You will have to upgrade them separately.
-
 ### Uninstall
 
 Root uninstall:
