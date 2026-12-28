@@ -4708,6 +4708,81 @@
 </div></blockquote>
 </dd></dl>
 
+<dl class="std metrics_option" id="metricsprop-scylla-logstor-sm-stream-bytes-written">
+<dt class="sig sig-object std" id="metrics_option-scylla_logstor_sm_stream_bytes_written">
+<span class="sig-name descname"><span class="pre">scylla_logstor_sm_stream_bytes_written</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_sm_stream_bytes_written" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Counts the bytes that this shard writes to the disk for the record streams that it receives.</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">logstor_sm</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">stream_bytes_written</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-logstor-sm-stream-data-bytes-written">
+<dt class="sig sig-object std" id="metrics_option-scylla_logstor_sm_stream_data_bytes_written">
+<span class="sig-name descname"><span class="pre">scylla_logstor_sm_stream_data_bytes_written</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_sm_stream_data_bytes_written" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Counts the record bytes that this shard writes to the disk for the record streams that it receives.</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">logstor_sm</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">stream_data_bytes_written</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-logstor-sm-stream-records-sent">
+<dt class="sig sig-object std" id="metrics_option-scylla_logstor_sm_stream_records_sent">
+<span class="sig-name descname"><span class="pre">scylla_logstor_sm_stream_records_sent</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_sm_stream_records_sent" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Counts the records that the record streams of this shard sent.</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">logstor_sm</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">stream_records_sent</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-logstor-sm-stream-records-received">
+<dt class="sig sig-object std" id="metrics_option-scylla_logstor_sm_stream_records_received">
+<span class="sig-name descname"><span class="pre">scylla_logstor_sm_stream_records_received</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_sm_stream_records_received" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Counts the records that this shard received in record streams and wrote to segments.</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">logstor_sm</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">stream_records_received</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-logstor-sm-stream-records-superseded">
+<dt class="sig sig-object std" id="metrics_option-scylla_logstor_sm_stream_records_superseded">
+<span class="sig-name descname"><span class="pre">scylla_logstor_sm_stream_records_superseded</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_sm_stream_records_superseded" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Counts the received records that were older than the record of their key in the index, so they were dead when they were written.</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">logstor_sm</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">stream_records_superseded</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
 <dl class="std metrics_option" id="metricsprop-scylla-logstor-sm-kept-segments">
 <dt class="sig sig-object std" id="metrics_option-scylla_logstor_sm_kept_segments">
 <span class="sig-name descname"><span class="pre">scylla_logstor_sm_kept_segments</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_sm_kept_segments" title="Link to this definition">¶</a></dt>
