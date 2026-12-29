@@ -78,6 +78,11 @@ Hint
 Hinted Handoff
 : Reduces data inconsistency which can occur when a node is down or there is network congestion. In ScyllaDB, when data is written and there is an unresponsive replica, the coordinator writes itself a hint. When the node recovers, the coordinator sends the node the pending hints to ensure that it has the data it should have received. See [Hinted Handoff](https://docs.scylladb.com/manual/master/architecture/anti-entropy/hinted-handoff.md).
 
+<a id="term-Hot-Partition"></a>
+
+Hot Partition
+: A [partition](#term-Partition) that receives much more read or write traffic than other partitions. All requests for a partition go to the same replica nodes and shards, so a hot partition overloads them while other nodes and shards may have spare capacity. To avoid hot partitions, choose a [partition key](#term-Partition-Key) with many distinct values that spreads requests evenly. If some keys are inherently much more popular than others, split them across several partitions, for example by adding a bucket to the partition key. To find hot partitions, use [nodetool toppartitions](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/toppartitions.md) or [tracing](https://docs.scylladb.com/manual/master/using-scylla/tracing.md#tracing-catching-a-hot-partition). To limit their impact, see [per-partition rate limits](https://docs.scylladb.com/manual/master/cql/ddl.md#ddl-per-parition-rate-limit).
+
 <a id="term-Idempotent"></a>
 
 Idempotent

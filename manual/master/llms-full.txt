@@ -66,7 +66,8 @@ In addition, you can read our [blog](https://www.scylladb.com/blog/) and attend 
             <div class="cell my-panel">
                 <div class="panel">
                     <h5 class="panel_\_title">ScyllaDB Tools</h5>
-            * [ScyllaDB Tools](https://docs.scylladb.com/manual/master/operating-scylla/admin-tools/index.md) - Tools for Administrating and integrating with ScyllaDB
+            * [Nodetool Reference](https://docs.scylladb.com/manual/master/operating-scylla/nodetool.md) - ScyllaDB commands for managing ScyllaDB node or cluster using the command-line nodetool utility
+* [ScyllaDB Tools](https://docs.scylladb.com/manual/master/operating-scylla/admin-tools/index.md) - Tools for Administrating and integrating with ScyllaDB
 * [ScyllaDB Monitoring Stack](https://monitoring.docs.scylladb.com/stable/) - Tool for cluster monitoring and alerting
 * [ScyllaDB Operator](https://operator.docs.scylladb.com) - Tool to run ScyllaDB on Kubernetes
 * [ScyllaDB Manager](https://manager.docs.scylladb.com/) - Tool for cluster administration and automation
@@ -2065,9 +2066,53 @@ address, so they must have the same values in the other options of the entry
 different, ScyllaDB ignores the later entry and logs an error, and a keyspace
 cannot use the name of that entry.
 
-Do not change the `uri` of a name that a keyspace uses. ScyllaDB does not
-move the data: the sstables that it writes after the change go to the new
-address, and the sstables that are at the old address stay there.
+<a id="object-storage-endpoint-change"></a>
+
+### Changing an endpoint
+
+The sstables of a keyspace stay at the address, and in the bucket and region,
+of the endpoint the keyspace was created with. A running node keeps one client
+per address, and the open sstables and the uploads in progress keep using it.
+So an endpoint that exists can change only its credentials:
+
+| Change to an entry that keeps its `name`                                              | Result                                                                                                                 |
+|---------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
+| `iam_role_arn` (S3) or `credentials_file` (GCS)                                       | Applied. The node fetches credentials with the new values; until it has<br/>them, requests can still use the old ones. |
+| `type`, `uri`, the address in `name`, `port`, `https` or<br/>`aws_region`             | Rejected.                                                                                                              |
+| A new entry whose address is that of an existing entry, with another<br/>`aws_region` | Rejected.                                                                                                              |
+
+You can add an endpoint at any time, and remove an endpoint that no keyspace
+uses.
+
+What happens to a rejected change depends on how you make it:
+
+* `ALTER CLUSTER` rejects the statement and stores nothing.
+* An `UPDATE` of `system.config` fails and the node keeps its list.
+* A reload of `scylla.yaml` (`SIGHUP`) keeps the current list and logs an
+  error that names the endpoint. The rest of the file is applied.
+
+ScyllaDB does not check `scylla.yaml` when the node starts, because it has
+no earlier list to compare with. A node restarted with a changed endpoint uses
+the new values: the sstables that it writes go to the new address, the sstables
+at the old address stay there, and the node cannot read them. As with a change
+of the data directory, do not change the address or region of an endpoint in
+use in `scylla.yaml`.
+
+The following are not checked:
+
+* A reload of `scylla.yaml` or an `UPDATE` of `system.config` that
+  removes an endpoint is applied even when a keyspace uses the endpoint. Only
+  `ALTER CLUSTER` checks which endpoints the keyspaces use. A reload of
+  `scylla.yaml` also ignores an entry it cannot read and logs an error, so an
+  entry with a mistake in it is removed from the list too.
+* `ALTER CLUSTER` compares the new list with the list of the node that
+  executes the statement. Until the option has a value, that is the
+  `scylla.yaml` list of that node, so a node whose `scylla.yaml` gives a
+  name another address or region gets the new values without an error.
+
+`ALTER KEYSPACE` cannot change the endpoint of a keyspace. To keep data on
+another address, bucket or region, add an endpoint with a new name, create a
+keyspace on it, and move the data to that keyspace.
 
 <a id="admin-object-storage-cql"></a>
 
@@ -2109,6 +2154,8 @@ Obey these rules:
   again. ScyllaDB rejects `= NULL` while a keyspace uses object storage,
   because it does not examine the `scylla.yaml` lists. Set a list that has
   the endpoints in use instead.
+* An endpoint that stays in the list can change only its credentials; see
+  [Changing an endpoint](#object-storage-endpoint-change).
 
 To see the endpoints that a node uses, query `system.config` on that node:
 
@@ -10642,10 +10689,10 @@ node’s own value on every node it applies to:
   first set through CQL. A `scylla.yaml` change made while the value was stored is not applied
   until the next `scylla.yaml` reload or restart.
 
-| Option                     | Type    | Scopes    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-|----------------------------|---------|-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `tablets_per_shard_goal`   | integer | `CLUSTER` | The goal for the maximum number of tablet replicas per shard that the tablet load balancer<br/>tries to keep; see [Tablets](https://docs.scylladb.com/manual/master/architecture/tablets.md). Range: 1 to 4294967295. Without<br/>a stored value, each node uses its `scylla.yaml` value (default `100`).                                                                                                                                                                                                                                                                                                                                                                                      |
-| `object_storage_endpoints` | text    | `CLUSTER` | The object storage endpoints the nodes can use, as a JSON list of the entries that<br/>`scylla.yaml` takes, on one line and at most 4096 bytes long. The value must be valid<br/>JSON; it is stored in a compact form, so the stored value can differ from the one given in<br/>spacing. An entry with an unknown key, or with a key that does not apply to it, rejects<br/>the statement. The list replaces the<br/>`scylla.yaml` list of every node as a whole; entries are not merged. See<br/>[Configuring Object Storage](https://docs.scylladb.com/manual/master/operating-scylla/admin.md#admin-object-storage-cql). Without a stored value, each<br/>node uses its `scylla.yaml` list. |
+| Option                     | Type    | Scopes    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+|----------------------------|---------|-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `tablets_per_shard_goal`   | integer | `CLUSTER` | The goal for the maximum number of tablet replicas per shard that the tablet load balancer<br/>tries to keep; see [Tablets](https://docs.scylladb.com/manual/master/architecture/tablets.md). Range: 1 to 4294967295. Without<br/>a stored value, each node uses its `scylla.yaml` value (default `100`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `object_storage_endpoints` | text    | `CLUSTER` | The object storage endpoints the nodes can use, as a JSON list of the entries that<br/>`scylla.yaml` takes, on one line and at most 4096 bytes long. The value must be valid<br/>JSON; it is stored in a compact form, so the stored value can differ from the one given in<br/>spacing. An entry with an unknown key, or with a key that does not apply to it, rejects<br/>the statement. The list replaces the<br/>`scylla.yaml` list of every node as a whole; entries are not merged. An endpoint that<br/>stays in the list can change only its credentials, and one that a keyspace uses cannot be<br/>removed. See [Configuring Object Storage](https://docs.scylladb.com/manual/master/operating-scylla/admin.md#admin-object-storage-cql). Without a<br/>stored value, each node uses its `scylla.yaml` list. |
 
 
 # cluster-platform-migration.md
@@ -11474,8 +11521,8 @@ compaction = {
 
 ---
 
-`min_sstable_size` (default: 50)
-: All SSTables smaller than this number of megabytes are eligible to be put into the same bucket, provided they are at least `min_sstable_age` old.
+`min_sstable_size` (default: 52428800, i.e., 50 MiB)
+: All SSTables smaller than this number of **bytes** are eligible to be put into the same bucket, provided they are at least `min_sstable_age` old.
   <br/>
   Unlike Apache Cassandra, scylla uses **uncompressed** size when bucketing similar-sized tiers together.
   Since compaction works on uncompressed data, SSTables containing similar amounts of data should be compacted together, even when they have different compression ratios.
@@ -25463,17 +25510,26 @@ SELECT * FROM myTable WHERE date >= currentDate()
 A number of functions are provided to “convert” a `timeuuid`, a `timestamp`, or a `date` into another `native`
 type.
 
-| Function name     | Input type   | Description                                                 |
-|-------------------|--------------|-------------------------------------------------------------|
-| `toDate`          | `timeuuid`   | Converts the `timeuuid` argument into a `date` type         |
-| `toDate`          | `timestamp`  | Converts the `timestamp` argument into a `date` type        |
-| `toTimestamp`     | `timeuuid`   | Converts the `timeuuid` argument into a `timestamp` type    |
-| `toTimestamp`     | `date`       | Converts the `date` argument into a `timestamp` type        |
-| `toUnixTimestamp` | `timeuuid`   | Converts the `timeuuid` argument into a `bigInt` raw value  |
-| `toUnixTimestamp` | `timestamp`  | Converts the `timestamp` argument into a `bigInt` raw value |
-| `toUnixTimestamp` | `date`       | Converts the `date` argument into a `bigInt` raw value      |
-| `dateOf`          | `timeuuid`   | Similar to `toTimestamp(timeuuid)` (DEPRECATED)             |
-| `unixTimestampOf` | `timeuuid`   | Similar to `toUnixTimestamp(timeuuid)` (DEPRECATED)         |
+| Function name     | Input type   | Description                                                   |
+|-------------------|--------------|---------------------------------------------------------------|
+| `toDate`          | `timeuuid`   | Converts the `timeuuid` argument into a `date` type           |
+| `toDate`          | `timestamp`  | Converts the `timestamp` argument into a `date` type          |
+| `toTimestamp`     | `timeuuid`   | Converts the `timeuuid` argument into a `timestamp` type      |
+| `toTimestamp`     | `date`       | Converts the `date` argument into a `timestamp` type          |
+| `toUnixTimestamp` | `timeuuid`   | Converts the `timeuuid` argument into a `bigint` (see below)  |
+| `toUnixTimestamp` | `timestamp`  | Converts the `timestamp` argument into a `bigint` (see below) |
+| `toUnixTimestamp` | `date`       | Converts the `date` argument into a `bigint` (see below)      |
+| `dateOf`          | `timeuuid`   | Similar to `toTimestamp(timeuuid)` (DEPRECATED)               |
+| `unixTimestampOf` | `timeuuid`   | Similar to `toUnixTimestamp(timeuuid)` (DEPRECATED)           |
+
+`toUnixTimestamp` returns the number of milliseconds since the Unix epoch (00:00:00 UTC, January 1, 1970)
+as a `bigint`:
+
+* For a `timeuuid`, the result is the time encoded in the UUID, in milliseconds.
+* For a `timestamp`, the result is the value stored in the timestamp, which is already a number of
+  milliseconds since the epoch.
+* For a `date`, the result is the time of 00:00:00 UTC on that date.
+
 <!-- Blob conversion functions -->
 <!-- ````````````````````````` -->
 <!-- A number of functions are provided to “convert” the native types into binary data (``blob``). For every -->
@@ -26471,6 +26527,11 @@ Hint
 
 Hinted Handoff
 : Reduces data inconsistency which can occur when a node is down or there is network congestion. In ScyllaDB, when data is written and there is an unresponsive replica, the coordinator writes itself a hint. When the node recovers, the coordinator sends the node the pending hints to ensure that it has the data it should have received. See [Hinted Handoff](https://docs.scylladb.com/manual/master/architecture/anti-entropy/hinted-handoff.md).
+
+<a id="term-Hot-Partition"></a>
+
+Hot Partition
+: A [partition](#term-Partition) that receives much more read or write traffic than other partitions. All requests for a partition go to the same replica nodes and shards, so a hot partition overloads them while other nodes and shards may have spare capacity. To avoid hot partitions, choose a [partition key](#term-Partition-Key) with many distinct values that spreads requests evenly. If some keys are inherently much more popular than others, split them across several partitions, for example by adding a bucket to the partition key. To find hot partitions, use [nodetool toppartitions](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/toppartitions.md) or [tracing](https://docs.scylladb.com/manual/master/using-scylla/tracing.md#tracing-catching-a-hot-partition). To limit their impact, see [per-partition rate limits](https://docs.scylladb.com/manual/master/cql/ddl.md#ddl-per-parition-rate-limit).
 
 <a id="term-Idempotent"></a>
 
@@ -27949,7 +28010,7 @@ arguments) as well as the format ScyllaDB will use when returning data for `SELE
 | `smallint`  | integer, string        | integer         | String must be valid 16 bit integer                                                                                                                                                                          |
 | `set`       | list, string           | list            | Uses JSON’s native list representation                                                                                                                                                                       |
 | `text`      | string                 | string          | Uses JSON’s `\u` character escape                                                                                                                                                                            |
-| `time`      | string                 | string          | Time of day in format `HH-MM-SS[.fffffffff]`                                                                                                                                                                 |
+| `time`      | string                 | string          | Time of day in format `HH:MM:SS[.fffffffff]`, or a string<br/>of digits: the number of nanoseconds since midnight                                                                                            |
 | `timestamp` | integer, string        | string          | A timestamp. Strings constant allows to input [timestamps<br/>as dates](https://docs.scylladb.com/manual/master/cql/types.md#timestamps). Datestamps with format `YYYY-MM-DD<br/>HH:MM:SS.SSS` are returned. |
 | `timeuuid`  | string                 | string          | Type 1 UUID. See `constant` for the UUID format                                                                                                                                                              |
 | `tinyint`   | integer, string        | integer         | String must be valid 8 bit integer                                                                                                                                                                           |
@@ -32205,73 +32266,105 @@ The `nodetool` utility provides a simple command-line interface to the following
 
 ## Supported Nodetool operations
 
-Operations that are not listed below are currently not available.
+The operations are grouped by task. Operations that are not listed below are currently not available.
 
-* [backup](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/backup.md) - Copy SSTables from a specified keyspace’s snapshot to a designated bucket in object storage.
-* [cfhistograms](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/cfhistograms.md) - Provides statistics about a table, including number of SSTables, read/write latency, partition size and column count.
-* [cfstats](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/cfstats.md) - Provides in-depth diagnostics regard table.
-* [checkandrepaircdcstreams](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/checkandrepaircdcstreams.md) - Checks and fixes CDC streams.
-* [cleanup](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/cleanup.md) - Triggers the immediate cleanup of keys no longer belonging to a node.
-* [clearsnapshot](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/clearsnapshot.md) - This command removes snapshots.
-* [cluster](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/cluster/index.md) - Run a cluster operation.
-* [compact](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/compact.md)- Force a (major) compaction on one or more column families.
-* [compactionhistory](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/compactionhistory.md) - Provides the history of compactions.
-* [compactionstats](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/compactionstats.md)- Print statistics on compactions.
-* [decommission](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/decommission.md) - Decommission the node.
+### Cluster and Node Information
+
 * [describecluster](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/describecluster.md) - Print the name, snitch, partitioner and schema version of a cluster.
 * [describering](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/describering.md) - `<keyspace>`- Shows the partition ranges of a given keyspace.
-* [disableautocompaction](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/disableautocompaction.md) - Disable automatic compaction of a keyspace or table.
-* [disablebackup](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/disablebackup.md) - Disable incremental backup (deprecated).
+* [getendpoints](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/getendpoints.md) `<keyspace>` `<table>` `<key>`- Print the end points that owns the key.
+* [gossipinfo](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/gossipinfo.md) - Shows the gossip information for the cluster.
+* [info](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/info.md) - Print node information
+* **netstats** - Print network information on provided host (connecting node by default)
+* [ring](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/ring.md) - The nodetool ring command display the token ring information.
+* [status](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/status.md) - Print cluster information.
+
+### Topology Changes and Streaming
+
+* [checkandrepaircdcstreams](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/checkandrepaircdcstreams.md) - Checks and fixes CDC streams.
+* [cleanup](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/cleanup.md) - Triggers the immediate cleanup of keys no longer belonging to a node.
+* [decommission](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/decommission.md) - Decommission the node.
+* [excludenode](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/excludenode.md)- Mark nodes as permanently down.
+* [getstreamthroughput](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/getstreamthroughput.md) - Print the throughput cap for SSTables streaming in the system
+* [migrate-to-tablets](https://docs.scylladb.com/manual/master/operating-scylla/procedures/config-change/migrate-vnodes-to-tablets.md) - Manage vnodes-to-tablets migration (subcommands: start, upgrade, downgrade, status, finalize).
+* **move** - Not supported.
+* [rebuild](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/rebuild.md) `[<src-dc-name>]`- Rebuild data by streaming from other nodes
+* [removenode](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/removenode.md)- Remove node with the provided ID
+* [setstreamthroughput](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/setstreamthroughput.md) - Set the throughput cap for SSTables streaming in the system
+
+### Node Control
+
 * [disablebinary](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/disablebinary.md) - Disable native transport (binary protocol).
 * [disablegossip](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/disablegossip.md) - Disable gossip (effectively marking the node down).
 * [drain](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/drain.md) - Drain the node (stop accepting writes and flush all column families).
-* [dropquarantinedsstables](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/dropquarantinedsstables.md) `<keyspace>` `<table>` Drop quarantined SSTables from the specified keyspace and table(s), or from all keyspaces if no keyspace is specified.
-* [enableautocompaction](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/enableautocompaction.md) - Enable automatic compaction of a keyspace or table.
-* [enablebackup](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/enablebackup.md) - Enable incremental backup (deprecated).
 * [enablebinary](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/enablebinary.md) - Re-enable native transport (binary protocol).
 * [enablegossip](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/enablegossip.md) - Re-enable gossip.
-* [excludenode](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/excludenode.md)- Mark nodes as permanently down.
-* [flush](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/flush.md) - Flush one or more column families.
-* [getcompactionthroughput](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/getcompactionthroughput.md) - Print the throughput cap for compaction in the system
-* [getendpoints](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/getendpoints.md) `<keyspace>` `<table>` `<key>`- Print the end points that owns the key.
-* **getlogginglevels** - Get the runtime logging levels.
-* [getsstables](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/getsstables.md) - Print the sstable filenames that own the key.
-* [getstreamthroughput](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/getstreamthroughput.md) - Print the throughput cap for SSTables streaming in the system
-* [gettraceprobability](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/gettraceprobability.md) - Displays the current trace probability value. 0 is disabled 1 is enabled.
-* [gossipinfo](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/gossipinfo.md) - Shows the gossip information for the cluster.
-* [help](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/help.md) - Display list of available nodetool commands.
-* [info](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/info.md) - Print node information
-* [listsnapshots](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/listsnapshots.md) - Lists all the snapshots along with the size on disk and true size.
-* [migrate-to-tablets](https://docs.scylladb.com/manual/master/operating-scylla/procedures/config-change/migrate-vnodes-to-tablets.md) - Manage vnodes-to-tablets migration (subcommands: start, upgrade, downgrade, status, finalize).
-* **move** - Not supported.
-* **netstats** - Print network information on provided host (connecting node by default)
-* [proxyhistograms](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/proxyhistograms.md) - Print statistic histograms for network operations
-* [rebuild](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/rebuild.md) `[<src-dc-name>]`- Rebuild data by streaming from other nodes
-* [refresh](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/refresh.md)- Load newly placed SSTables to the system without restart
-* [removenode](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/removenode.md)- Remove node with the provided ID
-* [repair](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/repair.md)  `<keyspace>` `<table>` - Repair one or more vnode tables.
 * [resetlocalschema](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/resetlocalschema.md) - Reset the node’s local schema (no longer supported).
-* [restore](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/restore.md) - Load SSTables from a designated bucket in object store into a specified keyspace or table
-* [ring](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/ring.md) - The nodetool ring command display the token ring information.
-* [scrub](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/scrub.md) `[-m mode] [--no-snapshot] <keyspace> [<table>...]` - Scrub the SSTable files in the specified keyspace or table(s)
-* [setcompactionthroughput](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/setcompactionthroughput.md) - Set the throughput cap for compaction in the system
-* [setlogginglevel](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/setlogginglevel.md) - sets the logging level threshold for ScyllaDB classes
-* [setstreamthroughput](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/setstreamthroughput.md) - Set the throughput cap for SSTables streaming in the system
-* [settraceprobability](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/settraceprobability.md) `<value>` - Sets the probability for tracing a request. race probability value
-* [snapshot](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/snapshot.md) `[-t tag] [-cf column_family] <keyspace>`  - Take a snapshot of specified keyspaces or a snapshot of the specified table.
-* [sstableinfo](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/sstableinfo.md) - Get information about sstables per keyspace/table.
-* [status](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/status.md) - Print cluster information.
-* [statusbackup](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/statusbackup.md) - Status of incremental backup (deprecated).
 * [statusbinary](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/statusbinary.md) - Status of native transport (binary protocol).
 * [statusgossip](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/statusgossip.md) - Status of gossip.
+
+### Cluster-Wide Operations and Task Management
+
+* [cluster](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/cluster/index.md) - Run a cluster operation.
+* [tasks](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/tasks/index.md) - Manage tasks manager tasks.
+
+### Repair
+
+* [repair](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/repair.md)  `<keyspace>` `<table>` - Repair one or more vnode tables.
+
+### Backup and Restore
+
+* [backup](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/backup.md) - Copy SSTables from a specified keyspace’s snapshot to a designated bucket in object storage.
+* [clearsnapshot](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/clearsnapshot.md) - This command removes snapshots.
+* [disablebackup](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/disablebackup.md) - Disable incremental backup (deprecated).
+* [enablebackup](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/enablebackup.md) - Enable incremental backup (deprecated).
+* [listsnapshots](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/listsnapshots.md) - Lists all the snapshots along with the size on disk and true size.
+* [refresh](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/refresh.md)- Load newly placed SSTables to the system without restart
+* [restore](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/restore.md) - Load SSTables from a designated bucket in object store into a specified keyspace or table
+* [snapshot](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/snapshot.md) `[-t tag] [-cf column_family] <keyspace>`  - Take a snapshot of specified keyspaces or a snapshot of the specified table.
+* [statusbackup](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/statusbackup.md) - Status of incremental backup (deprecated).
+
+### Compaction
+
+* [compact](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/compact.md)- Force a (major) compaction on one or more column families.
+* [compactionhistory](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/compactionhistory.md) - Provides the history of compactions.
+* [compactionstats](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/compactionstats.md)- Print statistics on compactions.
+* [disableautocompaction](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/disableautocompaction.md) - Disable automatic compaction of a keyspace or table.
+* [enableautocompaction](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/enableautocompaction.md) - Enable automatic compaction of a keyspace or table.
+* [getcompactionthroughput](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/getcompactionthroughput.md) - Print the throughput cap for compaction in the system
+* [setcompactionthroughput](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/setcompactionthroughput.md) - Set the throughput cap for compaction in the system
 * [stop](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/stop.md) - Stop compaction operation.
+
+### SSTable Management
+
+* [dropquarantinedsstables](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/dropquarantinedsstables.md) `<keyspace>` `<table>` Drop quarantined SSTables from the specified keyspace and table(s), or from all keyspaces if no keyspace is specified.
+* [flush](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/flush.md) - Flush one or more column families.
+* [getsstables](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/getsstables.md) - Print the sstable filenames that own the key.
+* [scrub](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/scrub.md) `[-m mode] [--no-snapshot] <keyspace> [<table>...]` - Scrub the SSTable files in the specified keyspace or table(s)
+* [sstableinfo](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/sstableinfo.md) - Get information about sstables per keyspace/table.
+* [upgradesstables](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/upgradesstables.md) - Upgrades each table that is not running the latest ScyllaDB version, by rewriting SSTables.
+
+### Table Statistics and Performance
+
+* [cfhistograms](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/cfhistograms.md) - Provides statistics about a table, including number of SSTables, read/write latency, partition size and column count.
+* [cfstats](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/cfstats.md) - Provides in-depth diagnostics regard table.
+* [proxyhistograms](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/proxyhistograms.md) - Print statistic histograms for network operations
 * **tablehistograms** see [cfhistograms](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/cfhistograms.md)
 * [tablestats](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/tablestats.md) - Provides in-depth diagnostics regard table.
-* [tasks](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/tasks/index.md) - Manage tasks manager tasks.
 * [toppartitions](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/toppartitions.md) - Samples the writes and reads on the node and reports the most active partitions in the specified table(s) and time frame.
-* [upgradesstables](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/upgradesstables.md) - Upgrades each table that is not running the latest ScyllaDB version, by rewriting SSTables.
-* [version](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/version.md) - Print the Apache Cassandra version that ScyllaDB is most compatible with (not the ScyllaDB version).
 * [viewbuildstatus](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/viewbuildstatus.md) - Shows the progress of a materialized view build.
+
+### Logging and Tracing
+
+* **getlogginglevels** - Get the runtime logging levels.
+* [gettraceprobability](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/gettraceprobability.md) - Displays the current trace probability value. 0 is disabled 1 is enabled.
+* [setlogginglevel](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/setlogginglevel.md) - sets the logging level threshold for ScyllaDB classes
+* [settraceprobability](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/settraceprobability.md) `<value>` - Sets the probability for tracing a request. race probability value
+
+### General
+
+* [help](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/help.md) - Display list of available nodetool commands.
+* [version](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/version.md) - Print the Apache Cassandra version that ScyllaDB is most compatible with (not the ScyllaDB version).
 
 
 # ntp.md
@@ -47564,14 +47657,16 @@ As for [timestamp](#timestamps), a date can be input either as an `integer` or u
 Values of the `time` type are encoded as 64-bit signed integers representing the number of nanoseconds since midnight.
 
 As for [timestamp](#timestamps), time can be input either as an `integer` or using a `string`
-representing the time. In the latter case, the format should be `hh:mm:ss[.fffffffff]` (where the sub-second precision
-is optional and if provided, can be less than the nanosecond). So, for instance, the following are valid inputs for a
-time:
+representing the time. An integer is the number of nanoseconds since midnight, so it must be between 0 and
+86399999999999 (it can also be given as a string of digits). In the case of a string, the format should be
+`hh:mm:ss[.fffffffff]` (where the sub-second precision is optional and if provided, can be less than the nanosecond).
+So, for instance, the following are valid inputs for a time:
 
 - `'08:12:54'`
 - `'08:12:54.123'`
 - `'08:12:54.123456'`
 - `'08:12:54.123456789'`
+- `29574123456789` (the same as `'08:12:54.123456789'`)
 
 <a id="durations"></a>
 

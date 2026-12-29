@@ -14,7 +14,8 @@
             <div class="cell my-panel">
                 <div class="panel">
                     <h5 class="panel_\_title">ScyllaDB Tools</h5>
-            * [ScyllaDB Tools](https://docs.scylladb.com/manual/master/operating-scylla/admin-tools/index.md) - Tools for Administrating and integrating with ScyllaDB
+            * [Nodetool Reference](https://docs.scylladb.com/manual/master/operating-scylla/nodetool.md) - ScyllaDB commands for managing ScyllaDB node or cluster using the command-line nodetool utility
+* [ScyllaDB Tools](https://docs.scylladb.com/manual/master/operating-scylla/admin-tools/index.md) - Tools for Administrating and integrating with ScyllaDB
 * [ScyllaDB Monitoring Stack](https://monitoring.docs.scylladb.com/stable/) - Tool for cluster monitoring and alerting
 * [ScyllaDB Operator](https://operator.docs.scylladb.com) - Tool to run ScyllaDB on Kubernetes
 * [ScyllaDB Manager](https://manager.docs.scylladb.com/) - Tool for cluster administration and automation
