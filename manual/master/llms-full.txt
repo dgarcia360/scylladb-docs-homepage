@@ -819,7 +819,7 @@ Also check out the [Onboarding lesson](https://university.scylladb.com/courses/s
             <div class="cell my-panel">
                 <div class="panel">
                     <h5 class="panel_\_title">Error Messages</h5>
-            * [“File system on /var/lib/scylla is not qualified for seastar AIO” on startup](https://docs.scylladb.com/manual/master/troubleshooting/error-messages/kb-fs-not-qualified-aio.md)
+            * [“Linux AIO is not supported by filesystem at /var/lib/scylla/data” during setup](https://docs.scylladb.com/manual/master/troubleshooting/error-messages/kb-fs-not-qualified-aio.md)
 * [“Address already in use” messages](https://docs.scylladb.com/manual/master/troubleshooting/error-messages/address-already-in-use.md)
 * [Schema Mismatch](https://docs.scylladb.com/manual/master/troubleshooting/error-messages/schema-mismatch.md)
 * [Critical disk utilization](https://docs.scylladb.com/manual/master/troubleshooting/error-messages/critical-disk-utilization.md)
@@ -933,7 +933,7 @@ For more information on each of the SSTable formats, see below:
 
 | SSTable Version   | ScyllaDB Version   |
 |-------------------|--------------------|
-| 3.x (‘mu’)        | 2026.4 and above   |
+| 3.x (‘mu’)        | 2027.1 and above   |
 | 3.x (‘mt’)        | 2026.2 and above   |
 | 3.x (‘ms’)        | 2025.4 and above   |
 | 3.x (`me`)        | 2022.2 and above   |
@@ -1101,7 +1101,7 @@ For more information on each of the SSTable formats, see below:
 
 | SSTable Version   | ScyllaDB Version   |
 |-------------------|--------------------|
-| 3.x (‘mu’)        | 2026.4 and above   |
+| 3.x (‘mu’)        | 2027.1 and above   |
 | 3.x (‘mt’)        | 2026.2 and above   |
 | 3.x (‘ms’)        | 2025.4 and above   |
 | 3.x (`me`)        | 2022.2 and above   |
@@ -1160,7 +1160,7 @@ For more information on each of the SSTable formats, see below:
 
 | SSTable Version   | ScyllaDB Version   |
 |-------------------|--------------------|
-| 3.x (‘mu’)        | 2026.4 and above   |
+| 3.x (‘mu’)        | 2027.1 and above   |
 | 3.x (‘mt’)        | 2026.2 and above   |
 | 3.x (‘ms’)        | 2025.4 and above   |
 | 3.x (`me`)        | 2022.2 and above   |
@@ -5052,6 +5052,8 @@ nodetool cluster backup --location mydc,s3.us-east-2.amazonaws.com,bucket-foo,ba
 
 Repeat the `--location` option for each datacenter the keyspace replicates to. If the snapshot does not exist yet, `nodetool cluster backup` takes it,
 so the first command is optional. A backup that failed part-way can be run again with the same parameters; SSTables that were already uploaded are skipped.
+If a node no longer has the files of an SSTable of the snapshot, the backup fails again. This occurs after the snapshot is cleared, or if ScyllaDB 2026.4.2
+or an earlier version deleted the files with `--move-files`, but did not mark the SSTable as uploaded. To back up the data, take a new snapshot.
 With `--move-files`, each node deletes the SSTable files it uploaded from its local disk. Unlike the per-node backup, the other snapshot files,
 such as `manifest.json` and `schema.cql`, stay in the snapshot directory until the snapshot is cleared.
 
@@ -13423,7 +13425,7 @@ through CQL and are automatically applied by all nodes in the cluster. See
 
 ### logstor_critical_disk_utilization_level
 
-> Fraction of the usable logstor store of a shard that live data may take. Above it, the shard rejects the writes to logstor tables that add live data with a critical disk utilization error.     A delete or an overwrite of an existing key passes when its record is not larger than the old one, so that the shard can go back under the level.     The usable store is the logstor disk of the shard less the segments that logstor keeps for compaction.     A value of 1 disables the check. The shard ignores a value outside (0, 1] with a warning and keeps the level in effect, which at start is the default.
+> Fraction of the usable logstor store of a shard that live data may take. Above it, the shard rejects the writes to logstor tables that add live data with a critical disk utilization error.     A delete or an overwrite of an existing key passes when its record is not larger than the old one, so that the shard can go back under the level.     The usable store is the logstor disk of the shard less the segments that logstor keeps for compaction and for the separator.     A value of 1 disables the check. The shard ignores a value outside (0, 1] with a warning and keeps the level in effect, which at start is the default.
 
 > * **Type:** `double`
 > * **Default value:** `replica::logstor::default_critical_disk_utilization_level`
@@ -28049,26 +28051,13 @@ Apache®, Apache Cassandra®, Cassandra®, the Apache feather logo and the Apach
 
 # kb-fs-not-qualified-aio.md
 
-# Error message “File system on /var/lib/scylla is not qualified for seastar AIO” on startup
+# Error message “Linux AIO is not supported by filesystem at /var/lib/scylla/data” during setup
 
-During first startup, you may see the error message:
+Before it measures the disk, `scylla_io_setup` runs the `iotune` tool, which writes to a file in the data directory with asynchronous direct I/O, and checks that the file system only starts these writes, without making the writing thread wait. If the writes wait, ScyllaDB would stall on them, so `scylla_io_setup` stops. XFS and ext4 pass this check, but some file systems fail it: for example, btrfs does.
 
-```sh
-File system on /var/lib/scylla is not qualified for seastar AIO
-```
+* Remedy: place the data directory on XFS.
 
-There can be two causes for this error:
-
-* You are not using XFS on your data directory
-  * Remedy: format the data directory with XFS
-* You are using XFS, but the kernel version is too old; see below for affected kernels
-  * Remedy: upgrade your kernel
-
-ScyllaDB requires using the XFS filesystem, since it is the only Linux filesystem with good Asynchronous I/O support. In addition, Linux kernels before 3.15 did not have good asynchronous append support, which is required by ScyllaDB.
-
-If you are using Red Hat Enterprise Linux or CentOS, use version 7.2 or higher of the operating system. These versions contain a kernel that provides the necessary support.
-
-If you are using Ubuntu 14.04, install kernel package `linux-image-generic-lts-vivid`. This package contains a kernel that provides the necessary support
+XFS is the recommended file system for ScyllaDB’s data in production. ScyllaDB is tested primarily on XFS, which handles asynchronous appending writes better than ext4 and btrfs. Linux kernels before 3.15 did not have good asynchronous append support on XFS either, but all the Linux distributions that ScyllaDB supports have newer kernels.
 
 [Troubleshoot](https://docs.scylladb.com/manual/master/troubleshooting/index.md)
 
@@ -35540,6 +35529,10 @@ downloaded and repairs the tablets.
 4. If you restored with `--repair disabled`, run a full repair of the restored table after the restore completes, with
    [nodetool cluster repair](https://docs.scylladb.com/manual/master/operating-scylla/nodetool-commands/cluster/repair.md) on any single node, for example
    `nodetool cluster repair mykeyspace team_roster`.
+   With either repair mode, the restore clears the repair time of the table’s tablets, and the repair that the restore
+   runs does not record a new one. So under `tombstone_gc = {'mode': 'repair'}` no tombstone of the table is purged until a user repair
+   or an auto repair records a new repair time. A table with a replication factor of 1 is the exception: its tombstones
+   are purged without a repair.
 
 #### NOTE
 A replica that is down cannot restore its tablets, so the restore fails rather than wait for it.
@@ -45720,7 +45713,7 @@ If you have your own time servers shared with an application using ScyllaDB, use
 
 ## Set Up RAID and Filesystem
 
-Setting the file system to XFS is the most important and mandatory for production. ScyllaDB will significantly slow down without it.
+XFS is the recommended file system for ScyllaDB’s data in production. ScyllaDB is tested primarily on XFS, which handles asynchronous appending writes better than ext4 and btrfs. Outside developer mode, `scylla_io_setup` refuses a data directory on a file system that makes asynchronous direct I/O writes wait, such as btrfs; see [this article](https://docs.scylladb.com/manual/master/troubleshooting/error-messages/kb-fs-not-qualified-aio.md).
 
 The script `/usr/lib/scylla/scylla_raid_setup` performs the necessary RAID configuration and XFS filesystem creation for ScyllaDB.
 

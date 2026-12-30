@@ -515,6 +515,8 @@ nodetool<span class="w"> </span>cluster<span class="w"> </span>backup<span class
 </div>
 <p>Repeat the <code class="docutils literal notranslate"><span class="pre">--location</span></code> option for each datacenter the keyspace replicates to. If the snapshot does not exist yet, <code class="docutils literal notranslate"><span class="pre">nodetool</span> <span class="pre">cluster</span> <span class="pre">backup</span></code> takes it,
 so the first command is optional. A backup that failed part-way can be run again with the same parameters; SSTables that were already uploaded are skipped.
+If a node no longer has the files of an SSTable of the snapshot, the backup fails again. This occurs after the snapshot is cleared, or if ScyllaDB 2026.4.2
+or an earlier version deleted the files with <code class="docutils literal notranslate"><span class="pre">--move-files</span></code>, but did not mark the SSTable as uploaded. To back up the data, take a new snapshot.
 With <code class="docutils literal notranslate"><span class="pre">--move-files</span></code>, each node deletes the SSTable files it uploaded from its local disk. Unlike the per-node backup, the other snapshot files,
 such as <code class="docutils literal notranslate"><span class="pre">manifest.json</span></code> and <code class="docutils literal notranslate"><span class="pre">schema.cql</span></code>, stay in the snapshot directory until the snapshot is cleared.</p>
 <p>To snapshot and back up tables from several keyspaces together, select them with <code class="docutils literal notranslate"><span class="pre">--tables</span> <span class="pre">&lt;keyspace&gt;[:&lt;table&gt;[,&lt;table&gt;...]]</span></code>
@@ -1261,7 +1263,7 @@ nodetool<span class="w"> </span>backup<span class="w"> </span>--endpoint<span cl
             
                 <div class="footer-bottom__last-updated">
                     
-                        Last updated on 27 Oct 2026.
+                        Last updated on 11 Dec 2026.
                     
                 </div>
             

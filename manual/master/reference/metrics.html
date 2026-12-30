@@ -1351,6 +1351,51 @@
 </div></blockquote>
 </dd></dl>
 
+<dl class="std metrics_option" id="metricsprop-scylla-logstor-tied-writes">
+<dt class="sig sig-object std" id="metrics_option-scylla_logstor_tied_writes">
+<span class="sig-name descname"><span class="pre">scylla_logstor_tied_writes</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_tied_writes" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Counts the writes that found a stored record of the same key with the same timestamp.</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">logstor</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">tied_writes</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-logstor-tied-writes-contained">
+<dt class="sig sig-object std" id="metrics_option-scylla_logstor_tied_writes_contained">
+<span class="sig-name descname"><span class="pre">scylla_logstor_tied_writes_contained</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_tied_writes_contained" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Counts the writes that stored nothing, because the stored record with the same timestamp already had their content.</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">logstor</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">tied_writes_contained</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-logstor-tied-writes-merged">
+<dt class="sig sig-object std" id="metrics_option-scylla_logstor_tied_writes_merged">
+<span class="sig-name descname"><span class="pre">scylla_logstor_tied_writes_merged</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_tied_writes_merged" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Counts the writes that stored the merge of their record and the stored record with the same timestamp.</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">logstor</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">tied_writes_merged</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
 </section>
 <section id="main">
 <h2>Main<a class="headerlink" href="#main" title="Link to this heading">¶</a></h2>
@@ -4037,7 +4082,7 @@
 <dt class="sig sig-object std" id="metrics_option-scylla_logstor_sm_space_utilization">
 <span class="sig-name descname"><span class="pre">scylla_logstor_sm_space_utilization</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_sm_space_utilization" title="Link to this definition">¶</a></dt>
 <dd><blockquote>
-<div><p>Fraction of the usable capacity of the shard that the padded live record bytes take. The usable capacity leaves out the segments that logstor keeps for compaction.</p>
+<div><p>Fraction of the usable capacity of the shard that the padded live record bytes take. The usable capacity leaves out the segments that logstor keeps for compaction and for the separator.</p>
 </div></blockquote>
 <blockquote>
 <div><ul class="simple">
@@ -4134,6 +4179,21 @@
 <li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
 <li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">logstor_sm</span></code></p></li>
 <li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">segment_pool_normal_segments_wait</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-logstor-sm-segment-pool-separator-segments-wait">
+<dt class="sig sig-object std" id="metrics_option-scylla_logstor_sm_segment_pool_separator_segments_wait">
+<span class="sig-name descname"><span class="pre">scylla_logstor_sm_segment_pool_separator_segments_wait</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_sm_segment_pool_separator_segments_wait" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Counts the times a separator flush waited for a segment from the segment pool.</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">logstor_sm</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">segment_pool_separator_segments_wait</span></code></p></li>
 </ul>
 </div></blockquote>
 </dd></dl>
@@ -4247,7 +4307,7 @@
 <dt class="sig sig-object std" id="metrics_option-scylla_logstor_sm_segment_allocation_failures">
 <span class="sig-name descname"><span class="pre">scylla_logstor_sm_segment_allocation_failures</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_sm_segment_allocation_failures" title="Link to this definition">¶</a></dt>
 <dd><blockquote>
-<div><p>Counts the failed attempts to allocate a segment for the segment pool.</p>
+<div><p>Counts the failed attempts of the segment pool refill to allocate a segment.</p>
 </div></blockquote>
 <blockquote>
 <div><ul class="simple">

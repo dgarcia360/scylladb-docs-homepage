@@ -461,7 +461,11 @@ Monitor the task with the <a class="reference internal" href="../../nodetool-com
 <code class="docutils literal notranslate"><span class="pre">nodetool</span> <span class="pre">tasks</span> <span class="pre">wait</span> <span class="pre">&lt;task</span> <span class="pre">ID&gt;</span></code> to wait for it to finish, or <code class="docutils literal notranslate"><span class="pre">nodetool</span> <span class="pre">tasks</span> <span class="pre">status</span> <span class="pre">&lt;task</span> <span class="pre">ID&gt;</span></code> to see its progress.</p></li>
 <li><p>If you restored with <code class="docutils literal notranslate"><span class="pre">--repair</span> <span class="pre">disabled</span></code>, run a full repair of the restored table after the restore completes, with
 <a class="reference internal" href="../../nodetool-commands/cluster/repair.html"><span class="doc">nodetool cluster repair</span></a> on any single node, for example
-<code class="docutils literal notranslate"><span class="pre">nodetool</span> <span class="pre">cluster</span> <span class="pre">repair</span> <span class="pre">mykeyspace</span> <span class="pre">team_roster</span></code>.</p></li>
+<code class="docutils literal notranslate"><span class="pre">nodetool</span> <span class="pre">cluster</span> <span class="pre">repair</span> <span class="pre">mykeyspace</span> <span class="pre">team_roster</span></code>.
+With either repair mode, the restore clears the repair time of the table’s tablets, and the repair that the restore
+runs does not record a new one. So under <code class="docutils literal notranslate"><span class="pre">tombstone_gc</span> <span class="pre">=</span> <span class="pre">{'mode':</span> <span class="pre">'repair'}</span></code> no tombstone of the table is purged until a user repair
+or an auto repair records a new repair time. A table with a replication factor of 1 is the exception: its tombstones
+are purged without a repair.</p></li>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -1346,7 +1350,7 @@ drwx------<span class="w"> </span><span class="m">2</span><span class="w"> </spa
             
                 <div class="footer-bottom__last-updated">
                     
-                        Last updated on 26 Nov 2026.
+                        Last updated on 01 Dec 2026.
                     
                 </div>
             

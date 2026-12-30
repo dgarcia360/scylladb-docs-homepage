@@ -10,7 +10,7 @@
         <meta name="viewport" content="width=device-width initial-scale=1" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <title>
-             Error message “File system on /var/lib/scylla is not qualified for seastar AIO” on startup | ScyllaDB Docs 
+             Error message “Linux AIO is not supported by filesystem at /var/lib/scylla/data” during setup | ScyllaDB Docs 
         </title>
         <meta name="description" content="ScyllaDB is an Apache Cassandra-compatible NoSQL data store that can handle 1 million transactions per second on a single server." />
         <link rel="icon" href="../../_static/img/favicon.ico" type="image/x-icon" />
@@ -330,7 +330,7 @@
             <a href="index.html" class="bread__highlight">Error Messages</a>
         </span>
     
-    <span class="bread__item bread__item--last">Error message “File system on /var/lib/scylla is not qualified for seastar AIO” on startup</span>
+    <span class="bread__item bread__item--last">Error message “Linux AIO is not supported by filesystem at /var/lib/scylla/data” during setup</span>
 </div>
                     </div>
                 
@@ -365,28 +365,13 @@
 
                     
 
-                    <section id="error-message-file-system-on-var-lib-scylla-is-not-qualified-for-seastar-aio-on-startup">
-<h1>Error message “File system on /var/lib/scylla is not qualified for seastar AIO” on startup<a class="headerlink" href="#error-message-file-system-on-var-lib-scylla-is-not-qualified-for-seastar-aio-on-startup" title="Link to this heading">¶</a></h1>
-<p>During first startup, you may see the error message:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>File<span class="w"> </span>system<span class="w"> </span>on<span class="w"> </span>/var/lib/scylla<span class="w"> </span>is<span class="w"> </span>not<span class="w"> </span>qualified<span class="w"> </span><span class="k">for</span><span class="w"> </span>seastar<span class="w"> </span>AIO
-</pre></div>
-</div>
-<p>There can be two causes for this error:</p>
+                    <section id="error-message-linux-aio-is-not-supported-by-filesystem-at-var-lib-scylla-data-during-setup">
+<h1>Error message “Linux AIO is not supported by filesystem at /var/lib/scylla/data” during setup<a class="headerlink" href="#error-message-linux-aio-is-not-supported-by-filesystem-at-var-lib-scylla-data-during-setup" title="Link to this heading">¶</a></h1>
+<p>Before it measures the disk, <code class="docutils literal notranslate"><span class="pre">scylla_io_setup</span></code> runs the <code class="docutils literal notranslate"><span class="pre">iotune</span></code> tool, which writes to a file in the data directory with asynchronous direct I/O, and checks that the file system only starts these writes, without making the writing thread wait. If the writes wait, ScyllaDB would stall on them, so <code class="docutils literal notranslate"><span class="pre">scylla_io_setup</span></code> stops. XFS and ext4 pass this check, but some file systems fail it: for example, btrfs does.</p>
 <ul class="simple">
-<li><p>You are not using XFS on your data directory</p>
-<ul>
-<li><p>Remedy: format the data directory with XFS</p></li>
+<li><p>Remedy: place the data directory on XFS.</p></li>
 </ul>
-</li>
-<li><p>You are using XFS, but the kernel version is too old; see below for affected kernels</p>
-<ul>
-<li><p>Remedy: upgrade your kernel</p></li>
-</ul>
-</li>
-</ul>
-<p>ScyllaDB requires using the XFS filesystem, since it is the only Linux filesystem with good Asynchronous I/O support. In addition, Linux kernels before 3.15 did not have good asynchronous append support, which is required by ScyllaDB.</p>
-<p>If you are using Red Hat Enterprise Linux or CentOS, use version 7.2 or higher of the operating system. These versions contain a kernel that provides the necessary support.</p>
-<p>If you are using Ubuntu 14.04, install kernel package <code class="docutils literal notranslate"><span class="pre">linux-image-generic-lts-vivid</span></code>. This package contains a kernel that provides the necessary support</p>
+<p>XFS is the recommended file system for ScyllaDB’s data in production. ScyllaDB is tested primarily on XFS, which handles asynchronous appending writes better than ext4 and btrfs. Linux kernels before 3.15 did not have good asynchronous append support on XFS either, but all the Linux distributions that ScyllaDB supports have newer kernels.</p>
 <p><a class="reference internal" href="../index.html"><span class="doc">Troubleshoot</span></a></p>
 </section>
 
@@ -422,7 +407,7 @@
             const themeGithubRepository = true;
             let message = 'Great! Thanks for your feedback.';
             if (themeGithubRepository && !liked) {
-                message = "Thanks for your feedback! Please don't hesitate to <a href='https://github.com/scylladb/scylladb/issues/new?title=docs:%20Issue on page Error message “File system on /var/lib/scylla is not qualified for seastar AIO” on startup&&body=I%20would%20like%20to%20report%20an%20issue%20on%20page%20https://docs.scylladb.com/manual/master/troubleshooting/error-messages/kb-fs-not-qualified-aio%0A%0A%23%23%23%20Problem%0A%0A%23%23%23%20%20Suggest%20a%20fix&labels=documentation'>create an issue</a> if you have any suggestions on how we can improve.";
+                message = "Thanks for your feedback! Please don't hesitate to <a href='https://github.com/scylladb/scylladb/issues/new?title=docs:%20Issue on page Error message “Linux AIO is not supported by filesystem at /var/lib/scylla/data” during setup&&body=I%20would%20like%20to%20report%20an%20issue%20on%20page%20https://docs.scylladb.com/manual/master/troubleshooting/error-messages/kb-fs-not-qualified-aio%0A%0A%23%23%23%20Problem%0A%0A%23%23%23%20%20Suggest%20a%20fix&labels=documentation'>create an issue</a> if you have any suggestions on how we can improve.";
             }
             feedbackMessage.innerHTML = message;
         }
@@ -491,7 +476,7 @@
     
     <ul class="contribute">
         <li class="contribute__item">
-            <a class="button button-sm" href="https://github.com/scylladb/scylladb/issues/new?title=docs:%20Issue on page Error message “File system on /var/lib/scylla is not qualified for seastar AIO” on startup&&body=I%20would%20like%20to%20report%20an%20issue%20on%20page%20https://docs.scylladb.com/manual/master/troubleshooting/error-messages/kb-fs-not-qualified-aio%0A%0A%23%23%23%20Problem%0A%0A%23%23%23%20%20Suggest%20a%20fix&labels=documentation"
+            <a class="button button-sm" href="https://github.com/scylladb/scylladb/issues/new?title=docs:%20Issue on page Error message “Linux AIO is not supported by filesystem at /var/lib/scylla/data” during setup&&body=I%20would%20like%20to%20report%20an%20issue%20on%20page%20https://docs.scylladb.com/manual/master/troubleshooting/error-messages/kb-fs-not-qualified-aio%0A%0A%23%23%23%20Problem%0A%0A%23%23%23%20%20Suggest%20a%20fix&labels=documentation"
                target="_blank">
                 <i class="icon-github" aria-hidden="true"></i>Create an issue
             </a>
@@ -1062,7 +1047,7 @@
             
                 <div class="footer-bottom__last-updated">
                     
-                        Last updated on 01 Jul 2024.
+                        Last updated on 22 Nov 2026.
                     
                 </div>
             

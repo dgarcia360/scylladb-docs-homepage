@@ -520,7 +520,7 @@ That’s why we recommend skipping running scylla_io_setup when provisioning a n
 </section>
 <section id="set-up-raid-and-filesystem">
 <h2>Set Up RAID and Filesystem<a class="headerlink" href="#set-up-raid-and-filesystem" title="Link to this heading">¶</a></h2>
-<p>Setting the file system to XFS is the most important and mandatory for production. ScyllaDB will significantly slow down without it.</p>
+<p>XFS is the recommended file system for ScyllaDB’s data in production. ScyllaDB is tested primarily on XFS, which handles asynchronous appending writes better than ext4 and btrfs. Outside developer mode, <code class="code docutils literal notranslate"><span class="pre">scylla_io_setup</span></code> refuses a data directory on a file system that makes asynchronous direct I/O writes wait, such as btrfs; see <a class="reference internal" href="../troubleshooting/error-messages/kb-fs-not-qualified-aio.html"><span class="doc">this article</span></a>.</p>
 <p>The script <code class="code docutils literal notranslate"><span class="pre">/usr/lib/scylla/scylla_raid_setup</span></code> performs the necessary RAID configuration and XFS filesystem creation for ScyllaDB.</p>
 <p>Arguments to the script are</p>
 <ul class="simple">
