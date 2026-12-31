@@ -16,7 +16,7 @@ For more information on each of the SSTable formats, see below:
 | SSTable Version   | ScyllaDB Version   |
 |-------------------|--------------------|
 | 3.x (‘mu’)        | 2027.1 and above   |
-| 3.x (‘mt’)        | 2026.2 and above   |
+| 3.x (‘mt’)        | 2026.1 and above   |
 | 3.x (‘ms’)        | 2025.4 and above   |
 | 3.x (`me`)        | 2022.2 and above   |
 | 3.x (`md`)        | 2021.1             |
@@ -36,11 +36,11 @@ For more information on each of the SSTable formats, see below:
   supported for reads, which is essential for restoring clusters from existing
   backups.
 
-## The ms Format: Trie-Based SSTable Index
+## Trie-Based SSTable Index
 
-The `ms` format introduces a *trie-based* SSTable index.
+The `ms`, `mt` and `mu` formats use a *trie-based* SSTable index.
 
-For a detailed description of the trie index format, see [SSTable ms Index](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-ms-index.md).
+For a detailed description of the trie index format, see [SSTable Trie-Based Index](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-trie-index.md).
 
 For more information about ScyllaDB 2.x SSTable formats, see below:
 

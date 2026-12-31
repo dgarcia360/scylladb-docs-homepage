@@ -364,7 +364,7 @@
                     <section id="maintenance-socket">
 <h1>Maintenance socket<a class="headerlink" href="#maintenance-socket" title="Link to this heading">¶</a></h1>
 <p>It enables interaction with the node through CQL protocol without authentication. It gives full-permission access.
-The maintenance socket is available by Unix domain socket with file permissions <cite>755</cite>, thus it is not accessible from outside of the node and from other POSIX groups on the node.
+The maintenance socket is available by Unix domain socket with file permissions <cite>660</cite> (read and write for the owning user and group), thus it is not accessible from outside of the node and from other POSIX groups on the node.
 It is created before the node joins the cluster.</p>
 <p>To set up the maintenance socket, use the <cite>maintenance-socket</cite> option when starting the node.</p>
 <ul class="simple">
@@ -1098,7 +1098,7 @@ To connect to the maintenance socket, the user can add themselves to the ‘scyl
             
                 <div class="footer-bottom__last-updated">
                     
-                        Last updated on 08 Mar 2024.
+                        Last updated on 18 Dec 2026.
                     
                 </div>
             

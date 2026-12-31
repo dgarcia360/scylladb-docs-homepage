@@ -766,8 +766,8 @@ one slot only.</p>
 <section id="rows-db-nans-and-varints-in-keys">
 <h2>Rows.db: NaNs and varints in keys<a class="headerlink" href="#rows-db-nans-and-varints-in-keys" title="Link to this heading">¶</a></h2>
 <p>The keys of the row index are clustering keys in a byte-comparable encoding.
-The encoded keys must be ordered like the keys are in the partition. In <code class="docutils literal notranslate"><span class="pre">mt</span></code>,
-two kinds of values break this rule:</p>
+The encoded keys must be ordered like the keys are in the partition. In <code class="docutils literal notranslate"><span class="pre">ms</span></code>
+and <code class="docutils literal notranslate"><span class="pre">mt</span></code>, two kinds of values break this rule:</p>
 <ul class="simple">
 <li><p>A NaN of a <code class="docutils literal notranslate"><span class="pre">float</span></code> or a <code class="docutils literal notranslate"><span class="pre">double</span></code> is encoded from its bits. All NaNs are
 equal to each other and greater than any other value. But a NaN with its
@@ -882,12 +882,12 @@ writer must not set feature bits in an earlier format.</p>
                         <div class="content-navigation">
     <div class="navigation navigation--prev">
         
-            <a class="navigation__link" href="sstable-ms-index.html">
+            <a class="navigation__link" href="sstable-trie-index.html">
                 <button class="navigation__button">
                     <i class="icon-chevron-left"></i>
                 </button>
                 <div class="navigation__title">
-                    <span class="colored">PREVIOUS</span> <br />SSTable ms Index: Trie-Based Format
+                    <span class="colored">PREVIOUS</span> <br />SSTable Trie-Based Index (ms/mt/mu format)
                 </div>
             </a>
         
@@ -1515,7 +1515,7 @@ writer must not set feature bits in an earlier format.</p>
             
                 <div class="footer-bottom__last-updated">
                     
-                        Last updated on 09 Dec 2026.
+                        Last updated on 10 Dec 2026.
                     
                 </div>
             

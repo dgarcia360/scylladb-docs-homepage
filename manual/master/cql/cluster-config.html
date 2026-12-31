@@ -724,6 +724,24 @@ On links where packet count matters more than bytes, set it near the MTU payload
 <code class="docutils literal notranslate"><span class="pre">8900</span></code> with jumbo frames) so only responses spanning several packets are compressed. Must
 be between <code class="docutils literal notranslate"><span class="pre">32</span></code> and <code class="docutils literal notranslate"><span class="pre">1048576</span></code> (1 MiB). Default: <code class="docutils literal notranslate"><span class="pre">64</span></code>.</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">logstor_critical_disk_utilization_level</span></code></p></td>
+<td><p>float</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code>, <code class="docutils literal notranslate"><span class="pre">DATACENTER</span></code>, <code class="docutils literal notranslate"><span class="pre">RACK</span></code>, <code class="docutils literal notranslate"><span class="pre">NODE</span></code></p></td>
+<td><p>The fraction of a shard’s usable logstor disk space above which the shard rejects writes
+that add live data to logstor tables, with a critical disk utilization error. Deletes, and
+overwrites that do not grow the record, are still accepted. The usable space excludes the
+segments that logstor reserves for compaction and for the separator. Range: greater than 0,
+at most 1; <code class="docutils literal notranslate"><span class="pre">1</span></code> disables the check. Default: <code class="docutils literal notranslate"><span class="pre">0.9</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">logstor_critical_memory_utilization_level</span></code></p></td>
+<td><p>float</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code>, <code class="docutils literal notranslate"><span class="pre">DATACENTER</span></code>, <code class="docutils literal notranslate"><span class="pre">RACK</span></code>, <code class="docutils literal notranslate"><span class="pre">NODE</span></code></p></td>
+<td><p>The fraction of a shard’s memory that logstor, mostly its index, can use before the shard
+rejects writes that add keys to logstor tables, with a critical disk utilization error.
+Deletes and overwrites of existing keys are still accepted, but do not free index memory;
+truncating or dropping a table, or migrating tablets to other nodes, does. Range: greater
+than 0, at most 1; <code class="docutils literal notranslate"><span class="pre">1</span></code> disables the check. Default: <code class="docutils literal notranslate"><span class="pre">0.6</span></code>.</p></td>
+</tr>
 </tbody>
 </table>
 <section id="options-also-set-in-scylla-yaml">
@@ -1472,7 +1490,7 @@ stored value, each node uses its <code class="docutils literal notranslate"><spa
             
                 <div class="footer-bottom__last-updated">
                     
-                        Last updated on 15 Dec 2026.
+                        Last updated on 17 Dec 2026.
                     
                 </div>
             

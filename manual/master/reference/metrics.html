@@ -1396,6 +1396,21 @@
 </div></blockquote>
 </dd></dl>
 
+<dl class="std metrics_option" id="metricsprop-scylla-logstor-writes-rejected-memory">
+<dt class="sig sig-object std" id="metrics_option-scylla_logstor_writes_rejected_memory">
+<span class="sig-name descname"><span class="pre">scylla_logstor_writes_rejected_memory</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_writes_rejected_memory" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Counts the writes that the shard rejected because they add a key to the index while the logstor memory takes more of the shard memory than logstor_critical_memory_utilization_level allows. write_failures does not count them.</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">logstor</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">writes_rejected_memory</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
 </section>
 <section id="main">
 <h2>Main<a class="headerlink" href="#main" title="Link to this heading">¶</a></h2>
@@ -4667,7 +4682,7 @@
 <dt class="sig sig-object std" id="metrics_option-scylla_logstor_sm_separator_flush_failures">
 <span class="sig-name descname"><span class="pre">scylla_logstor_sm_separator_flush_failures</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_sm_separator_flush_failures" title="Link to this definition">¶</a></dt>
 <dd><blockquote>
-<div><p>Counts number of logstor separator flush failures.</p>
+<div><p>Counts the failed attempts of separator flushes. A failed attempt is tried again until the table or logstor stops.</p>
 </div></blockquote>
 <blockquote>
 <div><ul class="simple">
@@ -4682,7 +4697,7 @@
 <dt class="sig sig-object std" id="metrics_option-scylla_logstor_sm_separator_task_failures">
 <span class="sig-name descname"><span class="pre">scylla_logstor_sm_separator_task_failures</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_sm_separator_task_failures" title="Link to this definition">¶</a></dt>
 <dd><blockquote>
-<div><p>Counts number of logstor separator task failures.</p>
+<div><p>Counts the failed attempts of separator tasks to move records to the separator buffers of their compaction groups. A failed attempt is tried again until the table of the records or logstor stops.</p>
 </div></blockquote>
 <blockquote>
 <div><ul class="simple">
@@ -5360,7 +5375,7 @@
 <dt class="sig sig-object std" id="metrics_option-scylla_sstables_single_partition_reads">
 <span class="sig-name descname"><span class="pre">scylla_sstables_single_partition_reads</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_single_partition_reads" title="Link to this definition">¶</a></dt>
 <dd><blockquote>
-<div><p>Number of single partition flat mutation reads</p>
+<div><p>Number of single partition reads</p>
 </div></blockquote>
 <blockquote>
 <div><ul class="simple">
@@ -5375,7 +5390,7 @@
 <dt class="sig sig-object std" id="metrics_option-scylla_sstables_range_partition_reads">
 <span class="sig-name descname"><span class="pre">scylla_sstables_range_partition_reads</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_range_partition_reads" title="Link to this definition">¶</a></dt>
 <dd><blockquote>
-<div><p>Number of partition range flat mutation reads</p>
+<div><p>Number of partition range reads</p>
 </div></blockquote>
 <blockquote>
 <div><ul class="simple">

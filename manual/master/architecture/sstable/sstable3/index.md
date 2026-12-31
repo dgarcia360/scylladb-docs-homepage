@@ -16,7 +16,7 @@ For more information on each of the SSTable formats, see below:
 | SSTable Version   | ScyllaDB Version   |
 |-------------------|--------------------|
 | 3.x (‘mu’)        | 2027.1 and above   |
-| 3.x (‘mt’)        | 2026.2 and above   |
+| 3.x (‘mt’)        | 2026.1 and above   |
 | 3.x (‘ms’)        | 2025.4 and above   |
 | 3.x (`me`)        | 2022.2 and above   |
 | 3.x (`md`)        | 2021.1             |
@@ -36,11 +36,11 @@ For more information on each of the SSTable formats, see below:
   supported for reads, which is essential for restoring clusters from existing
   backups.
 
-## The ms Format: Trie-Based SSTable Index
+## Trie-Based SSTable Index
 
-The `ms` format introduces a *trie-based* SSTable index.
+The `ms`, `mt` and `mu` formats use a *trie-based* SSTable index.
 
-For a detailed description of the trie index format, see [SSTable ms Index](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-ms-index.md).
+For a detailed description of the trie index format, see [SSTable Trie-Based Index](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-trie-index.md).
 
 ## Additional Information
 
@@ -50,6 +50,6 @@ For more information on ScyllaDB 3.x SSTable formats, see below:
 * [SSTable 3.0 Statistics](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstables-3-statistics.md)
 * [SSTable 3.0 Summary](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstables-3-summary.md)
 * [SSTable 3.0 Index (me/md format)](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstables-3-index.md)
-* [SSTable ms Index (Trie-Based)](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-ms-index.md)
+* [SSTable Trie-Based Index (ms/mt/mu format)](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-trie-index.md)
 * [SSTable mu Format (Physical Index Positions)](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-mu-format.md)
 * [SSTable 3.0 Format in ScyllaDB](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-format.md)

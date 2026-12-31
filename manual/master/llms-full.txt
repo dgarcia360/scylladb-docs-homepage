@@ -934,7 +934,7 @@ For more information on each of the SSTable formats, see below:
 | SSTable Version   | ScyllaDB Version   |
 |-------------------|--------------------|
 | 3.x (‘mu’)        | 2027.1 and above   |
-| 3.x (‘mt’)        | 2026.2 and above   |
+| 3.x (‘mt’)        | 2026.1 and above   |
 | 3.x (‘ms’)        | 2025.4 and above   |
 | 3.x (`me`)        | 2022.2 and above   |
 | 3.x (`md`)        | 2021.1             |
@@ -954,11 +954,11 @@ For more information on each of the SSTable formats, see below:
   supported for reads, which is essential for restoring clusters from existing
   backups.
 
-## The ms Format: Trie-Based SSTable Index
+## Trie-Based SSTable Index
 
-The `ms` format introduces a *trie-based* SSTable index.
+The `ms`, `mt` and `mu` formats use a *trie-based* SSTable index.
 
-For a detailed description of the trie index format, see [SSTable ms Index](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-ms-index.md).
+For a detailed description of the trie index format, see [SSTable Trie-Based Index](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-trie-index.md).
 
 
 # index.md
@@ -1102,7 +1102,7 @@ For more information on each of the SSTable formats, see below:
 | SSTable Version   | ScyllaDB Version   |
 |-------------------|--------------------|
 | 3.x (‘mu’)        | 2027.1 and above   |
-| 3.x (‘mt’)        | 2026.2 and above   |
+| 3.x (‘mt’)        | 2026.1 and above   |
 | 3.x (‘ms’)        | 2025.4 and above   |
 | 3.x (`me`)        | 2022.2 and above   |
 | 3.x (`md`)        | 2021.1             |
@@ -1122,11 +1122,11 @@ For more information on each of the SSTable formats, see below:
   supported for reads, which is essential for restoring clusters from existing
   backups.
 
-## The ms Format: Trie-Based SSTable Index
+## Trie-Based SSTable Index
 
-The `ms` format introduces a *trie-based* SSTable index.
+The `ms`, `mt` and `mu` formats use a *trie-based* SSTable index.
 
-For a detailed description of the trie index format, see [SSTable ms Index](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-ms-index.md).
+For a detailed description of the trie index format, see [SSTable Trie-Based Index](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-trie-index.md).
 
 ## Additional Information
 
@@ -1136,7 +1136,7 @@ For more information on ScyllaDB 3.x SSTable formats, see below:
 * [SSTable 3.0 Statistics](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstables-3-statistics.md)
 * [SSTable 3.0 Summary](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstables-3-summary.md)
 * [SSTable 3.0 Index (me/md format)](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstables-3-index.md)
-* [SSTable ms Index (Trie-Based)](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-ms-index.md)
+* [SSTable Trie-Based Index (ms/mt/mu format)](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-trie-index.md)
 * [SSTable mu Format (Physical Index Positions)](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-mu-format.md)
 * [SSTable 3.0 Format in ScyllaDB](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-format.md)
 
@@ -1161,7 +1161,7 @@ For more information on each of the SSTable formats, see below:
 | SSTable Version   | ScyllaDB Version   |
 |-------------------|--------------------|
 | 3.x (‘mu’)        | 2027.1 and above   |
-| 3.x (‘mt’)        | 2026.2 and above   |
+| 3.x (‘mt’)        | 2026.1 and above   |
 | 3.x (‘ms’)        | 2025.4 and above   |
 | 3.x (`me`)        | 2022.2 and above   |
 | 3.x (`md`)        | 2021.1             |
@@ -1181,11 +1181,11 @@ For more information on each of the SSTable formats, see below:
   supported for reads, which is essential for restoring clusters from existing
   backups.
 
-## The ms Format: Trie-Based SSTable Index
+## Trie-Based SSTable Index
 
-The `ms` format introduces a *trie-based* SSTable index.
+The `ms`, `mt` and `mu` formats use a *trie-based* SSTable index.
 
-For a detailed description of the trie index format, see [SSTable ms Index](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-ms-index.md).
+For a detailed description of the trie index format, see [SSTable Trie-Based Index](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-trie-index.md).
 
 For more information about ScyllaDB 2.x SSTable formats, see below:
 
@@ -10675,6 +10675,8 @@ SELECT value FROM system.scylla_local WHERE key = 'initial_cluster_config';
 | `compaction_rate_matching_controller_responsiveness`             | float          | `CLUSTER`                               | How strongly each update of the rate-matching compaction controller moves the shares of<br/>regular compaction toward its target: it scales them by<br/>(target rate / achieved rate)^responsiveness. Lower values move the shares more<br/>gradually. Range: greater than 0, at most 1. Default: `0.3`.                                                                                                                                                                                                                                                                                      |
 | `compaction_rate_matching_controller_max_step`                   | float          | `CLUSTER`                               | The most the rate-matching compaction controller can change the shares of regular<br/>compaction by in one update, as a factor, either way. Range: greater than 1.<br/>Default: `2`.                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `cql_response_compression_threshold_in_bytes`                    | integer        | `CLUSTER`                               | CQL responses with a body smaller than this are sent uncompressed, even on connections that<br/>negotiated compression; compressing small bodies costs CPU and saves few or no bytes. CQL<br/>response bodies under 32 bytes grow under lz4, so the minimum, `32`, compresses every<br/>response large enough to shrink.<br/>On links where packet count matters more than bytes, set it near the MTU payload (for example `1400`, or<br/>`8900` with jumbo frames) so only responses spanning several packets are compressed. Must<br/>be between `32` and `1048576` (1 MiB). Default: `64`. |
+| `logstor_critical_disk_utilization_level`                        | float          | `CLUSTER`, `DATACENTER`, `RACK`, `NODE` | The fraction of a shard’s usable logstor disk space above which the shard rejects writes<br/>that add live data to logstor tables, with a critical disk utilization error. Deletes, and<br/>overwrites that do not grow the record, are still accepted. The usable space excludes the<br/>segments that logstor reserves for compaction and for the separator. Range: greater than 0,<br/>at most 1; `1` disables the check. Default: `0.9`.                                                                                                                                                  |
+| `logstor_critical_memory_utilization_level`                      | float          | `CLUSTER`, `DATACENTER`, `RACK`, `NODE` | The fraction of a shard’s memory that logstor, mostly its index, can use before the shard<br/>rejects writes that add keys to logstor tables, with a critical disk utilization error.<br/>Deletes and overwrites of existing keys are still accepted, but do not free index memory;<br/>truncating or dropping a table, or migrating tablets to other nodes, does. Range: greater<br/>than 0, at most 1; `1` disables the check. Default: `0.6`.                                                                                                                                              |
 
 <a id="cql-cluster-config-yaml-options"></a>
 
@@ -13419,16 +13421,6 @@ through CQL and are automatically applied by all nodes in the cluster. See
 
 > * **Type:** `float`
 > * **Default value:** `2000`
-> * Liveness: `True`
-
-<a id="confprop-logstor-critical-disk-utilization-level"></a>
-
-### logstor_critical_disk_utilization_level
-
-> Fraction of the usable logstor store of a shard that live data may take. Above it, the shard rejects the writes to logstor tables that add live data with a critical disk utilization error.     A delete or an overwrite of an existing key passes when its record is not larger than the old one, so that the shard can go back under the level.     The usable store is the logstor disk of the shard less the segments that logstor keeps for compaction and for the separator.     A value of 1 disables the check. The shard ignores a value outside (0, 1] with a warning and keeps the level in effect, which at start is the default.
-
-> * **Type:** `double`
-> * **Default value:** `replica::logstor::default_critical_disk_utilization_level`
 > * Liveness: `True`
 
 <a id="confgroup-cache-and-index-settings"></a>
@@ -30400,7 +30392,7 @@ REST API works as usual, but some routes are disabled:
 # Maintenance socket
 
 It enables interaction with the node through CQL protocol without authentication. It gives full-permission access.
-The maintenance socket is available by Unix domain socket with file permissions 755, thus it is not accessible from outside of the node and from other POSIX groups on the node.
+The maintenance socket is available by Unix domain socket with file permissions 660 (read and write for the owning user and group), thus it is not accessible from outside of the node and from other POSIX groups on the node.
 It is created before the node joins the cluster.
 
 To set up the maintenance socket, use the maintenance-socket option when starting the node.
@@ -43073,12 +43065,20 @@ cores competing for the same data.
 
 ## SSTable Format Variants
 
-ScyllaDB 3.x SSTables come in three format variants, selected via the `sstable_format`
+ScyllaDB 3.x SSTables come in several format variants, selected via the `sstable_format`
 parameter in `scylla.yaml`:
 
+`mu`
+: Extends `mt` with physical index positions.
+  For details, see [SSTable mu Format (Physical Index Positions)](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-mu-format.md).
+
+`mt`
+: Uses a trie-based SSTable index. Set in the default `scylla.yaml` since ScyllaDB 2026.2.
+  For details, see [SSTable Trie-Based Index (ms/mt/mu format)](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-trie-index.md).
+
 `ms`
-: Introduces a trie-based SSTable index.
-  For details, see [SSTable ms Index (Trie-Based)](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-ms-index.md).
+: An earlier format with a trie-based index, superseded by `mt`.
+  If the `sstable_format` parameter is set to `ms`, `mt` files are written.
 
 `me`
 : The baseline 3.x format, default from ScyllaDB 2022.2 through 2026.1.
@@ -43087,8 +43087,8 @@ parameter in `scylla.yaml`:
 : An earlier 3.x variant. Only used when upgrading from an existing `md` cluster.
   The `sstable_format` parameter is ignored if set to `md`.
 
-Existing SSTables are not rewritten automatically when upgrading to 2026.2.
-They are upgraded to the `ms` format on the next compaction.
+Existing SSTables are not rewritten automatically when ScyllaDB is upgraded or when
+`sstable_format` is changed. They are rewritten in the selected format on the next compaction.
 
 [ScyllaDB Architecture](https://docs.scylladb.com/manual/master/architecture/index.md)
 
@@ -43640,51 +43640,6 @@ timestamp
 [ScyllaDB Architecture](https://docs.scylladb.com/manual/master/architecture/index.md)
 
 
-# sstable-ms-index.md
-
-<a id="sstable-ms-index"></a>
-
-# SSTable ms Index: Trie-Based Format
-
-The `ms` format introduces a trie-based partition index, replacing the previous
-Cassandra 3.0 index format used by `me` and `md`.
-
-## Benefits
-
-Compared to the previous format, the trie-based index provides:
-
-* **Reduced memory footprint** - less in-memory index data per SSTable.
-* **Faster partition lookups** - more efficient index traversal.
-* **Smaller on-disk index files** - shared key prefixes reduce redundant storage.
-
-## Configuring ms Format
-
-### New Clusters (2026.2 and Later)
-
-Starting with ScyllaDB 2026.2, `ms` is the default value for `sstable_format` in the
-default `scylla.yaml`. Clusters created with ScyllaDB 2026.2 use the `ms` format unless
-the configuration is changed.
-
-### Upgraded Clusters
-
-Clusters upgraded from an earlier version continue to use the format specified in their
-`scylla.yaml`. To switch to the `ms` format, add the following to `scylla.yaml`:
-
-```yaml
-sstable_format: ms
-```
-
-After the node configuration is updated, newly created SSTables will use the `ms` format.
-
-Existing SSTables are not automatically converted. They will be rewritten in `ms` format
-during the next compaction. Conversion can be triggered using `nodetool upgradesstables -a`
-after updating the node configuration.
-
-## Related Topics
-
-* [SSTable 3.0 Format in ScyllaDB](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-format.md) - overview of 3.x format variants
-
-
 # sstable-mu-format.md
 
 <a id="sstable-mu-format"></a>
@@ -44045,8 +44000,8 @@ one slot only.
 ## Rows.db: NaNs and varints in keys
 
 The keys of the row index are clustering keys in a byte-comparable encoding.
-The encoded keys must be ordered like the keys are in the partition. In `mt`,
-two kinds of values break this rule:
+The encoded keys must be ordered like the keys are in the partition. In `ms`
+and `mt`, two kinds of values break this rule:
 
 * A NaN of a `float` or a `double` is encoded from its bits. All NaNs are
   equal to each other and greater than any other value. But a NaN with its
@@ -44133,6 +44088,71 @@ struct summary_la {
 ```
 
 [ScyllaDB Architecture](https://docs.scylladb.com/manual/master/architecture/index.md)
+
+
+# sstable-trie-index.md
+
+<a id="sstable-trie-index"></a>
+
+# SSTable Trie-Based Index (ms/mt/mu format)
+
+The `ms`, `mt` and `mu` formats use a trie-based partition index, replacing the previous
+Cassandra 3.0 index format used by `me` and `md`.
+
+## Benefits
+
+Compared to the previous format, the trie-based index provides:
+
+* **Reduced memory footprint** - less in-memory index data per SSTable.
+* **Faster partition lookups** - more efficient index traversal.
+* **Smaller on-disk index files** - shared key prefixes reduce redundant storage.
+
+## Formats with a Trie-Based Index
+
+`mt`
+: The default format.
+
+`mu`
+: A variant of `mt` which does not need to keep the chunk offsets of compressed SSTables
+  in memory. For details, see [SSTable mu Format](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-mu-format.md).
+
+`ms`
+: The first format with a trie-based index. It is superseded by `mt` and should not be used:
+  its encoding of partition keys in the index cannot represent every valid SSTable.
+  Existing `ms` SSTables remain readable. If `sstable_format` is set to `ms`,
+  ScyllaDB writes `mt` SSTables instead.
+
+## Configuring the Format
+
+### New Clusters
+
+Starting with ScyllaDB 2026.2, the default `scylla.yaml` sets `sstable_format` to `mt`.
+New clusters use the `mt` format unless the configuration is changed.
+
+### Upgraded Clusters
+
+Clusters upgraded from an earlier version continue to use the format specified in their
+`scylla.yaml`. If `scylla.yaml` does not specify `sstable_format`, the `mt` format is
+used starting with ScyllaDB 2027.1, and the `me` format is used in earlier versions.
+
+To switch to the `mt` format, set the following in `scylla.yaml`:
+
+```yaml
+sstable_format: mt
+```
+
+To use the `mu` format, set `sstable_format` to `mu` instead.
+
+After the node configuration is updated, newly created SSTables will use the selected format.
+
+Existing SSTables are not automatically converted. They will be rewritten in the selected format
+during the next compaction. Conversion can be triggered using `nodetool upgradesstables -a`
+after updating the node configuration.
+
+## Related Topics
+
+* [SSTable 3.0 Format in ScyllaDB](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-format.md) - overview of 3.x format variants
+* [SSTable mu Format (Physical Index Positions)](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-mu-format.md)
 
 
 # sstableinfo.md
@@ -48648,6 +48668,38 @@ We recommend upgrading the Monitoring Stack to the latest version.
 * Object storage endpoints (S3, GCS or S3-compatible), AWS STS, and the GCS
   OAuth token server (the `token_uri` in the service-account credentials) must
   support TLS 1.3. Their TLS settings cannot be overridden.
+
+**Check Security Options**
+
+2027.1 refuses to start if `scylla.yaml` sets one of the following options
+to a value that it cannot use. Earlier versions start without the protection.
+
+Correcting such a value turns the protection on, which can cut off clients or other
+nodes that do not use it yet. Before the upgrade, set the value that matches the
+current behavior, for example `internode_encryption: none`, `enabled: false` or
+`authenticator: AllowAllAuthenticator`. Turn the protection on after the upgrade. For
+inter-node encryption, follow
+[the procedure without downtime](https://docs.scylladb.com/manual/master/operating-scylla/security/node-node-encryption.md).
+
+* `authenticator`, `authorizer` and `alternator_enforce_authorization`.
+  Earlier versions log `Invalid value for authenticator`,
+  `Invalid value for authorizer` or `bad conversion` at startup. The names of
+  the authenticators and authorizers are case-sensitive.
+  `alternator_enforce_authorization` must be a YAML boolean, such as `true`,
+  `false`, `yes` or `no`: `1` and `0` are refused in `scylla.yaml`, although
+  the command line accepts them.
+* `system_info_encryption` and `user_info_encryption`, if they are not a map, or
+  have a key without a value, or with a list. Earlier versions log `bad conversion`, ignore the whole
+  option and write the data unencrypted.
+* `server_encryption_options`, `client_encryption_options` and
+  `alternator_encryption_options`. `internode_encryption` must be `none`,
+  `all`, `dc`, `rack` or `transitional`, the last four in lower case.
+  `enabled` must be `true` or `false`, and `require_client_auth` must be
+  `true`, `false` or `optional`. `1`, `0`, `no`, `off` and `n` keep their
+  meaning. For example, `ALL`, `yes` and `on` are refused, and so are other
+  spellings of “off”, such as `disabled`. A key without a value, or with a list
+  (for example `cipher_suites: [...]`), is refused too, even if TLS is disabled:
+  earlier versions log `bad conversion` and ignore the whole option.
 
 **Check Feature Updates**
 

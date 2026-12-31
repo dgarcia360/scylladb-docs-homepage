@@ -377,11 +377,17 @@ to work more efficiently, avoiding the complexity and delays of multiple
 cores competing for the same data.</p>
 <section id="sstable-format-variants">
 <h2>SSTable Format Variants<a class="headerlink" href="#sstable-format-variants" title="Link to this heading">¶</a></h2>
-<p>ScyllaDB 3.x SSTables come in three format variants, selected via the <code class="docutils literal notranslate"><span class="pre">sstable_format</span></code>
+<p>ScyllaDB 3.x SSTables come in several format variants, selected via the <code class="docutils literal notranslate"><span class="pre">sstable_format</span></code>
 parameter in <code class="docutils literal notranslate"><span class="pre">scylla.yaml</span></code>:</p>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">ms</span></code></dt><dd><p>Introduces a trie-based SSTable index.
-For details, see <a class="reference internal" href="sstable-ms-index.html"><span class="doc">SSTable ms Index (Trie-Based)</span></a>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">mu</span></code></dt><dd><p>Extends <code class="docutils literal notranslate"><span class="pre">mt</span></code> with physical index positions.
+For details, see <a class="reference internal" href="sstable-mu-format.html"><span class="doc">SSTable mu Format (Physical Index Positions)</span></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mt</span></code></dt><dd><p>Uses a trie-based SSTable index. Set in the default <code class="docutils literal notranslate"><span class="pre">scylla.yaml</span></code> since ScyllaDB 2026.2.
+For details, see <a class="reference internal" href="sstable-trie-index.html"><span class="doc">SSTable Trie-Based Index (ms/mt/mu format)</span></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ms</span></code></dt><dd><p>An earlier format with a trie-based index, superseded by <code class="docutils literal notranslate"><span class="pre">mt</span></code>.
+If the <code class="docutils literal notranslate"><span class="pre">sstable_format</span></code> parameter is set to <code class="docutils literal notranslate"><span class="pre">ms</span></code>, <code class="docutils literal notranslate"><span class="pre">mt</span></code> files are written.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">me</span></code></dt><dd><p>The baseline 3.x format, default from ScyllaDB 2022.2 through 2026.1.</p>
 </dd>
@@ -389,8 +395,8 @@ For details, see <a class="reference internal" href="sstable-ms-index.html"><spa
 The <code class="docutils literal notranslate"><span class="pre">sstable_format</span></code> parameter is ignored if set to <code class="docutils literal notranslate"><span class="pre">md</span></code>.</p>
 </dd>
 </dl>
-<p>Existing SSTables are not rewritten automatically when upgrading to 2026.2.
-They are upgraded to the <code class="docutils literal notranslate"><span class="pre">ms</span></code> format on the next compaction.</p>
+<p>Existing SSTables are not rewritten automatically when ScyllaDB is upgraded or when
+<code class="docutils literal notranslate"><span class="pre">sstable_format</span></code> is changed. They are rewritten in the selected format on the next compaction.</p>
 <p><a class="reference internal" href="../../index.html"><span class="doc">ScyllaDB Architecture</span></a></p>
 <p>Copyright</p>
 <p>© 2016, The Apache Software Foundation.</p>
@@ -1081,7 +1087,7 @@ They are upgraded to the <code class="docutils literal notranslate"><span class=
             
                 <div class="footer-bottom__last-updated">
                     
-                        Last updated on 01 Jun 2026.
+                        Last updated on 28 Dec 2026.
                     
                 </div>
             

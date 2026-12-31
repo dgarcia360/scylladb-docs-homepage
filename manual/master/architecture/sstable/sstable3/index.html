@@ -390,7 +390,7 @@ The location of ScyllaDB SSTables is specified in scylla.yaml <code class="docut
 <td><p>2027.1 and above</p></td>
 </tr>
 <tr class="row-odd"><td><p>3.x (‘mt’)</p></td>
-<td><p>2026.2 and above</p></td>
+<td><p>2026.1 and above</p></td>
 </tr>
 <tr class="row-even"><td><p>3.x (‘ms’)</p></td>
 <td><p>2025.4 and above</p></td>
@@ -421,10 +421,10 @@ supported for reads, which is essential for restoring clusters from existing
 backups.</p></li>
 </ul>
 </section>
-<section id="the-ms-format-trie-based-sstable-index">
-<h2>The ms Format: Trie-Based SSTable Index<a class="headerlink" href="#the-ms-format-trie-based-sstable-index" title="Link to this heading">¶</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">ms</span></code> format introduces a <em>trie-based</em> SSTable index.</p>
-<p>For a detailed description of the trie index format, see <a class="reference internal" href="sstable-ms-index.html"><span class="doc">SSTable ms Index</span></a>.</p>
+<section id="trie-based-sstable-index">
+<h2>Trie-Based SSTable Index<a class="headerlink" href="#trie-based-sstable-index" title="Link to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">ms</span></code>, <code class="docutils literal notranslate"><span class="pre">mt</span></code> and <code class="docutils literal notranslate"><span class="pre">mu</span></code> formats use a <em>trie-based</em> SSTable index.</p>
+<p>For a detailed description of the trie index format, see <a class="reference internal" href="sstable-trie-index.html"><span class="doc">SSTable Trie-Based Index</span></a>.</p>
 </section>
 <section id="additional-information">
 <h2>Additional Information<a class="headerlink" href="#additional-information" title="Link to this heading">¶</a></h2>
@@ -434,7 +434,7 @@ backups.</p></li>
 <li><p><a class="reference internal" href="sstables-3-statistics.html"><span class="doc">SSTable 3.0 Statistics</span></a></p></li>
 <li><p><a class="reference internal" href="sstables-3-summary.html"><span class="doc">SSTable 3.0 Summary</span></a></p></li>
 <li><p><a class="reference internal" href="sstables-3-index.html"><span class="doc">SSTable 3.0 Index (me/md format)</span></a></p></li>
-<li><p><a class="reference internal" href="sstable-ms-index.html"><span class="doc">SSTable ms Index (Trie-Based)</span></a></p></li>
+<li><p><a class="reference internal" href="sstable-trie-index.html"><span class="doc">SSTable Trie-Based Index (ms/mt/mu format)</span></a></p></li>
 <li><p><a class="reference internal" href="sstable-mu-format.html"><span class="doc">SSTable mu Format (Physical Index Positions)</span></a></p></li>
 <li><p><a class="reference internal" href="sstable-format.html"><span class="doc">SSTable 3.0 Format in ScyllaDB</span></a></p></li>
 </ul>
@@ -563,7 +563,7 @@ backups.</p></li>
             <ul>
 <li><a class="reference internal" href="#">ScyllaDB SSTable - 3.x</a><ul>
 <li><a class="reference internal" href="#sstable-version-support">SSTable Version Support</a></li>
-<li><a class="reference internal" href="#the-ms-format-trie-based-sstable-index">The ms Format: Trie-Based SSTable Index</a></li>
+<li><a class="reference internal" href="#trie-based-sstable-index">Trie-Based SSTable Index</a></li>
 <li><a class="reference internal" href="#additional-information">Additional Information</a></li>
 </ul>
 </li>
@@ -1126,7 +1126,7 @@ backups.</p></li>
             
                 <div class="footer-bottom__last-updated">
                     
-                        Last updated on 16 Oct 2026.
+                        Last updated on 28 Dec 2026.
                     
                 </div>
             

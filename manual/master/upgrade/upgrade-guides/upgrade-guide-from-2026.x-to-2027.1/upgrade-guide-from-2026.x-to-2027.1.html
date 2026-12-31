@@ -423,6 +423,36 @@ See <a class="reference internal" href="../../../operating-scylla/security/encry
 OAuth token server (the <code class="docutils literal notranslate"><span class="pre">token_uri</span></code> in the service-account credentials) must
 support TLS 1.3. Their TLS settings cannot be overridden.</p></li>
 </ul>
+<p><strong>Check Security Options</strong></p>
+<p>2027.1 refuses to start if <code class="docutils literal notranslate"><span class="pre">scylla.yaml</span></code> sets one of the following options
+to a value that it cannot use. Earlier versions start without the protection.</p>
+<p>Correcting such a value turns the protection on, which can cut off clients or other
+nodes that do not use it yet. Before the upgrade, set the value that matches the
+current behavior, for example <code class="docutils literal notranslate"><span class="pre">internode_encryption:</span> <span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">enabled:</span> <span class="pre">false</span></code> or
+<code class="docutils literal notranslate"><span class="pre">authenticator:</span> <span class="pre">AllowAllAuthenticator</span></code>. Turn the protection on after the upgrade. For
+inter-node encryption, follow
+<a class="reference internal" href="../../../operating-scylla/security/node-node-encryption.html"><span class="doc">the procedure without downtime</span></a>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">authenticator</span></code>, <code class="docutils literal notranslate"><span class="pre">authorizer</span></code> and <code class="docutils literal notranslate"><span class="pre">alternator_enforce_authorization</span></code>.
+Earlier versions log <code class="docutils literal notranslate"><span class="pre">Invalid</span> <span class="pre">value</span> <span class="pre">for</span> <span class="pre">authenticator</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Invalid</span> <span class="pre">value</span> <span class="pre">for</span> <span class="pre">authorizer</span></code> or <code class="docutils literal notranslate"><span class="pre">bad</span> <span class="pre">conversion</span></code> at startup. The names of
+the authenticators and authorizers are case-sensitive.
+<code class="docutils literal notranslate"><span class="pre">alternator_enforce_authorization</span></code> must be a YAML boolean, such as <code class="docutils literal notranslate"><span class="pre">true</span></code>,
+<code class="docutils literal notranslate"><span class="pre">false</span></code>, <code class="docutils literal notranslate"><span class="pre">yes</span></code> or <code class="docutils literal notranslate"><span class="pre">no</span></code>: <code class="docutils literal notranslate"><span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">0</span></code> are refused in <code class="docutils literal notranslate"><span class="pre">scylla.yaml</span></code>, although
+the command line accepts them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">system_info_encryption</span></code> and <code class="docutils literal notranslate"><span class="pre">user_info_encryption</span></code>, if they are not a map, or
+have a key without a value, or with a list. Earlier versions log <code class="docutils literal notranslate"><span class="pre">bad</span> <span class="pre">conversion</span></code>, ignore the whole
+option and write the data unencrypted.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">server_encryption_options</span></code>, <code class="docutils literal notranslate"><span class="pre">client_encryption_options</span></code> and
+<code class="docutils literal notranslate"><span class="pre">alternator_encryption_options</span></code>. <code class="docutils literal notranslate"><span class="pre">internode_encryption</span></code> must be <code class="docutils literal notranslate"><span class="pre">none</span></code>,
+<code class="docutils literal notranslate"><span class="pre">all</span></code>, <code class="docutils literal notranslate"><span class="pre">dc</span></code>, <code class="docutils literal notranslate"><span class="pre">rack</span></code> or <code class="docutils literal notranslate"><span class="pre">transitional</span></code>, the last four in lower case.
+<code class="docutils literal notranslate"><span class="pre">enabled</span></code> must be <code class="docutils literal notranslate"><span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">false</span></code>, and <code class="docutils literal notranslate"><span class="pre">require_client_auth</span></code> must be
+<code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">false</span></code> or <code class="docutils literal notranslate"><span class="pre">optional</span></code>. <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">no</span></code>, <code class="docutils literal notranslate"><span class="pre">off</span></code> and <code class="docutils literal notranslate"><span class="pre">n</span></code> keep their
+meaning. For example, <code class="docutils literal notranslate"><span class="pre">ALL</span></code>, <code class="docutils literal notranslate"><span class="pre">yes</span></code> and <code class="docutils literal notranslate"><span class="pre">on</span></code> are refused, and so are other
+spellings of “off”, such as <code class="docutils literal notranslate"><span class="pre">disabled</span></code>. A key without a value, or with a list
+(for example <code class="docutils literal notranslate"><span class="pre">cipher_suites:</span> <span class="pre">[...]</span></code>), is refused too, even if TLS is disabled:
+earlier versions log <code class="docutils literal notranslate"><span class="pre">bad</span> <span class="pre">conversion</span></code> and ignore the whole option.</p></li>
+</ul>
 <p><strong>Check Feature Updates</strong></p>
 <p>See the ScyllaDB Release Notes for the latest updates. The Release Notes are published
 at the <a class="reference external" href="https://forum.scylladb.com/c/scylladb-release-notes/">ScyllaDB Community Forum</a>.</p>
@@ -1439,7 +1469,7 @@ rollback is successful, move to the next node in the cluster.</p>
             
                 <div class="footer-bottom__last-updated">
                     
-                        Last updated on 03 Dec 2026.
+                        Last updated on 23 Dec 2026.
                     
                 </div>
             
