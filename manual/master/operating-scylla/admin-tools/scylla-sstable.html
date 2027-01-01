@@ -696,6 +696,9 @@ $PHYSICAL_POSITION := {
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">pos</span></code> is a <code class="docutils literal notranslate"><span class="pre">$PHYSICAL_POSITION</span></code> for compressed SStables of the <code class="docutils literal notranslate"><span class="pre">mu</span></code>
 format, and a <code class="docutils literal notranslate"><span class="pre">Uint64</span></code> otherwise.</p>
+<p>For an SStable whose data component is a Parquet file (<code class="docutils literal notranslate"><span class="pre">Data.parquet</span></code>), the index
+stores the ordinal of the partition’s first row in place of a byte position, and
+the entry has the key <code class="docutils literal notranslate"><span class="pre">&quot;row&quot;</span></code> in place of <code class="docutils literal notranslate"><span class="pre">&quot;pos&quot;</span></code>.</p>
 </section>
 <section id="dump-compression-info">
 <h3>dump-compression-info<a class="headerlink" href="#dump-compression-info" title="Link to this heading">¶</a></h3>
@@ -725,6 +728,15 @@ $SSTABLE := {
 chunk. It stores a random sample of the chunk offsets, <code class="docutils literal notranslate"><span class="pre">sampled_offsets</span></code>. The
 writer keeps each chunk with a probability of <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">sampling_denominator</span></code>,
 except the chunks near the end of the data.</p>
+<p>An SStable whose data component is a Parquet file (<code class="docutils literal notranslate"><span class="pre">Data.parquet</span></code>) has no compression-info
+component: each page of the file is compressed on its own, and the file records the compression
+codec of each column. For such an SStable, the operation logs that the component does not exist,
+and dumps the compression codecs that the columns use, for example <code class="docutils literal notranslate"><span class="pre">ZSTD</span></code> or <code class="docutils literal notranslate"><span class="pre">LZ4_RAW</span></code>:</p>
+<div class="hide-copy-button highlight-none notranslate"><div class="highlight"><pre><span></span>$SSTABLE := {
+    "parquet_codecs": [String, ...]
+}
+</pre></div>
+</div>
 </section>
 <section id="dump-summary">
 <span id="scylla-sstable-dump-summary"></span><h3>dump-summary<a class="headerlink" href="#dump-summary" title="Link to this heading">¶</a></h3>
@@ -732,6 +744,9 @@ except the chunks near the end of the data.</p>
 content of the index-component (an index of the index). The sampling rate is chosen
 such that this file is small enough to be kept in memory even for very large
 SStables.</p>
+<p>An SStable whose data component is a Parquet file (<code class="docutils literal notranslate"><span class="pre">Data.parquet</span></code>) has a trie index and no summary
+component. For such an SStable, the operation logs that the component does not exist, and dumps
+<code class="docutils literal notranslate"><span class="pre">null</span></code>.</p>
 <p>The content is dumped in JSON, using the following schema:</p>
 <div class="hide-copy-button highlight-none notranslate"><div class="highlight"><pre><span></span>$ROOT := { "$sstable_path": $SSTABLE, ... }
 
@@ -869,7 +884,7 @@ produced by Apache Cassandra.</p>
 $SSTABLE := {
     "sharding": [$SHARDING_METADATA, ...],
     "features": $FEATURES_METADATA,
-    "extension_attributes": { "$key": String, ...}
+    "extension_attributes": { "$key": String, ...} // a value that is not valid UTF-8 is in hex, with the prefix 0x
     "run_identifier": String, // UUID
     "large_data_stats": {"$key": $LARGE_DATA_STATS_METADATA, ...}
     "sstable_origin": String
@@ -880,6 +895,7 @@ $SSTABLE := {
     "large_data_records": [$LARGE_DATA_RECORD, ...]
     "scrub_time": int64
     "incompatible_features": [Uint64, ...]
+    "parquet_data_file": $PARQUET_DATA_FILE // sstables with a Parquet Data file only
 }
 
 $SHARDING_METADATA := {
@@ -913,6 +929,14 @@ $LARGE_DATA_RECORD := {
     "elements_count": Uint64,    // rows (partition_size, rows_in_partition) or collection elements (cell_size, elements_in_collection), 0 for row_size
     "range_tombstones": Uint64,  // range tombstones (partition_size records only, 0 otherwise)
     "dead_rows": Uint64          // dead rows (partition_size records only, 0 otherwise)
+}
+
+$PARQUET_DATA_FILE := {
+    "rows": Uint64,              // Parquet rows in the Data file
+    "raw_size": Uint64,          // total raw size of the rows, in bytes
+    "file_size": Uint64,         // size of the Data file (of its plaintext, if encrypted)
+    "footer_size": Uint64,       // size of the serialized Parquet FileMetaData
+    "footer_crc32": Uint         // CRC-32 of the serialized Parquet FileMetaData
 }
 </pre></div>
 </div>
@@ -985,7 +1009,14 @@ It is limited to ordering issues on the partition, row, or mutation-fragment lev
 <li><p><strong>segregate</strong> - Fixes partition/row/mutation-fragment out-of-order errors by segregating the output into as many SStables as required so that the content of each output SStable is properly ordered.</p></li>
 <li><p><strong>validate</strong> - Validates the content of the SStable and component digests, reporting any corruptions found. Writes no output SStables. In this mode, scrub has the same outcome as the <a class="reference internal" href="#scylla-sstable-validate-operation">validate operation</a> - and the validate operation is recommended over scrub.</p></li>
 </ul>
-<p>Output SStables are written to the directory specified via <code class="docutils literal notranslate"><span class="pre">--output-dir</span></code>. They will be written with the <code class="docutils literal notranslate"><span class="pre">BIG</span></code> format and the highest supported SStable format, with random generation.</p>
+<p>Output SStables are written to the directory specified via <code class="docutils literal notranslate"><span class="pre">--output-dir</span></code>, with random generation.
+They keep the data format of the input SStables: native (<code class="docutils literal notranslate"><span class="pre">Data.db</span></code>), or Parquet (<code class="docutils literal notranslate"><span class="pre">Data.parquet</span></code>).
+Their version is the one that ScyllaDB would choose for that data format.
+The data format can be changed with <code class="docutils literal notranslate"><span class="pre">--sstable-data-format</span></code>, whose values are <code class="docutils literal notranslate"><span class="pre">native</span></code> and <code class="docutils literal notranslate"><span class="pre">parquet</span></code>.
+The version can be changed with <code class="docutils literal notranslate"><span class="pre">--sstable-version</span></code>. For example, <code class="docutils literal notranslate"><span class="pre">--sstable-version</span> <span class="pre">mu_parquet</span></code> writes <code class="docutils literal notranslate"><span class="pre">mu</span></code> SStables whose data component is a Parquet file.
+If both options are given, the version must have the data format.
+If the input SStables have different data formats, <code class="docutils literal notranslate"><span class="pre">--sstable-data-format</span></code> or <code class="docutils literal notranslate"><span class="pre">--sstable-version</span></code> is required, except in the <strong>validate</strong> mode.
+When the schema is loaded from the SStable, the output keeps its compression: for a Parquet SStable, the schema’s compression is the one that gives the compression codec of its pages.</p>
 </section>
 <section id="validate-checksums">
 <h3>validate-checksums<a class="headerlink" href="#validate-checksums" title="Link to this heading">¶</a></h3>
@@ -1000,6 +1031,12 @@ The digest and the per-chunk checksum of uncompressed SStables are currently not
 Errors found are logged to stderr. The output contains an object for each SStable that indicates if the SStable has checksums (false only for uncompressed SStables
 for which <code class="docutils literal notranslate"><span class="pre">CRC.db</span></code> is not present in <code class="docutils literal notranslate"><span class="pre">TOC.txt</span></code>), if the SStable has a digest, and if the SStable matches all checksums and the digest. If no digest is available,
 validation will proceed using only the per-chunk checksums.</p>
+<p>An SStable whose data component is a Parquet file (<code class="docutils literal notranslate"><span class="pre">Data.parquet</span></code>) has no <code class="docutils literal notranslate"><span class="pre">CRC.db</span></code> and no
+compressed chunks: each page of the file carries its own checksum. For such an SStable, this
+operation validates the checksum of every page and the digest, and reports <code class="docutils literal notranslate"><span class="pre">&quot;has_checksums&quot;:</span> <span class="pre">true</span></code>.
+The checksum of the file’s footer is checked when the SStable is loaded, as the digests of the
+other components are. If it does not match, the operation fails with “Could not load SSTable”
+instead of reporting the SStable as invalid.</p>
 <p>The content is dumped in JSON, using the following schema:</p>
 <div class="hide-copy-button highlight-none notranslate"><div class="highlight"><pre><span></span>$ROOT := { "$sstable_path": $RESULT, ... }
 
@@ -1014,6 +1051,8 @@ $RESULT := {
 <section id="decompress">
 <h3>decompress<a class="headerlink" href="#decompress" title="Link to this heading">¶</a></h3>
 <p>Decompress Data.db if compressed (no-op if not compressed). The decompressed data is written to Data.db.decompressed.
+An SStable whose data component is a Parquet file (<code class="docutils literal notranslate"><span class="pre">Data.parquet</span></code>) is skipped: its pages carry their own compression.
+The operation writes no decompressed or decrypted copy of such a data component.
 For example, for the SStable:</p>
 <div class="hide-copy-button highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">md-12311-big-Data.db</span>
 </pre></div>
@@ -1068,7 +1107,8 @@ You can feed the output of dump-data to write by filtering the output of the for
 </section>
 <section id="output-sstables">
 <h4>Output SSTables<a class="headerlink" href="#output-sstables" title="Link to this heading">¶</a></h4>
-<p>The output SStable will use the BIG format, the highest supported SStable format and a random UUID generation, which is printed to stdout.
+<p>The output SStable will use the BIG format, the highest supported SStable format, the native data format, and a random UUID generation, which is printed to stdout.
+The data format can be changed with <code class="docutils literal notranslate"><span class="pre">--sstable-data-format</span></code>, whose values are <code class="docutils literal notranslate"><span class="pre">native</span></code> and <code class="docutils literal notranslate"><span class="pre">parquet</span></code>, and the version with <code class="docutils literal notranslate"><span class="pre">--sstable-version</span></code>.
 By default, they are placed in the local directory, which can be changed with <code class="docutils literal notranslate"><span class="pre">--output-dir</span></code>.
 If any output SStable clashes with an existing SStable, the write will fail.</p>
 <p>The output is validated before being written to the disk.
@@ -1201,7 +1241,11 @@ The format of this argument is the following:</p>
 <h3>upgrade<a class="headerlink" href="#upgrade" title="Link to this heading">¶</a></h3>
 <p>Offline, scylla-sstable variant of <a class="reference internal" href="../nodetool-commands/upgradesstables.html"><span class="doc">nodetool upgradesstables</span></a>.
 Rewrites the input SSTable(s) to the latest supported version and latest schema version.
-The SSTable version to be used can be overridden with the <code class="docutils literal notranslate"><span class="pre">--version</span></code> flag, allowing for switching sstables between all versions supported for writing (some SSTable versions are supported for reading only).</p>
+Each output SSTable keeps the data format of its input SSTable: native (<code class="docutils literal notranslate"><span class="pre">Data.db</span></code>), or Parquet (<code class="docutils literal notranslate"><span class="pre">Data.parquet</span></code>).
+So by default, a Parquet SSTable is rewritten as a <code class="docutils literal notranslate"><span class="pre">mu_parquet</span></code> SSTable.
+The data format can be overridden with the <code class="docutils literal notranslate"><span class="pre">--sstable-data-format</span></code> flag, whose values are <code class="docutils literal notranslate"><span class="pre">native</span></code> and <code class="docutils literal notranslate"><span class="pre">parquet</span></code>.
+The SSTable version to be used can be overridden with the <code class="docutils literal notranslate"><span class="pre">--sstable-version</span></code> flag, allowing for switching sstables between all versions supported for writing (some SSTable versions are supported for reading only).
+If both flags are given, the version must have the data format.</p>
 <p>SSTables which are already on the designated version are skipped. To force rewriting <em>all</em> SSTables, use the <code class="docutils literal notranslate"><span class="pre">--all</span></code> flag.</p>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">--ignore-component-digest-mismatch</span></code> flag to log a warning instead of failing when a component digest mismatch is detected during SSTable loading.
 This is useful for recovering SSTables with corrupted non-vital components or working around bugs in digest calculation.</p>
@@ -1228,7 +1272,9 @@ Partition keys should be provided in the hex format, as produced by <a class="re
 <p>With <code class="docutils literal notranslate"><span class="pre">--include</span></code>, only the specified partitions are kept from the input SSTable(s). With <code class="docutils literal notranslate"><span class="pre">--exclude</span></code>, the specified partitions are discarded and won’t be written to the output SSTable(s).
 It is possible that certain input SSTable(s) won’t have any content left after the filtering. These input SSTable(s) will not have a matching output SSTable.</p>
 <p>By default, each input sstable is filtered individually. Use <code class="docutils literal notranslate"><span class="pre">--merge</span></code> to filter the combined content of all input sstables, producing a single output SSTable.</p>
-<p>Output sstables use the latest supported sstable format (can be changed with <code class="docutils literal notranslate"><span class="pre">--sstable-version</span></code>).</p>
+<p>Output sstables keep the data format of their input sstables, and use the latest supported sstable format for it.
+The data format can be changed with <code class="docutils literal notranslate"><span class="pre">--sstable-data-format</span></code> (<code class="docutils literal notranslate"><span class="pre">native</span></code> or <code class="docutils literal notranslate"><span class="pre">parquet</span></code>), and the version with <code class="docutils literal notranslate"><span class="pre">--sstable-version</span></code> (<code class="docutils literal notranslate"><span class="pre">mu_parquet</span></code> asks for a Parquet data component).
+With <code class="docutils literal notranslate"><span class="pre">--merge</span></code>, input sstables of different data formats need one of these options.</p>
 </section>
 <section id="split">
 <h3>split<a class="headerlink" href="#split" title="Link to this heading">¶</a></h3>
@@ -1244,7 +1290,10 @@ The tokens will be sorted automatically to ensure proper ordering.</p>
 <li><p>Last SSTable: from last split token to maximum token</p></li>
 </ul>
 <p>By default, each input SSTable is split individually. Use <code class="docutils literal notranslate"><span class="pre">--merge</span></code> to split the combined content of all input SSTables, producing a single set of output SSTables.</p>
-<p>Output SSTables use the latest supported sstable format (can be changed with <code class="docutils literal notranslate"><span class="pre">--sstable-version</span></code>) and are written to the directory specified by <code class="docutils literal notranslate"><span class="pre">--output-dir</span></code>.</p>
+<p>Output SSTables keep the data format of their input SSTables, and use the latest supported sstable format for it.
+The data format can be changed with <code class="docutils literal notranslate"><span class="pre">--sstable-data-format</span></code> (<code class="docutils literal notranslate"><span class="pre">native</span></code> or <code class="docutils literal notranslate"><span class="pre">parquet</span></code>), and the version with <code class="docutils literal notranslate"><span class="pre">--sstable-version</span></code> (<code class="docutils literal notranslate"><span class="pre">mu_parquet</span></code> asks for a Parquet data component).
+With <code class="docutils literal notranslate"><span class="pre">--merge</span></code>, input SSTables of different data formats need one of these options.
+Output SSTables are written to the directory specified by <code class="docutils literal notranslate"><span class="pre">--output-dir</span></code>.</p>
 <p><strong>Examples:</strong></p>
 <p>Split a single SSTable at token boundaries 100 and 500:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">scylla sstable split --split-token 100 --split-token 500 /path/to/md-123456-big-Data.db</span>
@@ -1301,7 +1350,9 @@ its tablet map.</p>
 comma-separated list of column names, or <code class="docutils literal notranslate"><span class="pre">all</span></code> for all of them. The order of
 the SSTables within each group is selected with <code class="docutils literal notranslate"><span class="pre">--sort</span></code>, which takes a
 comma-separated list of <code class="docutils literal notranslate"><span class="pre">column[:asc|desc]</span></code>, in decreasing order of relevance.
-Run <code class="docutils literal notranslate"><span class="pre">scylla</span> <span class="pre">sstable</span> <span class="pre">layout</span> <span class="pre">--help</span></code> for the list of supported columns.</p>
+Run <code class="docutils literal notranslate"><span class="pre">scylla</span> <span class="pre">sstable</span> <span class="pre">layout</span> <span class="pre">--help</span></code> for the list of supported columns.
+The <code class="docutils literal notranslate"><span class="pre">version</span></code> column shows <code class="docutils literal notranslate"><span class="pre">mu_parquet</span></code> for a <code class="docutils literal notranslate"><span class="pre">mu</span></code> SStable whose data component is a Parquet
+file (<code class="docutils literal notranslate"><span class="pre">Data.parquet</span></code>).</p>
 <p>Whether a tombstone counts as expired depends on the <code class="docutils literal notranslate"><span class="pre">tombstone_gc</span></code> mode of
 the table, which is reported in the header. The mode is the one the table
 actually uses: a table created without a <code class="docutils literal notranslate"><span class="pre">tombstone_gc</span></code> option has the default
@@ -1911,6 +1962,7 @@ the one the table of this node keeps its SSTables in:</p>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../architecture/sstable/index.html">SSTable</a><input class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" type="checkbox"/><label for="toctree-checkbox-20"><i class="icon-chevron-right"></i></label><div class="break"></div><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../architecture/sstable/sstable2/index.html">ScyllaDB SSTable - 2.x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../architecture/sstable/sstable3/index.html">ScyllaDB SSTable - 3.x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture/sstable/sstable-parquet.html">Parquet SSTables</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../architecture/compaction/compaction-strategies.html">Compaction Strategies</a></li>
@@ -2085,7 +2137,7 @@ the one the table of this node keeps its SSTables in:</p>
             <div class="footer-copyright">
                 
                     
-                        &#169; 2026, ScyllaDB. All rights reserved.
+                        &#169; 2027, ScyllaDB. All rights reserved.
                     
                     | <a class="footer-copyright__link" href="https://www.scylladb.com/tos/" target="_blank">Terms of Service</a>
                     | <a class="footer-copyright__link" href="https://www.scylladb.com/privacy/" target="_blank">Privacy Policy</a>
@@ -2099,7 +2151,7 @@ the one the table of this node keeps its SSTables in:</p>
             
                 <div class="footer-bottom__last-updated">
                     
-                        Last updated on 03 Nov 2026.
+                        Last updated on 15 Nov 2026.
                     
                 </div>
             

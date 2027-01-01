@@ -10,6 +10,7 @@ For more information on each of the SSTable formats, see below:
 
 * [SSTable 2.x](https://docs.scylladb.com/manual/master/architecture/sstable/sstable2/index.md)
 * [SSTable 3.x](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/index.md)
+* [Parquet SSTables](https://docs.scylladb.com/manual/master/architecture/sstable/sstable-parquet.md)
 
 ## SSTable Version Support
 

@@ -1331,6 +1331,7 @@ through CQL and are automatically applied by all nodes in the cluster. See
 
 > Options for encrypted connections to the vector store. These options are used for HTTPS URIs in \`vector_store_primary_uri\` and \`vector_store_secondary_uri\`. The available options are:
 > : * truststore: (Default: <not set, use system truststore>) Location of the truststore containing the trusted certificate for authenticating remote servers.
+>   * priority_string: (Default: SECURE128:-VERS-ALL:+VERS-TLS1.3:-CIPHER-ALL:+AES-256-GCM:+AES-128-GCM:-GROUP-ALL:+GROUP-X25519-MLKEM768:+GROUP-SECP384R1-MLKEM1024:+GROUP-SECP256R1-MLKEM768:+GROUP-SECP256R1:+GROUP-SECP384R1:+GROUP-SECP521R1:+GROUP-X25519:+GROUP-X448:+GROUP-FFDHE3072:+GROUP-FFDHE4096:+GROUP-FFDHE6144:+GROUP-FFDHE8192, i.e. TLS 1.3 only, AES-GCM, hybrid post-quantum ML-KEM key exchange preferred) GnuTLS priority string controlling TLS algorithms used/allowed.
 
 > * **Type:** `string_map`
 > * **Default value:** `{}`

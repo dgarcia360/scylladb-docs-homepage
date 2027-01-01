@@ -14,6 +14,25 @@ It also applies to the ScyllaDB official image on EC2, GCP, or Azure.
 
 See [Upgrade Policy](https://docs.scylladb.com/stable/versioning/upgrade-policy.html) for the ScyllaDB upgrade policy.
 
+**Check TLS Settings**
+
+The 2026.4 patch release that adds post-quantum TLS changes the TLS defaults
+for connections ScyllaDB makes to cloud services. Connections to ScyllaDB
+(CQL, Alternator, internode) are unchanged. Before upgrading to it or a later
+release:
+
+* Object storage endpoints (S3, GCS or S3-compatible), AWS STS, and the GCS
+  OAuth token server must support TLS 1.3 with AES-256-GCM or AES-128-GCM.
+  Their TLS settings cannot be overridden.
+* The vector store and the KMS, GCP and Azure key providers default to TLS 1.3
+  with AES-GCM. If one does not support it, set `priority_string` in
+  `vector_store_encryption_options` for the vector store, or in the key
+  provider’s options; see [Encryption at Rest key providers](https://docs.scylladb.com/manual/stable/operating-scylla/security/encryption-at-rest.md#ear-key-providers).
+* These connections now offer post-quantum (ML-KEM) key exchange, which makes
+  the first TLS message ScyllaDB sends (the ClientHello) more than 1 KB larger,
+  usually more than one network packet. If a firewall or TLS-inspecting device
+  drops such connections, update the device.
+
 ## Upgrade Procedure
 
 #### NOTE
@@ -189,7 +208,7 @@ Debian/Ubuntu
 To downgrade to 2026.x.y on Debian or Ubuntu, run:
 
 ```console
-sudo apt-get install scylla=2026.x.y\* scylla-server=2026.x.y\* scylla-tools=2026.x.y\* scylla-tools-core=2026.x.y\* scylla-kernel-conf=2026.x.y\* scylla-conf=2026.x.y\*
+sudo apt-get install scylla=2026.x.y\* scylla-server=2026.x.y\* scylla-kernel-conf=2026.x.y\* scylla-conf=2026.x.y\*
 ```
 
 Answer ‘y’ to the first two questions.
@@ -212,7 +231,7 @@ Ubuntu or Debian, you need to additionally downgrade
 the `scylla-machine-image` package.
 
 ```console
-sudo apt-get install scylla=2026.x.y\* scylla-server=2026.x.y\* scylla-tools=2026.x.y\* scylla-tools-core=2026.x.y\* scylla-kernel-conf=2026.x.y\* scylla-conf=2026.x.y\*
+sudo apt-get install scylla=2026.x.y\* scylla-server=2026.x.y\* scylla-kernel-conf=2026.x.y\* scylla-conf=2026.x.y\*
 sudo apt-get install scylla-machine-image=2026.x.y\*
 ```
 

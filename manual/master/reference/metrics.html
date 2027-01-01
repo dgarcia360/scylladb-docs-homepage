@@ -4682,7 +4682,7 @@
 <dt class="sig sig-object std" id="metrics_option-scylla_logstor_sm_separator_flush_failures">
 <span class="sig-name descname"><span class="pre">scylla_logstor_sm_separator_flush_failures</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_sm_separator_flush_failures" title="Link to this definition">¶</a></dt>
 <dd><blockquote>
-<div><p>Counts the failed attempts of separator flushes. A failed attempt is tried again until the table or logstor stops.</p>
+<div><p>Counts number of logstor separator flush failures.</p>
 </div></blockquote>
 <blockquote>
 <div><ul class="simple">
@@ -4697,7 +4697,7 @@
 <dt class="sig sig-object std" id="metrics_option-scylla_logstor_sm_separator_task_failures">
 <span class="sig-name descname"><span class="pre">scylla_logstor_sm_separator_task_failures</span></span><a class="headerlink" href="#metrics_option-scylla_logstor_sm_separator_task_failures" title="Link to this definition">¶</a></dt>
 <dd><blockquote>
-<div><p>Counts the failed attempts of separator tasks to move records to the separator buffers of their compaction groups. A failed attempt is tried again until the table of the records or logstor stops.</p>
+<div><p>Counts number of logstor separator task failures.</p>
 </div></blockquote>
 <blockquote>
 <div><ul class="simple">
@@ -5067,6 +5067,276 @@
 <li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">gauge</span></code></p></li>
 <li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
 <li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">index_page_used_bytes</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-read-requests">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_read_requests">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_read_requests</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_read_requests" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Read requests that readers of Parquet Data files issued for pages and OffsetIndex blocks</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_read_requests</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-read-bytes">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_read_bytes">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_read_bytes</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_read_bytes" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Bytes that readers of Parquet Data files read for pages and OffsetIndex blocks, with read requests or from streams</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_read_bytes</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-data-pages-read">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_data_pages_read">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_data_pages_read</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_data_pages_read" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Data pages that readers of Parquet Data files decoded</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_data_pages_read</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-dictionary-pages-read">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_dictionary_pages_read">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_dictionary_pages_read</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_dictionary_pages_read" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Dictionary pages that readers of Parquet Data files read, because the dictionary was not cached</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_dictionary_pages_read</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-offset-index-reads">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_offset_index_reads">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_offset_index_reads</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_offset_index_reads" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Read requests for the OffsetIndex blocks of row groups of Parquet Data files</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_offset_index_reads</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-streamed-row-groups">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_streamed_row_groups">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_streamed_row_groups</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_streamed_row_groups" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Row groups of Parquet Data files that sequential readers, such as those of compaction, read whole from a stream</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_streamed_row_groups</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-offset-index-cache-hits">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_offset_index_cache_hits">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_offset_index_cache_hits</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_offset_index_cache_hits" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Lookups of the OffsetIndexes of a row group of a Parquet Data file that the cache served</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_offset_index_cache_hits</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-offset-index-cache-misses">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_offset_index_cache_misses">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_offset_index_cache_misses</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_offset_index_cache_misses" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Lookups of the OffsetIndexes of a row group of a Parquet Data file that the cache did not serve</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_offset_index_cache_misses</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-dictionary-cache-hits">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_dictionary_cache_hits">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_dictionary_cache_hits</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_dictionary_cache_hits" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Lookups of the dictionary of a column chunk of a Parquet Data file that the cache served</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_dictionary_cache_hits</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-dictionary-cache-misses">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_dictionary_cache_misses">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_dictionary_cache_misses</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_dictionary_cache_misses" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Lookups of the dictionary of a column chunk of a Parquet Data file that the cache did not serve</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_dictionary_cache_misses</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-metadata-cache-evictions">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_metadata_cache_evictions">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_metadata_cache_evictions</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_metadata_cache_evictions" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>OffsetIndexes of row groups and dictionaries of Parquet Data files that memory reclaim evicted from their cache</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_metadata_cache_evictions</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-metadata-cache-bytes">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_metadata_cache_bytes">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_metadata_cache_bytes</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_metadata_cache_bytes" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Bytes of the OffsetIndexes and dictionaries of Parquet Data files that the caches hold in the cache region</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">gauge</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_metadata_cache_bytes</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-footer-summary-bytes">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_footer_summary_bytes">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_footer_summary_bytes</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_footer_summary_bytes" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Bytes of the footer summaries of the open Parquet Data files that this shard owns</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">gauge</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_footer_summary_bytes</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-data-pages-written">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_data_pages_written">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_data_pages_written</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_data_pages_written" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Data pages in the Parquet Data files that writers finished</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_data_pages_written</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-dictionary-pages-written">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_dictionary_pages_written">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_dictionary_pages_written</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_dictionary_pages_written" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Dictionary pages in the Parquet Data files that writers finished</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_dictionary_pages_written</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-dictionary-fallbacks">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_dictionary_fallbacks">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_dictionary_fallbacks</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_dictionary_fallbacks" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Column chunks of Parquet Data files whose dictionary outgrew its limit, so that their later pages use another encoding</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_dictionary_fallbacks</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-row-groups-written">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_row_groups_written">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_row_groups_written</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_row_groups_written" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>Row groups in the Parquet Data files that writers finished</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_row_groups_written</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-parquet-late-chunks-written">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_parquet_late_chunks_written">
+<span class="sig-name descname"><span class="pre">scylla_sstables_parquet_late_chunks_written</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_parquet_late_chunks_written" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>All-null column chunks that writers of Parquet Data files added at the end of a file, for columns that got their first value late</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">counter</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_late_chunks_written</span></code></p></li>
 </ul>
 </div></blockquote>
 </dd></dl>
@@ -5584,6 +5854,66 @@
 </section>
 <section id="sstables-manager">
 <h2>Sstables manager<a class="headerlink" href="#sstables-manager" title="Link to this heading">¶</a></h2>
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-manager-parquet-active-writers">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_manager_parquet_active_writers">
+<span class="sig-name descname"><span class="pre">scylla_sstables_manager_parquet_active_writers</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_manager_parquet_active_writers" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>The number of writers of Parquet Data files that share the writer memory budget</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">gauge</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables_manager</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_active_writers</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-manager-parquet-writer-memory-budget">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_manager_parquet_writer_memory_budget">
+<span class="sig-name descname"><span class="pre">scylla_sstables_manager_parquet_writer_memory_budget</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_manager_parquet_writer_memory_budget" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>The memory, in bytes, that the writers of Parquet Data files share for their row group buffers</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">gauge</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables_manager</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_writer_memory_budget</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-manager-parquet-writer-memory-used">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_manager_parquet_writer_memory_used">
+<span class="sig-name descname"><span class="pre">scylla_sstables_manager_parquet_writer_memory_used</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_manager_parquet_writer_memory_used" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>The memory, in bytes, that the writers of Parquet Data files reported to hold</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">gauge</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables_manager</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_writer_memory_used</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="std metrics_option" id="metricsprop-scylla-sstables-manager-parquet-row-group-target">
+<dt class="sig sig-object std" id="metrics_option-scylla_sstables_manager_parquet_row_group_target">
+<span class="sig-name descname"><span class="pre">scylla_sstables_manager_parquet_row_group_target</span></span><a class="headerlink" href="#metrics_option-scylla_sstables_manager_parquet_row_group_target" title="Link to this definition">¶</a></dt>
+<dd><blockquote>
+<div><p>The row group target, in bytes, of a writer of Parquet Data files of a table with the sizes of the cluster scope</p>
+</div></blockquote>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">gauge</span></code></p></li>
+<li><p><strong>Component:</strong> <code class="docutils literal notranslate"><span class="pre">sstables_manager</span></code></p></li>
+<li><p><strong>Key:</strong> <code class="docutils literal notranslate"><span class="pre">parquet_row_group_target</span></code></p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
 <dl class="std metrics_option" id="metricsprop-scylla-object-storage-memory-usage">
 <dt class="sig sig-object std" id="metrics_option-scylla_object_storage_memory_usage">
 <span class="sig-name descname"><span class="pre">scylla_object_storage_memory_usage</span></span><a class="headerlink" href="#metrics_option-scylla_object_storage_memory_usage" title="Link to this definition">¶</a></dt>
@@ -7285,6 +7615,7 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="../architecture/sstable/index.html">SSTable</a><input class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" type="checkbox"/><label for="toctree-checkbox-20"><i class="icon-chevron-right"></i></label><div class="break"></div><ul>
 <li class="toctree-l3"><a class="reference internal" href="../architecture/sstable/sstable2/index.html">ScyllaDB SSTable - 2.x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../architecture/sstable/sstable3/index.html">ScyllaDB SSTable - 3.x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../architecture/sstable/sstable-parquet.html">Parquet SSTables</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../architecture/compaction/compaction-strategies.html">Compaction Strategies</a></li>
@@ -7459,7 +7790,7 @@
             <div class="footer-copyright">
                 
                     
-                        &#169; 2026, ScyllaDB. All rights reserved.
+                        &#169; 2027, ScyllaDB. All rights reserved.
                     
                     | <a class="footer-copyright__link" href="https://www.scylladb.com/tos/" target="_blank">Terms of Service</a>
                     | <a class="footer-copyright__link" href="https://www.scylladb.com/privacy/" target="_blank">Privacy Policy</a>

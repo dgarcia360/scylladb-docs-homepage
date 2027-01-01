@@ -29,8 +29,8 @@ improve the capabilities of cqlsh.
 ### pytz
 
 By default, cqlsh displays all timestamps with a UTC timezone.  To support display of timestamps with another timezone,
-the [pytz](http://pytz.sourceforge.net/) library must be installed.  See the `timezone` option in [cqlshrc]() for
-specifying a timezone to use.
+the [pytz](http://pytz.sourceforge.net/) library must be installed.  To specify the timezone to use, set the `timezone`
+option in the `[ui]` section of the [cqlshrc]() file.
 
 ### cython
 
@@ -41,10 +41,7 @@ compile the python modules that are central to the performance of `COPY`.
 
 The `cqlshrc` file holds configuration options for cqlsh.  By default, this is in the user’s home directory:
 
-`~/.cassandra/cqlsh`, but a custom location can be specified with the `--cqlshrc` option.
-
-Example config values and documentation can be found in the `conf/cqlshrc.sample` file of a tarball installation.  You
-can also view the latest version of [cqlshrc online](https://github.com/scylladb/scylla-cqlsh/blob/master/conf/cqlshrc.sample).
+`~/.cassandra/cqlshrc`, but a custom location can be specified with the `--cqlshrc` option.
 
 ## Command Line Options
 

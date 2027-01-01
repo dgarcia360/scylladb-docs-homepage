@@ -665,7 +665,16 @@ maintain, so that allocations do not have to reclaim memory synchronously. Must 
 greater; a value above the shard’s memory is capped at it. <code class="docutils literal notranslate"><span class="pre">0</span></code> disables background
 reclaiming. Default: <code class="docutils literal notranslate"><span class="pre">60</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compaction_controller</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parquet_writer_memory_fraction</span></code></p></td>
+<td><p>float</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code>, <code class="docutils literal notranslate"><span class="pre">DATACENTER</span></code>, <code class="docutils literal notranslate"><span class="pre">RACK</span></code>, <code class="docutils literal notranslate"><span class="pre">NODE</span></code></p></td>
+<td><p>The fraction of a shard’s memory that the writers of Parquet SSTables on the shard share
+for their row group buffers. A writer’s row groups are at most this budget divided by the
+number of such writers, and at least one page set. Nothing waits for the budget. <code class="docutils literal notranslate"><span class="pre">0</span></code>
+makes every row group one page set long. Range: <code class="docutils literal notranslate"><span class="pre">0</span></code> to <code class="docutils literal notranslate"><span class="pre">1</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">0.05</span></code>. A
+writer applies a change at its next page set boundary.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compaction_controller</span></code></p></td>
 <td><p>text</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code></p></td>
 <td><p>Which controller sets the shares of regular compaction: <code class="docutils literal notranslate"><span class="pre">backlog_proportional</span></code> sets
@@ -674,7 +683,7 @@ the work ingestion creates. Every node switches as soon as the value changes.
 Default: <code class="docutils literal notranslate"><span class="pre">backlog_proportional</span></code>. A new cluster created with the installed
 <code class="docutils literal notranslate"><span class="pre">initial-cluster-config.cql</span></code> starts with <code class="docutils literal notranslate"><span class="pre">rate_matching</span></code>, see <a class="reference internal" href="#cql-cluster-config-initial"><span class="std std-ref">Configuring a new cluster before it starts</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compaction_rate_matching_controller_shadow_mode</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compaction_rate_matching_controller_shadow_mode</span></code></p></td>
 <td><p>boolean</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code></p></td>
 <td><p>For testing the <code class="docutils literal notranslate"><span class="pre">rate_matching</span></code> compaction controller only. While the
@@ -682,7 +691,7 @@ Default: <code class="docutils literal notranslate"><span class="pre">backlog_pr
 <code class="docutils literal notranslate"><span class="pre">rate_matching</span></code> one, without setting them, and log the shares it would set and what led
 to them. Default: <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compaction_rate_matching_controller_rate_window_in_seconds</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compaction_rate_matching_controller_rate_window_in_seconds</span></code></p></td>
 <td><p>integer</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code></p></td>
 <td><p>The window, in seconds, over which the rate-matching compaction controller averages the
@@ -690,7 +699,7 @@ flushes and compactions its target is based on. A longer window smooths out burs
 flushes, but follows a change in the workload more slowly. Applies to the compaction
 groups created after it changes. Range: at least 60. Default: <code class="docutils literal notranslate"><span class="pre">1800</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compaction_rate_matching_controller_achieved_window_in_seconds</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compaction_rate_matching_controller_achieved_window_in_seconds</span></code></p></td>
 <td><p>integer</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code></p></td>
 <td><p>The window, in seconds, over which the rate-matching compaction controller averages the
@@ -698,7 +707,7 @@ rate regular compaction runs at, which it compares with its target. Shorter than
 rate window, so the comparison uses what compaction does now. Applies to the compaction
 groups created after it changes. Range: at least 60. Default: <code class="docutils literal notranslate"><span class="pre">300</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compaction_rate_matching_controller_responsiveness</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compaction_rate_matching_controller_responsiveness</span></code></p></td>
 <td><p>float</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code></p></td>
 <td><p>How strongly each update of the rate-matching compaction controller moves the shares of
@@ -706,14 +715,14 @@ regular compaction toward its target: it scales them by
 (target rate / achieved rate)^responsiveness. Lower values move the shares more
 gradually. Range: greater than 0, at most 1. Default: <code class="docutils literal notranslate"><span class="pre">0.3</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compaction_rate_matching_controller_max_step</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compaction_rate_matching_controller_max_step</span></code></p></td>
 <td><p>float</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code></p></td>
 <td><p>The most the rate-matching compaction controller can change the shares of regular
 compaction by in one update, as a factor, either way. Range: greater than 1.
 Default: <code class="docutils literal notranslate"><span class="pre">2</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cql_response_compression_threshold_in_bytes</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cql_response_compression_threshold_in_bytes</span></code></p></td>
 <td><p>integer</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code></p></td>
 <td><p>CQL responses with a body smaller than this are sent uncompressed, even on connections that
@@ -724,7 +733,7 @@ On links where packet count matters more than bytes, set it near the MTU payload
 <code class="docutils literal notranslate"><span class="pre">8900</span></code> with jumbo frames) so only responses spanning several packets are compressed. Must
 be between <code class="docutils literal notranslate"><span class="pre">32</span></code> and <code class="docutils literal notranslate"><span class="pre">1048576</span></code> (1 MiB). Default: <code class="docutils literal notranslate"><span class="pre">64</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">logstor_critical_disk_utilization_level</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">logstor_critical_disk_utilization_level</span></code></p></td>
 <td><p>float</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code>, <code class="docutils literal notranslate"><span class="pre">DATACENTER</span></code>, <code class="docutils literal notranslate"><span class="pre">RACK</span></code>, <code class="docutils literal notranslate"><span class="pre">NODE</span></code></p></td>
 <td><p>The fraction of a shard’s usable logstor disk space above which the shard rejects writes
@@ -733,7 +742,7 @@ overwrites that do not grow the record, are still accepted. The usable space exc
 segments that logstor reserves for compaction and for the separator. Range: greater than 0,
 at most 1; <code class="docutils literal notranslate"><span class="pre">1</span></code> disables the check. Default: <code class="docutils literal notranslate"><span class="pre">0.9</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">logstor_critical_memory_utilization_level</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">logstor_critical_memory_utilization_level</span></code></p></td>
 <td><p>float</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code>, <code class="docutils literal notranslate"><span class="pre">DATACENTER</span></code>, <code class="docutils literal notranslate"><span class="pre">RACK</span></code>, <code class="docutils literal notranslate"><span class="pre">NODE</span></code></p></td>
 <td><p>The fraction of a shard’s memory that logstor, mostly its index, can use before the shard
@@ -741,6 +750,49 @@ rejects writes that add keys to logstor tables, with a critical disk utilization
 Deletes and overwrites of existing keys are still accepted, but do not free index memory;
 truncating or dropping a table, or migrating tablets to other nodes, does. Range: greater
 than 0, at most 1; <code class="docutils literal notranslate"><span class="pre">1</span></code> disables the check. Default: <code class="docutils literal notranslate"><span class="pre">0.6</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sstable_data_format</span></code></p></td>
+<td><p>text</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code>, <code class="docutils literal notranslate"><span class="pre">KEYSPACE</span></code>, <code class="docutils literal notranslate"><span class="pre">TABLE</span></code></p></td>
+<td><p>The format of the data of new SSTables of a table: <code class="docutils literal notranslate"><span class="pre">native</span></code> or <code class="docutils literal notranslate"><span class="pre">parquet</span></code>. Default:
+<code class="docutils literal notranslate"><span class="pre">native</span></code>. It applies to SSTables written after the change. System tables and tables with
+<code class="docutils literal notranslate"><span class="pre">COMPACT</span> <span class="pre">STORAGE</span></code> ignore it. A materialized view or a secondary index follows its base
+table. See <a class="reference internal" href="../architecture/sstable/sstable-parquet.html"><span class="doc">Parquet SSTables</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parquet_row_group_size_in_kb</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code>, <code class="docutils literal notranslate"><span class="pre">KEYSPACE</span></code>, <code class="docutils literal notranslate"><span class="pre">TABLE</span></code></p></td>
+<td><p>The largest row group of new Parquet SSTables of a table, in KiB. Range: <code class="docutils literal notranslate"><span class="pre">1</span></code> to
+<code class="docutils literal notranslate"><span class="pre">1048576</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">1024</span></code>. The memory budget of the writers
+(<code class="docutils literal notranslate"><span class="pre">parquet_writer_memory_fraction</span></code>) can make row groups smaller. See
+<a class="reference internal" href="../architecture/sstable/sstable-parquet.html"><span class="doc">Parquet SSTables</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parquet_page_set_size_in_kb</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code>, <code class="docutils literal notranslate"><span class="pre">KEYSPACE</span></code>, <code class="docutils literal notranslate"><span class="pre">TABLE</span></code></p></td>
+<td><p>The size of a page set of new Parquet SSTables of a table, in KiB. Range: <code class="docutils literal notranslate"><span class="pre">1</span></code> to <code class="docutils literal notranslate"><span class="pre">1024</span></code>.
+Default: <code class="docutils literal notranslate"><span class="pre">128</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parquet_min_page_size_in_kb</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code>, <code class="docutils literal notranslate"><span class="pre">KEYSPACE</span></code>, <code class="docutils literal notranslate"><span class="pre">TABLE</span></code></p></td>
+<td><p>The smallest page of a column of new Parquet SSTables of a table, in KiB. Range: <code class="docutils literal notranslate"><span class="pre">0</span></code> to
+<code class="docutils literal notranslate"><span class="pre">1024</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">8</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parquet_dictionary_page_size_limit_in_kb</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code>, <code class="docutils literal notranslate"><span class="pre">KEYSPACE</span></code>, <code class="docutils literal notranslate"><span class="pre">TABLE</span></code></p></td>
+<td><p>The size limit of a dictionary page of new Parquet SSTables of a table, in KiB. <code class="docutils literal notranslate"><span class="pre">0</span></code>
+disables dictionary encoding. Range: <code class="docutils literal notranslate"><span class="pre">0</span></code> to <code class="docutils literal notranslate"><span class="pre">1024</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">4</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parquet_max_streamed_row_group_size_in_kb</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLUSTER</span></code>, <code class="docutils literal notranslate"><span class="pre">KEYSPACE</span></code>, <code class="docutils literal notranslate"><span class="pre">TABLE</span></code></p></td>
+<td><p>The largest row group of a Parquet SSTable of a table that compaction, repair, streaming,
+view building, and scrub read whole, in KiB of the Data file. They read larger row groups
+page by page. <code class="docutils literal notranslate"><span class="pre">0</span></code> makes them read every row group page by page. Range: <code class="docutils literal notranslate"><span class="pre">0</span></code> to
+<code class="docutils literal notranslate"><span class="pre">1048576</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">2048</span></code>. It applies to reads that start after the change. See
+<a class="reference internal" href="../architecture/sstable/sstable-parquet.html"><span class="doc">Parquet SSTables</span></a>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1302,6 +1354,7 @@ stored value, each node uses its <code class="docutils literal notranslate"><spa
 <li class="toctree-l2 has-children"><a class="reference internal" href="../architecture/sstable/index.html">SSTable</a><input class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" type="checkbox"/><label for="toctree-checkbox-20"><i class="icon-chevron-right"></i></label><div class="break"></div><ul>
 <li class="toctree-l3"><a class="reference internal" href="../architecture/sstable/sstable2/index.html">ScyllaDB SSTable - 2.x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../architecture/sstable/sstable3/index.html">ScyllaDB SSTable - 3.x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../architecture/sstable/sstable-parquet.html">Parquet SSTables</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../architecture/compaction/compaction-strategies.html">Compaction Strategies</a></li>
@@ -1476,7 +1529,7 @@ stored value, each node uses its <code class="docutils literal notranslate"><spa
             <div class="footer-copyright">
                 
                     
-                        &#169; 2026, ScyllaDB. All rights reserved.
+                        &#169; 2027, ScyllaDB. All rights reserved.
                     
                     | <a class="footer-copyright__link" href="https://www.scylladb.com/tos/" target="_blank">Terms of Service</a>
                     | <a class="footer-copyright__link" href="https://www.scylladb.com/privacy/" target="_blank">Privacy Policy</a>

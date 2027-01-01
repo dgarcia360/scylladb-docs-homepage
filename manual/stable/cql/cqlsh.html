@@ -375,8 +375,8 @@ improve the capabilities of cqlsh.</p>
 <section id="pytz">
 <h3>pytz<a class="headerlink" href="#pytz" title="Link to this heading">¶</a></h3>
 <p>By default, cqlsh displays all timestamps with a UTC timezone.  To support display of timestamps with another timezone,
-the <a class="reference external" href="http://pytz.sourceforge.net/">pytz</a> library must be installed.  See the <code class="docutils literal notranslate"><span class="pre">timezone</span></code> option in <a class="reference internal" href="#cqlshrc">cqlshrc</a> for
-specifying a timezone to use.</p>
+the <a class="reference external" href="http://pytz.sourceforge.net/">pytz</a> library must be installed.  To specify the timezone to use, set the <code class="docutils literal notranslate"><span class="pre">timezone</span></code>
+option in the <code class="docutils literal notranslate"><span class="pre">[ui]</span></code> section of the <a class="reference internal" href="#cqlshrc">cqlshrc</a> file.</p>
 </section>
 <section id="cython">
 <h3>cython<a class="headerlink" href="#cython" title="Link to this heading">¶</a></h3>
@@ -387,9 +387,7 @@ compile the python modules that are central to the performance of <code class="d
 <section id="cqlshrc">
 <h2>cqlshrc<a class="headerlink" href="#cqlshrc" title="Link to this heading">¶</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">cqlshrc</span></code> file holds configuration options for cqlsh.  By default, this is in the user’s home directory:</p>
-<p><code class="docutils literal notranslate"><span class="pre">~/.cassandra/cqlsh</span></code>, but a custom location can be specified with the <code class="docutils literal notranslate"><span class="pre">--cqlshrc</span></code> option.</p>
-<p>Example config values and documentation can be found in the <code class="docutils literal notranslate"><span class="pre">conf/cqlshrc.sample</span></code> file of a tarball installation.  You
-can also view the latest version of <a class="reference external" href="https://github.com/scylladb/scylla-cqlsh/blob/master/conf/cqlshrc.sample">cqlshrc online</a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">~/.cassandra/cqlshrc</span></code>, but a custom location can be specified with the <code class="docutils literal notranslate"><span class="pre">--cqlshrc</span></code> option.</p>
 </section>
 <section id="command-line-options">
 <h2>Command Line Options<a class="headerlink" href="#command-line-options" title="Link to this heading">¶</a></h2>
@@ -1420,7 +1418,7 @@ for <code class="docutils literal notranslate"><span class="pre">COPY</span> <sp
             <div class="footer-copyright">
                 
                     
-                        &#169; 2026, ScyllaDB. All rights reserved.
+                        &#169; 2027, ScyllaDB. All rights reserved.
                     
                     | <a class="footer-copyright__link" href="https://www.scylladb.com/tos/" target="_blank">Terms of Service</a>
                     | <a class="footer-copyright__link" href="https://www.scylladb.com/privacy/" target="_blank">Privacy Policy</a>
@@ -1434,7 +1432,7 @@ for <code class="docutils literal notranslate"><span class="pre">COPY</span> <sp
             
                 <div class="footer-bottom__last-updated">
                     
-                        Last updated on 10 Apr 2025.
+                        Last updated on 08 Dec 2026.
                     
                 </div>
             

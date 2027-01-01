@@ -373,6 +373,24 @@ See <a class="reference external" href="https://docs.scylladb.com/stable/version
 for information about supported versions.</p>
 <p>It also applies to the ScyllaDB official image on EC2, GCP, or Azure.</p>
 <p>See <a class="reference external" href="https://docs.scylladb.com/stable/versioning/upgrade-policy.html">Upgrade Policy</a> for the ScyllaDB upgrade policy.</p>
+<p><strong>Check TLS Settings</strong></p>
+<p>The 2026.4 patch release that adds post-quantum TLS changes the TLS defaults
+for connections ScyllaDB makes to cloud services. Connections to ScyllaDB
+(CQL, Alternator, internode) are unchanged. Before upgrading to it or a later
+release:</p>
+<ul class="simple">
+<li><p>Object storage endpoints (S3, GCS or S3-compatible), AWS STS, and the GCS
+OAuth token server must support TLS 1.3 with AES-256-GCM or AES-128-GCM.
+Their TLS settings cannot be overridden.</p></li>
+<li><p>The vector store and the KMS, GCP and Azure key providers default to TLS 1.3
+with AES-GCM. If one does not support it, set <code class="docutils literal notranslate"><span class="pre">priority_string</span></code> in
+<code class="docutils literal notranslate"><span class="pre">vector_store_encryption_options</span></code> for the vector store, or in the key
+provider’s options; see <a class="reference internal" href="../../operating-scylla/security/encryption-at-rest.html#ear-key-providers"><span class="std std-ref">Encryption at Rest key providers</span></a>.</p></li>
+<li><p>These connections now offer post-quantum (ML-KEM) key exchange, which makes
+the first TLS message ScyllaDB sends (the ClientHello) more than 1 KB larger,
+usually more than one network packet. If a firewall or TLS-inspecting device
+drops such connections, update the device.</p></li>
+</ul>
 <section id="upgrade-procedure">
 <h2>Upgrade Procedure<a class="headerlink" href="#upgrade-procedure" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
@@ -534,7 +552,7 @@ sudo<span class="w"> </span>service<span class="w"> </span>scylla-server<span cl
 <h3>Downgrade to the previous release<a class="headerlink" href="#downgrade-to-the-previous-release" title="Link to this heading">¶</a></h3>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-2-RGViaWFuL1VidW50dQ==" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-2-RGViaWFuL1VidW50dQ==" name="RGViaWFuL1VidW50dQ==" role="tab" tabindex="0">Debian/Ubuntu</button><button aria-controls="panel-2-UkhFTC9DZW50T1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-UkhFTC9DZW50T1M=" name="UkhFTC9DZW50T1M=" role="tab" tabindex="-1">RHEL/CentOS</button><button aria-controls="panel-2-RUMyL0dDUC9BenVyZSBVYnVudHUgSW1hZ2U=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-RUMyL0dDUC9BenVyZSBVYnVudHUgSW1hZ2U=" name="RUMyL0dDUC9BenVyZSBVYnVudHUgSW1hZ2U=" role="tab" tabindex="-1">EC2/GCP/Azure Ubuntu Image</button></div><div aria-labelledby="tab-2-RGViaWFuL1VidW50dQ==" class="sphinx-tabs-panel group-tab" id="panel-2-RGViaWFuL1VidW50dQ==" name="RGViaWFuL1VidW50dQ==" role="tabpanel" tabindex="0"><p>To downgrade to 2026.x.y on Debian or Ubuntu, run:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">sudo apt-get install scylla=2026.x.y\* scylla-server=2026.x.y\* scylla-tools=2026.x.y\* scylla-tools-core=2026.x.y\* scylla-kernel-conf=2026.x.y\* scylla-conf=2026.x.y\*</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">sudo apt-get install scylla=2026.x.y\* scylla-server=2026.x.y\* scylla-kernel-conf=2026.x.y\* scylla-conf=2026.x.y\*</span>
 </pre></div>
 </div>
 <p>Answer ‘y’ to the first two questions.</p>
@@ -547,7 +565,7 @@ the <strong>Debian/Ubuntu</strong> tab for upgrade instructions.</p>
 <p>If you’re using your own image and have installed ScyllaDB packages for
 Ubuntu or Debian, you need to additionally downgrade
 the <code class="docutils literal notranslate"><span class="pre">scylla-machine-image</span></code> package.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">sudo apt-get install scylla=2026.x.y\* scylla-server=2026.x.y\* scylla-tools=2026.x.y\* scylla-tools-core=2026.x.y\* scylla-kernel-conf=2026.x.y\* scylla-conf=2026.x.y\*</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">sudo apt-get install scylla=2026.x.y\* scylla-server=2026.x.y\* scylla-kernel-conf=2026.x.y\* scylla-conf=2026.x.y\*</span>
 <span class="go">sudo apt-get install scylla-machine-image=2026.x.y\*</span>
 </pre></div>
 </div>
@@ -1222,7 +1240,7 @@ rollback is successful, move to the next node in the cluster.</p>
             <div class="footer-copyright">
                 
                     
-                        &#169; 2026, ScyllaDB. All rights reserved.
+                        &#169; 2027, ScyllaDB. All rights reserved.
                     
                     | <a class="footer-copyright__link" href="https://www.scylladb.com/tos/" target="_blank">Terms of Service</a>
                     | <a class="footer-copyright__link" href="https://www.scylladb.com/privacy/" target="_blank">Privacy Policy</a>
@@ -1236,7 +1254,7 @@ rollback is successful, move to the next node in the cluster.</p>
             
                 <div class="footer-bottom__last-updated">
                     
-                        Last updated on 03 Nov 2026.
+                        Last updated on 17 Dec 2026.
                     
                 </div>
             
