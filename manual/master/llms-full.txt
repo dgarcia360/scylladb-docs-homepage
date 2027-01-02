@@ -50,52 +50,6 @@ In addition, you can read our [blog](https://www.scylladb.com/blog/) and attend 
 
 # index.md
 
-# ScyllaDB for Administrators
-
-
-            <div class="cell my-panel">
-                <div class="panel">
-                    <h5 class="panel_\_title">ScyllaDB Administration</h5>
-            * [ScyllaDB Administrator Guide](https://docs.scylladb.com/manual/master/operating-scylla/admin.md) - Guide for ScyllaDB Administration
-* [Upgrade ScyllaDB](https://docs.scylladb.com/manual/master/upgrade/index.md) - Upgrade Procedures for all ScyllaDB Products and Versions
-* [System Configuration](https://docs.scylladb.com/manual/master/operating-scylla/system-configuration/index.md) - Information on the ScyllaDB configuration files
-* [Procedures](https://docs.scylladb.com/manual/master/operating-scylla/procedures/index.md) - Procedures to create, out-scale, down-scale, and backup ScyllaDB clusters
-* [ScyllaDB Security](https://docs.scylladb.com/manual/master/operating-scylla/security/index.md) - Procedures to secure, authenticate, and encrypt ScyllaDB users and data
-
-</div></div>
-            <div class="cell my-panel">
-                <div class="panel">
-                    <h5 class="panel_\_title">ScyllaDB Tools</h5>
-            * [Nodetool Reference](https://docs.scylladb.com/manual/master/operating-scylla/nodetool.md) - ScyllaDB commands for managing ScyllaDB node or cluster using the command-line nodetool utility
-* [ScyllaDB Tools](https://docs.scylladb.com/manual/master/operating-scylla/admin-tools/index.md) - Tools for Administrating and integrating with ScyllaDB
-* [ScyllaDB Monitoring Stack](https://monitoring.docs.scylladb.com/stable/) - Tool for cluster monitoring and alerting
-* [ScyllaDB Operator](https://operator.docs.scylladb.com) - Tool to run ScyllaDB on Kubernetes
-* [ScyllaDB Manager](https://manager.docs.scylladb.com/) - Tool for cluster administration and automation
-* [ScyllaDB Logs](https://docs.scylladb.com/manual/master/getting-started/logging.md)
-
-</div></div>
-            <div class="cell my-panel">
-                <div class="panel">
-                    <h5 class="panel_\_title">Benchmark Testing</h5>
-            * [Benchmark Testing for ScyllaDB](https://docs.scylladb.com/manual/master/operating-scylla/benchmarking-scylla.md) - Information on benchmark tests you can conduct on ScyllaDB
-
-</div></div>
-            <div class="cell my-panel">
-                <div class="panel">
-                    <h5 class="panel_\_title">Diagnostics</h5>
-            * [Diagnostics tools](https://docs.scylladb.com/manual/master/operating-scylla/diagnostics.md) - What tools are available for diagnosing problems with ScyllaDB
-
-</div></div>
-            <div class="cell my-panel">
-                <div class="panel">
-                    <h5 class="panel_\_title">Learn More About ScyllaDB</h5>
-            * [ScyllaDB Features](https://docs.scylladb.com/manual/master/features/index.md) - Feature list for ScyllaDB
-
-</div></div>
-
-
-# index.md
-
 # Knowledge Base
 
 
@@ -155,23 +109,6 @@ In addition, you can read our [blog](https://www.scylladb.com/blog/) and attend 
 
 # index.md
 
-# ScyllaDB Architecture
-
-* [Data Distribution with Tablets](https://docs.scylladb.com/manual/master/architecture/tablets.md) - Tablets in ScyllaDB
-* [ScyllaDB Ring Architecture](https://docs.scylladb.com/manual/master/architecture/ringarchitecture/index.md) - High-Level view of ScyllaDB Ring Architecture
-* [ScyllaDB Fault Tolerance](https://docs.scylladb.com/manual/master/architecture/architecture-fault-tolerance.md) - Deep dive into ScyllaDB Fault Tolerance
-* [Consistency Level Console Demo](https://docs.scylladb.com/manual/master/architecture/console-CL-full-demo.md) - Console Demos of Consistency Level Settings
-* [ScyllaDB Anti-Entropy](https://docs.scylladb.com/manual/master/architecture/anti-entropy/index.md) - High-Level view of ScyllaDB Anti-Entropy
-* [SSTable](https://docs.scylladb.com/manual/master/architecture/sstable/index.md) - ScyllaDB SSTable 2.0 and 3.0 Format Information
-* [Compaction Strategies](https://docs.scylladb.com/manual/master/architecture/compaction/compaction-strategies.md) - High-level analysis of different compaction strategies
-* [Raft Consensus Algorithm in ScyllaDB](https://docs.scylladb.com/manual/master/architecture/raft.md) - Overview of how Raft is implemented in ScyllaDB.
-* [Zero-token Nodes](https://docs.scylladb.com/manual/master/architecture/zero-token-nodes.md) - Nodes that do not replicate any data.
-
-Learn more about these topics in the [ScyllaDB University: Architecture lesson](https://university.scylladb.com/courses/scylla-essentials-overview/lessons/architecture/).
-
-
-# index.md
-
 # Upgrade ScyllaDB
 
 * [Upgrade Guides](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/index.md)
@@ -207,6 +144,68 @@ Also check out the [Monitoring lesson](https://university.scylladb.com/courses/s
 
 # index.md
 
+# ScyllaDB for Administrators
+
+
+            <div class="cell my-panel">
+                <div class="panel">
+                    <h5 class="panel_\_title">ScyllaDB Administration</h5>
+            * [ScyllaDB Administrator Guide](https://docs.scylladb.com/manual/master/operating-scylla/admin.md) - Guide for ScyllaDB Administration
+* [Upgrade ScyllaDB](https://docs.scylladb.com/manual/master/upgrade/index.md) - Upgrade Procedures for all ScyllaDB Products and Versions
+* [System Configuration](https://docs.scylladb.com/manual/master/operating-scylla/system-configuration/index.md) - Information on the ScyllaDB configuration files
+* [Procedures](https://docs.scylladb.com/manual/master/operating-scylla/procedures/index.md) - Procedures to create, out-scale, down-scale, and backup ScyllaDB clusters
+* [ScyllaDB Security](https://docs.scylladb.com/manual/master/operating-scylla/security/index.md) - Procedures to secure, authenticate, and encrypt ScyllaDB users and data
+
+</div></div>
+            <div class="cell my-panel">
+                <div class="panel">
+                    <h5 class="panel_\_title">ScyllaDB Tools</h5>
+            * [Nodetool Reference](https://docs.scylladb.com/manual/master/operating-scylla/nodetool.md) - ScyllaDB commands for managing ScyllaDB node or cluster using the command-line nodetool utility
+* [ScyllaDB Tools](https://docs.scylladb.com/manual/master/operating-scylla/admin-tools/index.md) - Tools for Administrating and integrating with ScyllaDB
+* [ScyllaDB Monitoring Stack](https://monitoring.docs.scylladb.com/stable/) - Tool for cluster monitoring and alerting
+* [ScyllaDB Operator](https://operator.docs.scylladb.com) - Tool to run ScyllaDB on Kubernetes
+* [ScyllaDB Manager](https://manager.docs.scylladb.com/) - Tool for cluster administration and automation
+* [ScyllaDB Logs](https://docs.scylladb.com/manual/master/getting-started/logging.md)
+
+</div></div>
+            <div class="cell my-panel">
+                <div class="panel">
+                    <h5 class="panel_\_title">Benchmark Testing</h5>
+            * [Benchmark Testing for ScyllaDB](https://docs.scylladb.com/manual/master/operating-scylla/benchmarking-scylla.md) - Information on benchmark tests you can conduct on ScyllaDB
+
+</div></div>
+            <div class="cell my-panel">
+                <div class="panel">
+                    <h5 class="panel_\_title">Diagnostics</h5>
+            * [Diagnostics tools](https://docs.scylladb.com/manual/master/operating-scylla/diagnostics.md) - What tools are available for diagnosing problems with ScyllaDB
+
+</div></div>
+            <div class="cell my-panel">
+                <div class="panel">
+                    <h5 class="panel_\_title">Learn More About ScyllaDB</h5>
+            * [ScyllaDB Features](https://docs.scylladb.com/manual/master/features/index.md) - Feature list for ScyllaDB
+
+</div></div>
+
+
+# index.md
+
+# Reference
+
+* ScyllaDB images for AWS, Azure, GCP, and OCI.
+  * [AWS Images](https://docs.scylladb.com/manual/master/reference/aws-images.md)
+  * [Azure Images](https://docs.scylladb.com/manual/master/reference/azure-images.md)
+  * [GCP Images](https://docs.scylladb.com/manual/master/reference/gcp-images.md)
+  * [OCI Images](https://docs.scylladb.com/manual/master/reference/oci-images.md)
+* [Configuration Parameters](https://docs.scylladb.com/manual/master/reference/configuration-parameters.md) - ScyllaDB properties configurable in the `scylla.yaml` configuration file.
+* [Glossary](https://docs.scylladb.com/manual/master/reference/glossary.md) - ScyllaDB-related terms and definitions.
+* [Limits](https://docs.scylladb.com/manual/master/reference/limits.md)
+* [API Reference](https://docs.scylladb.com/manual/master/reference/api/index.md)
+* [Metrics](https://docs.scylladb.com/manual/master/reference/metrics.md)
+
+
+# index.md
+
 # ScyllaDB for Developers
 
 
@@ -233,6 +232,23 @@ Also check out the [Monitoring lesson](https://university.scylladb.com/courses/s
 * [cqlsh](https://docs.scylladb.com/manual/master/cql/cqlsh.md) - A command line shell for interacting with ScyllaDB through CQL
 
 </div></div>
+
+
+# index.md
+
+# ScyllaDB Architecture
+
+* [Data Distribution with Tablets](https://docs.scylladb.com/manual/master/architecture/tablets.md) - Tablets in ScyllaDB
+* [ScyllaDB Ring Architecture](https://docs.scylladb.com/manual/master/architecture/ringarchitecture/index.md) - High-Level view of ScyllaDB Ring Architecture
+* [ScyllaDB Fault Tolerance](https://docs.scylladb.com/manual/master/architecture/architecture-fault-tolerance.md) - Deep dive into ScyllaDB Fault Tolerance
+* [Consistency Level Console Demo](https://docs.scylladb.com/manual/master/architecture/console-CL-full-demo.md) - Console Demos of Consistency Level Settings
+* [ScyllaDB Anti-Entropy](https://docs.scylladb.com/manual/master/architecture/anti-entropy/index.md) - High-Level view of ScyllaDB Anti-Entropy
+* [SSTable](https://docs.scylladb.com/manual/master/architecture/sstable/index.md) - ScyllaDB SSTable 2.0 and 3.0 Format Information
+* [Compaction Strategies](https://docs.scylladb.com/manual/master/architecture/compaction/compaction-strategies.md) - High-level analysis of different compaction strategies
+* [Raft Consensus Algorithm in ScyllaDB](https://docs.scylladb.com/manual/master/architecture/raft.md) - Overview of how Raft is implemented in ScyllaDB.
+* [Zero-token Nodes](https://docs.scylladb.com/manual/master/architecture/zero-token-nodes.md) - Nodes that do not replicate any data.
+
+Learn more about these topics in the [ScyllaDB University: Architecture lesson](https://university.scylladb.com/courses/scylla-essentials-overview/lessons/architecture/).
 
 
 # index.md
@@ -276,22 +292,6 @@ This document highlights ScyllaDB’s key data modeling features.
   on text columns from an index instead of a scan.
 
 </div></div>
-
-
-# index.md
-
-# Reference
-
-* ScyllaDB images for AWS, Azure, GCP, and OCI.
-  * [AWS Images](https://docs.scylladb.com/manual/master/reference/aws-images.md)
-  * [Azure Images](https://docs.scylladb.com/manual/master/reference/azure-images.md)
-  * [GCP Images](https://docs.scylladb.com/manual/master/reference/gcp-images.md)
-  * [OCI Images](https://docs.scylladb.com/manual/master/reference/oci-images.md)
-* [Configuration Parameters](https://docs.scylladb.com/manual/master/reference/configuration-parameters.md) - ScyllaDB properties configurable in the `scylla.yaml` configuration file.
-* [Glossary](https://docs.scylladb.com/manual/master/reference/glossary.md) - ScyllaDB-related terms and definitions.
-* [Limits](https://docs.scylladb.com/manual/master/reference/limits.md)
-* [API Reference](https://docs.scylladb.com/manual/master/reference/api/index.md)
-* [Metrics](https://docs.scylladb.com/manual/master/reference/metrics.md)
 
 
 # index.md
@@ -387,19 +387,149 @@ The tutorials will show you how to use ScyllaDB as a data source for an applicat
 
 # index.md
 
-# Procedures
+# Upgrade ScyllaDB
 
-Procedures to create, out-scale, down-scale, and backup ScyllaDB clusters
+* [ScyllaDB 2026.x to ScyllaDB 2027.1](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x-to-2027.1/index.md)
+* [ScyllaDB 2026.x Patch Upgrades](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md)
+  * [Upgrade Procedure](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#upgrade-procedure)
+  * [Upgrade Steps](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#upgrade-steps)
+    * [Back up the data](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#back-up-the-data)
+    * [Back up the configuration file](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#back-up-the-configuration-file)
+    * [Gracefully stop the node](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#gracefully-stop-the-node)
+    * [Download and install the new release](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#download-and-install-the-new-release)
+    * [Start the node](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#start-the-node)
+    * [Validate](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#validate)
+  * [Rollback Procedure](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#rollback-procedure)
+  * [Rollback Steps](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#rollback-steps)
+    * [Gracefully shutdown ScyllaDB](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#gracefully-shutdown-scylladb)
+    * [Downgrade to the previous release](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#downgrade-to-the-previous-release)
+    * [Restore the configuration file](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#restore-the-configuration-file)
+    * [Start the node](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#id1)
+    * [Validate](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#id2)
+* [ScyllaDB Image](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/ami-upgrade.md)
 
-* [Cluster management procedures](https://docs.scylladb.com/manual/master/operating-scylla/procedures/cluster-management/index.md)
-* [Backup & Restore procedures](https://docs.scylladb.com/manual/master/operating-scylla/procedures/backup-restore/index.md)
-* [Procedures to change configuration](https://docs.scylladb.com/manual/master/operating-scylla/procedures/config-change/index.md)
-* [Maintenance Procedures](https://docs.scylladb.com/manual/master/operating-scylla/procedures/maintenance/index.md)
-* [Best Practices](https://docs.scylladb.com/manual/master/operating-scylla/procedures/tips/index.md)
-* [Benchmarking ScyllaDB](https://docs.scylladb.com/manual/master/operating-scylla/benchmarking-scylla.md)
-* [Migrate from Cassandra to ScyllaDB](https://docs.scylladb.com/manual/master/operating-scylla/procedures/cassandra-to-scylla-migration-process.md)
+
+# index.md
+
+# Upgrade - ScyllaDB 2026.x to ScyllaDB 2027.1
+
+* [Upgrade from ScyllaDB 2026.x to ScyllaDB 2027.1](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x-to-2027.1/upgrade-guide-from-2026.x-to-2027.1.md)
+* [Metrics Update Between 2026.x and 2027.1](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x-to-2027.1/metric-update-2026.x-to-2027.1.md)
+
+
+# index.md
+
+# ScyllaDB Monitor and Manager
+
+
+            <div class="cell my-panel">
+                <div class="panel">
+                    <h5 class="panel_\_title">ScyllaDB Monitor and Manager Issues</h5>
+            </div></div>
+* [Troubleshoot ScyllaDB Monitoring Stack](https://monitoring.docs.scylladb.com/stable/).
+* [Troubleshooting guide for ScyllaDB Manager and ScyllaDB Monitoring integration](https://docs.scylladb.com/manual/master/troubleshooting/manager-monitoring-integration.md)
+* [ScyllaDB Manager is reporting REST API status of healthy nodes as down](https://docs.scylladb.com/manual/master/troubleshooting/reverse-dns-sshd.md)
+
+
+            <div class="cell my-panel">
+                <div class="panel">
+                    <h5 class="panel_\_title">Related lessons on ScyllaDB University</h5>
+            </div></div>
+
+[ScyllaDB Monitoring lesson](https://university.scylladb.com/courses/scylla-operations/lessons/scylla-monitoring/) on ScyllaDB University
+
+[ScyllaDB Manager, Repair and Tombstones lesson](https://university.scylladb.com/courses/scylla-operations/lessons/scylla-manager-repair-and-tombstones/) on ScyllaDB University
+
+
+# index.md
+
+# CQL
+
+* [Time Range Queries Do Not Return Some or All of the Data](https://docs.scylladb.com/manual/master/troubleshooting/time-zone.md)
+* [COPY FROM fails - field larger than the field limit](https://docs.scylladb.com/manual/master/troubleshooting/copy-from-failed.md)
+* [CQL active connection table](https://docs.scylladb.com/manual/master/troubleshooting/clients-table.md)
+
+
+# index.md
+
+# Data Storage and SSTables
+
+* [Space Utilization Keeps Going Up During Normal Operation](https://docs.scylladb.com/manual/master/troubleshooting/space-up.md)
+* [Dropped (or truncated) Table (or keyspace) and Disk Space is not Reclaimed](https://docs.scylladb.com/manual/master/troubleshooting/drop-table-space-up.md)
+* [SSTable Corruption Problem](https://docs.scylladb.com/manual/master/troubleshooting/sstable-corruption.md)
+* [There Are A Lot Of Single SSTable Compactions That Don’t Compact Anything](https://docs.scylladb.com/manual/master/troubleshooting/pointless-compactions.md)
+* [Compaction Takes Lots of Memory and CPU](https://monitoring.docs.scylladb.com/stable/use-monitoring/advisor/heavyCompaction.html)
+
+More information on [SSTables](https://docs.scylladb.com/manual/master/architecture/sstable/index.md).
+
+
+# index.md
+
+# Installation and Removal
+
+* [Removing ScyllaDB with the “–autoremove” option on Ubuntu breaks system packages](https://docs.scylladb.com/manual/master/troubleshooting/autoremove-ubuntu.md)
+
+
+# index.md
+
+# Data Modeling
+
+* [ScyllaDB Large Partitions Table](https://docs.scylladb.com/manual/master/troubleshooting/large-partition-table.md)
+* [ScyllaDB Large Rows and Cells Tables](https://docs.scylladb.com/manual/master/troubleshooting/large-rows-large-cells-tables.md)
+* [Large Partitions Hunting](https://docs.scylladb.com/manual/master/troubleshooting/debugging-large-partition.md)
+* [Failure to Update the Schema](https://docs.scylladb.com/manual/master/troubleshooting/failed-update-schema.md)
+
+[Data Modeling course](https://university.scylladb.com/courses/data-modeling/) on ScyllaDB University
+
+
+# index.md
+
+# ScyllaDB Startup
+
+* [ScyllaDB Fails to Start Due to Wrong Ownership Problems](https://docs.scylladb.com/manual/master/troubleshooting/change-ownership.md)
+* [ScyllaDB will not Start](https://docs.scylladb.com/manual/master/troubleshooting/scylla-wont-start.md)
+
+
+# index.md
+
+# Errors and Support
+
+* [How to Report a ScyllaDB Problem](https://docs.scylladb.com/manual/master/troubleshooting/report-scylla-problem.md)
+* [Error Messages](https://docs.scylladb.com/manual/master/troubleshooting/error-messages/index.md)
 * [How to Change Log Level in Runtime](https://docs.scylladb.com/manual/master/troubleshooting/log-level.md)
-* For training material and hands-on examples also check out the [Cluster Management Repair and ScyllaDB Manager lesson](https://university.scylladb.com/courses/scylla-operations/lessons/cluster-management-repair-and-scylla-manager/) on ScyllaDB University.
+* [What to Do in the Event of a Core Dump](https://docs.scylladb.com/manual/master/troubleshooting/report-scylla-problem.md#report-scylla-problem-core-dump)
+* [What to Do if You’re Having a Performance Issue](https://docs.scylladb.com/manual/master/troubleshooting/report-scylla-problem.md#report-performance-problem)
+
+Also check out the [Onboarding lesson](https://university.scylladb.com/courses/scylla-operations/lessons/onboarding/topic/onboarding/) on ScyllaDB University
+
+
+# index.md
+
+# Error Messages
+
+
+            <div class="cell my-panel">
+                <div class="panel">
+                    <h5 class="panel_\_title">Error Messages</h5>
+            * [“Linux AIO is not supported by filesystem at /var/lib/scylla/data” during setup](https://docs.scylladb.com/manual/master/troubleshooting/error-messages/kb-fs-not-qualified-aio.md)
+* [“Address already in use” messages](https://docs.scylladb.com/manual/master/troubleshooting/error-messages/address-already-in-use.md)
+* [Schema Mismatch](https://docs.scylladb.com/manual/master/troubleshooting/error-messages/schema-mismatch.md)
+* [Critical disk utilization](https://docs.scylladb.com/manual/master/troubleshooting/error-messages/critical-disk-utilization.md)
+
+</div></div>
+
+
+# index.md
+
+# Cluster and Node
+
+* [Handling Node Failures](https://docs.scylladb.com/manual/master/troubleshooting/handling-node-failures.md)
+* [Failure to Add, Remove, or Replace a Node](https://docs.scylladb.com/manual/master/troubleshooting/failed-add-remove-replace.md)
+* [Failed Decommission Problem](https://docs.scylladb.com/manual/master/troubleshooting/failed-decommission.md)
+* [Cluster Timeouts](https://docs.scylladb.com/manual/master/troubleshooting/timeouts.md)
+* [Node Joined With No Data](https://docs.scylladb.com/manual/master/troubleshooting/node-joined-without-any-data.md)
+* [Nodetool Throws NullPointerException](https://docs.scylladb.com/manual/master/troubleshooting/nodetool-nullpointerexception.md)
+* [Failed Schema Sync](https://docs.scylladb.com/manual/master/troubleshooting/failed-schema-sync.md)
 
 
 # index.md
@@ -485,27 +615,29 @@ Also check out the [Security Features lesson](https://university.scylladb.com/co
 
 # index.md
 
+# Procedures
+
+Procedures to create, out-scale, down-scale, and backup ScyllaDB clusters
+
+* [Cluster management procedures](https://docs.scylladb.com/manual/master/operating-scylla/procedures/cluster-management/index.md)
+* [Backup & Restore procedures](https://docs.scylladb.com/manual/master/operating-scylla/procedures/backup-restore/index.md)
+* [Procedures to change configuration](https://docs.scylladb.com/manual/master/operating-scylla/procedures/config-change/index.md)
+* [Maintenance Procedures](https://docs.scylladb.com/manual/master/operating-scylla/procedures/maintenance/index.md)
+* [Best Practices](https://docs.scylladb.com/manual/master/operating-scylla/procedures/tips/index.md)
+* [Benchmarking ScyllaDB](https://docs.scylladb.com/manual/master/operating-scylla/benchmarking-scylla.md)
+* [Migrate from Cassandra to ScyllaDB](https://docs.scylladb.com/manual/master/operating-scylla/procedures/cassandra-to-scylla-migration-process.md)
+* [How to Change Log Level in Runtime](https://docs.scylladb.com/manual/master/troubleshooting/log-level.md)
+* For training material and hands-on examples also check out the [Cluster Management Repair and ScyllaDB Manager lesson](https://university.scylladb.com/courses/scylla-operations/lessons/cluster-management-repair-and-scylla-manager/) on ScyllaDB University.
+
+
+# index.md
+
 # System Configuration
 
 * [System Configuration Guide](https://docs.scylladb.com/manual/master/getting-started/system-configuration.md)
 * [scylla.yaml](https://docs.scylladb.com/manual/master/operating-scylla/admin.md)
 * [ScyllaDB Snitches](https://docs.scylladb.com/manual/master/operating-scylla/system-configuration/snitch.md)
 * [Configuration Parameters](https://docs.scylladb.com/manual/master/reference/configuration-parameters.md)
-
-
-# index.md
-
-# Backup and Restore Procedures
-
-Procedures to backup and restore your ScyllaDB data safely
-
-* [Backup your Data](https://docs.scylladb.com/manual/master/operating-scylla/procedures/backup-restore/backup.md)
-* [Restore from Backup](https://docs.scylladb.com/manual/master/operating-scylla/procedures/backup-restore/restore.md)
-* [Delete your Backup](https://docs.scylladb.com/manual/master/operating-scylla/procedures/backup-restore/delete-snapshot.md)
-* Also covered in the [Cluster Backup Using ScyllaDB Manager lesson](https://university.scylladb.com/courses/scylla-operations/lessons/scylla-manager-repair-and-tombstones/topic/cluster-backup-using-scylla-manager/) on ScyllaDB University.
-
-#### NOTE
-For cluster-wide backup and restore, see the [ScyllaDB Manager](https://manager.docs.scylladb.com/stable/restore/) documentation.
 
 
 # index.md
@@ -521,26 +653,6 @@ ScyllaDB Maintenance Procedures
 
 # index.md
 
-# ScyllaDB Best Practices
-
-
-            <div class="cell my-panel">
-                <div class="panel">
-                    <h5 class="panel_\_title">ScyllaDB Best Practices</h5>
-            
-Best Practices for running ScyllaDB
-
-* [Best Practices for Running ScyllaDB on Docker](https://docs.scylladb.com/manual/master/operating-scylla/procedures/tips/best-practices-scylla-on-docker.md)
-* [Production Readiness Guidelines](https://docs.scylladb.com/manual/master/operating-scylla/procedures/tips/production-readiness.md)
-* [How to Avoid Node Mismanagement](https://docs.scylladb.com/manual/master/operating-scylla/procedures/tips/avoid-node-mismanagement.md)
-* [Maximizing ScyllaDB Performance](https://docs.scylladb.com/manual/master/operating-scylla/procedures/tips/benchmark-tips.md)
-* [ScyllaDB Monitoring lesson](https://university.scylladb.com/courses/scylla-operations/lessons/scylla-monitoring/) on ScyllaDB University
-
-</div></div>
-
-
-# index.md
-
 # ScyllaDB Configuration Procedures
 
 Procedures to change ScyllaDB Configuration settings.
@@ -551,6 +663,21 @@ Procedures to change ScyllaDB Configuration settings.
 * [Advanced Internode (RPC) Compression](https://docs.scylladb.com/manual/master/operating-scylla/procedures/config-change/advanced-internode-compression.md)
 * [Shared-dictionary compression for SSTables](https://docs.scylladb.com/manual/master/operating-scylla/procedures/config-change/sstable-dictionary-compression.md)
 * [Migrate a Keyspace from Vnodes to Tablets](https://docs.scylladb.com/manual/master/operating-scylla/procedures/config-change/migrate-vnodes-to-tablets.md)
+
+
+# index.md
+
+# Backup and Restore Procedures
+
+Procedures to backup and restore your ScyllaDB data safely
+
+* [Backup your Data](https://docs.scylladb.com/manual/master/operating-scylla/procedures/backup-restore/backup.md)
+* [Restore from Backup](https://docs.scylladb.com/manual/master/operating-scylla/procedures/backup-restore/restore.md)
+* [Delete your Backup](https://docs.scylladb.com/manual/master/operating-scylla/procedures/backup-restore/delete-snapshot.md)
+* Also covered in the [Cluster Backup Using ScyllaDB Manager lesson](https://university.scylladb.com/courses/scylla-operations/lessons/scylla-manager-repair-and-tombstones/topic/cluster-backup-using-scylla-manager/) on ScyllaDB University.
+
+#### NOTE
+For cluster-wide backup and restore, see the [ScyllaDB Manager](https://manager.docs.scylladb.com/stable/restore/) documentation.
 
 
 # index.md
@@ -619,6 +746,26 @@ Procedures for handling failures and practical examples of different scenarios.
 
 # index.md
 
+# ScyllaDB Best Practices
+
+
+            <div class="cell my-panel">
+                <div class="panel">
+                    <h5 class="panel_\_title">ScyllaDB Best Practices</h5>
+            
+Best Practices for running ScyllaDB
+
+* [Best Practices for Running ScyllaDB on Docker](https://docs.scylladb.com/manual/master/operating-scylla/procedures/tips/best-practices-scylla-on-docker.md)
+* [Production Readiness Guidelines](https://docs.scylladb.com/manual/master/operating-scylla/procedures/tips/production-readiness.md)
+* [How to Avoid Node Mismanagement](https://docs.scylladb.com/manual/master/operating-scylla/procedures/tips/avoid-node-mismanagement.md)
+* [Maximizing ScyllaDB Performance](https://docs.scylladb.com/manual/master/operating-scylla/procedures/tips/benchmark-tips.md)
+* [ScyllaDB Monitoring lesson](https://university.scylladb.com/courses/scylla-operations/lessons/scylla-monitoring/) on ScyllaDB University
+
+</div></div>
+
+
+# index.md
+
 # Nodetool tasks
 
 **tasks** - Nodetool supercommand for managing task manager tasks.
@@ -662,82 +809,44 @@ which makes them observable and controllable. Task manager operates per node.
 
 # index.md
 
-# ScyllaDB Anti-Entropy
+# API Reference
 
-ScyllaDB replicates data according to [eventual consistency](https://docs.scylladb.com/manual/master/reference/glossary.md#term-Eventual-Consistency).  This means that, in ScyllaDB, when considering the [CAP Theorem](https://docs.scylladb.com/manual/master/reference/glossary.md#term-CAP-Theorem), availability and partition tolerance are considered a higher priority over consistency. Although ScyllaDB’s tunable consistency allows users to make a tradeoff between availability and consistency,  ScyllaDB’s [consistency level](https://docs.scylladb.com/manual/master/reference/glossary.md#term-Consistency-Level-CL) is tunable per query.
-
-However, over time, there can be a number of reasons for data inconsistencies, including:
-
-1. a down node;
-2. a network partition;
-3. dropped mutations;
-4. process crashes (before a flush);
-5. a replica that cannot write due to being out of resources;
-6. file corruption.
-
-To mitigate [entropy](https://docs.scylladb.com/manual/master/reference/glossary.md#term-Entropy), or data inconsistency, ScyllaDB uses a few different processes.  The goal of ScyllaDB [anti-entropy](https://docs.scylladb.com/manual/master/reference/glossary.md#term-Anti-entropy) - based on that of Apache Cassandra  -  is to compare data on all replicas, synchronize data between all replicas,  and, finally,  ensure each replica has the most recent data.
-
-Anti-entropy measures include *write-time* changes such as [hinted handoff](https://docs.scylladb.com/manual/master/reference/glossary.md#term-Hinted-Handoff), *read-time* changes such as [read repair](https://docs.scylladb.com/manual/master/reference/glossary.md#term-Read-Repair), and finally, periodic maintenance via [repair](https://docs.scylladb.com/manual/master/reference/glossary.md#term-Repair).
-
-* [ScyllaDB Hinted Handoff](https://docs.scylladb.com/manual/master/architecture/anti-entropy/hinted-handoff.md) - High-Level view of ScyllaDB Hinted Handoff
-* [ScyllaDB Read Repair](https://docs.scylladb.com/manual/master/architecture/anti-entropy/read-repair.md) - High-Level view of ScyllaDB Read Repair
-* [ScyllaDB Repair](https://docs.scylladb.com/manual/master/operating-scylla/procedures/maintenance/repair.md) - Description of ScyllaDB Repair
-
-Also learn more in the [Cluster Management, Repair and ScyllaDB Manager lesson](https://university.scylladb.com/courses/scylla-operations/lessons/cluster-management-repair-and-scylla-manager/topic/cluster-management-repair-and-scylla-manager/) on ScyllaDB University.
-
-Copyright
-
-© 2016, The Apache Software Foundation.
-
-Apache®, Apache Cassandra®, Cassandra®, the Apache feather logo and the Apache Cassandra® Eye logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. No endorsement by The Apache Software Foundation is implied by the use of these marks.
+* [Authorization Cache](https://docs.scylladb.com/manual/master/reference/api/authorization-cache.md)
+* [Cache Service](https://docs.scylladb.com/manual/master/reference/api/cache-service.md)
+* [Client Routes](https://docs.scylladb.com/manual/master/reference/api/client-routes.md)
+* [Column Family](https://docs.scylladb.com/manual/master/reference/api/column-family.md)
+* [Commit Log](https://docs.scylladb.com/manual/master/reference/api/commit-log.md)
+* [Compaction Manager](https://docs.scylladb.com/manual/master/reference/api/compaction-manager.md)
+* [Endpoint Snitch Info](https://docs.scylladb.com/manual/master/reference/api/endpoint-snitch-info.md)
+* [Error Injection](https://docs.scylladb.com/manual/master/reference/api/error-injection.md)
+* [Failure Detector](https://docs.scylladb.com/manual/master/reference/api/failure-detector.md)
+* [Gossiper](https://docs.scylladb.com/manual/master/reference/api/gossiper.md)
+* [Hinted Handoff](https://docs.scylladb.com/manual/master/reference/api/hinted-handoff.md)
+* [LSA](https://docs.scylladb.com/manual/master/reference/api/lsa.md)
+* [Messaging Service](https://docs.scylladb.com/manual/master/reference/api/messaging-service.md)
+* [Raft](https://docs.scylladb.com/manual/master/reference/api/raft.md)
+* [Storage Proxy](https://docs.scylladb.com/manual/master/reference/api/storage-proxy.md)
+* [Storage Service](https://docs.scylladb.com/manual/master/reference/api/storage-service.md)
+* [Stream Manager](https://docs.scylladb.com/manual/master/reference/api/stream-manager.md)
+* [System](https://docs.scylladb.com/manual/master/reference/api/system.md)
+* [Task Manager Test](https://docs.scylladb.com/manual/master/reference/api/task-manager-test.md)
+* [Task Manager](https://docs.scylladb.com/manual/master/reference/api/task-manager.md)
+* [Tasks](https://docs.scylladb.com/manual/master/reference/api/tasks.md)
 
 
 # index.md
 
-# ScyllaDB SSTable Format
+# ScyllaDB Alternator
 
-[Sorted Strings Table (SSTable)](https://docs.scylladb.com/manual/master/reference/glossary.md#term-SSTable) is the persistent file format used by ScyllaDB and Apache Cassandra. SSTable is saved as a persistent, ordered, immutable set of files on disk.
-Immutable means SSTables are never modified; they are created by a MemTable flush and are deleted by a compaction.
-The location of ScyllaDB SSTables is specified in scylla.yaml `data_file_directories` parameter (default location: `/var/lib/scylla/data`).
+ScyllaDB Alternator: DynamoDB-compatible API
 
-SSTable 3.x is more efficient and requires less disk space than the SSTable 2.x.
+Project Alternator is an open-source project for an Amazon DynamoDB™-compatible API written in C++. The goal of this project is to deliver an open source alternative to Amazon’s DynamoDB, deployable wherever a user would want: on-premises, on other public clouds like Microsoft Azure or Google Cloud Platform, or still on AWS (for users who wish to take advantage of other aspects of Amazon’s market-leading cloud ecosystem, such as the high-density i3en instances).
 
-For more information on each of the SSTable formats, see below:
+DynamoDB users can keep their same client code unchanged.
 
-* [SSTable 2.x](https://docs.scylladb.com/manual/master/architecture/sstable/sstable2/index.md)
-* [SSTable 3.x](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/index.md)
-* [Parquet SSTables](https://docs.scylladb.com/manual/master/architecture/sstable/sstable-parquet.md)
-
-## SSTable Version Support
-
-| SSTable Version   | ScyllaDB Version   |
-|-------------------|--------------------|
-| 3.x (‘mu’)        | 2027.1 and above   |
-| 3.x (‘mt’)        | 2026.1 and above   |
-| 3.x (‘ms’)        | 2025.4 and above   |
-| 3.x (`me`)        | 2022.2 and above   |
-| 3.x (`md`)        | 2021.1             |
-* The supported formats are `me`, `mt` and `mu`.
-* The `md` format is used only when upgrading from an existing cluster using
-  `md`. The `sstable_format` parameter is ignored if it is set to `md`.
-* The `ms` format has been superseded by `mt`, and is used only when upgrading
-  from an existing cluster using `ms`. If the `sstable_format` parameter is
-  set to `ms`, `mt` files will be written.
-* The `mt` format is not superseded by `mu`. If the `sstable_format`
-  parameter is set to `mt`, `mt` files will be written.
-* If the `sstable_format` parameter is set to `mu`, but the cluster does not
-  support `mu` yet (for example, during a rolling upgrade), `mt` files will
-  be written if the cluster supports `mt`, and `me` files otherwise.
-* Note: The `sstable_format` parameter specifies the SSTable format used for
-  **writes**. The legacy SSTable formats (`ka`, `la`, `mc`) remain
-  supported for reads, which is essential for restoring clusters from existing
-  backups.
-
-## Trie-Based SSTable Index
-
-The `ms`, `mt` and `mu` formats use a *trie-based* SSTable index.
-
-For a detailed description of the trie index format, see [SSTable Trie-Based Index](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-trie-index.md).
+* [ScyllaDB Alternator Documentation](https://docs.scylladb.com/manual/master/alternator/alternator.md)
+* [ScyllaDB Alternator project](https://github.com/scylladb/scylla/tree/master/alternator) - Part of the ScyllaDB project
+* [ScyllaDB Alternator course](https://university.scylladb.com/courses/scylla-alternator/) on ScyllaDB University
 
 
 # index.md
@@ -859,6 +968,86 @@ Copyright
 © 2016, The Apache Software Foundation.
 
 Apache®, Apache Cassandra®, Cassandra®, the Apache feather logo and the Apache Cassandra® Eye logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. No endorsement by The Apache Software Foundation is implied by the use of these marks.
+
+
+# index.md
+
+# ScyllaDB Anti-Entropy
+
+ScyllaDB replicates data according to [eventual consistency](https://docs.scylladb.com/manual/master/reference/glossary.md#term-Eventual-Consistency).  This means that, in ScyllaDB, when considering the [CAP Theorem](https://docs.scylladb.com/manual/master/reference/glossary.md#term-CAP-Theorem), availability and partition tolerance are considered a higher priority over consistency. Although ScyllaDB’s tunable consistency allows users to make a tradeoff between availability and consistency,  ScyllaDB’s [consistency level](https://docs.scylladb.com/manual/master/reference/glossary.md#term-Consistency-Level-CL) is tunable per query.
+
+However, over time, there can be a number of reasons for data inconsistencies, including:
+
+1. a down node;
+2. a network partition;
+3. dropped mutations;
+4. process crashes (before a flush);
+5. a replica that cannot write due to being out of resources;
+6. file corruption.
+
+To mitigate [entropy](https://docs.scylladb.com/manual/master/reference/glossary.md#term-Entropy), or data inconsistency, ScyllaDB uses a few different processes.  The goal of ScyllaDB [anti-entropy](https://docs.scylladb.com/manual/master/reference/glossary.md#term-Anti-entropy) - based on that of Apache Cassandra  -  is to compare data on all replicas, synchronize data between all replicas,  and, finally,  ensure each replica has the most recent data.
+
+Anti-entropy measures include *write-time* changes such as [hinted handoff](https://docs.scylladb.com/manual/master/reference/glossary.md#term-Hinted-Handoff), *read-time* changes such as [read repair](https://docs.scylladb.com/manual/master/reference/glossary.md#term-Read-Repair), and finally, periodic maintenance via [repair](https://docs.scylladb.com/manual/master/reference/glossary.md#term-Repair).
+
+* [ScyllaDB Hinted Handoff](https://docs.scylladb.com/manual/master/architecture/anti-entropy/hinted-handoff.md) - High-Level view of ScyllaDB Hinted Handoff
+* [ScyllaDB Read Repair](https://docs.scylladb.com/manual/master/architecture/anti-entropy/read-repair.md) - High-Level view of ScyllaDB Read Repair
+* [ScyllaDB Repair](https://docs.scylladb.com/manual/master/operating-scylla/procedures/maintenance/repair.md) - Description of ScyllaDB Repair
+
+Also learn more in the [Cluster Management, Repair and ScyllaDB Manager lesson](https://university.scylladb.com/courses/scylla-operations/lessons/cluster-management-repair-and-scylla-manager/topic/cluster-management-repair-and-scylla-manager/) on ScyllaDB University.
+
+Copyright
+
+© 2016, The Apache Software Foundation.
+
+Apache®, Apache Cassandra®, Cassandra®, the Apache feather logo and the Apache Cassandra® Eye logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. No endorsement by The Apache Software Foundation is implied by the use of these marks.
+
+
+# index.md
+
+# ScyllaDB SSTable Format
+
+[Sorted Strings Table (SSTable)](https://docs.scylladb.com/manual/master/reference/glossary.md#term-SSTable) is the persistent file format used by ScyllaDB and Apache Cassandra. SSTable is saved as a persistent, ordered, immutable set of files on disk.
+Immutable means SSTables are never modified; they are created by a MemTable flush and are deleted by a compaction.
+The location of ScyllaDB SSTables is specified in scylla.yaml `data_file_directories` parameter (default location: `/var/lib/scylla/data`).
+
+SSTable 3.x is more efficient and requires less disk space than the SSTable 2.x.
+
+For more information on each of the SSTable formats, see below:
+
+* [SSTable 2.x](https://docs.scylladb.com/manual/master/architecture/sstable/sstable2/index.md)
+* [SSTable 3.x](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/index.md)
+* [Parquet SSTables](https://docs.scylladb.com/manual/master/architecture/sstable/sstable-parquet.md)
+
+## SSTable Version Support
+
+| SSTable Version   | ScyllaDB Version   |
+|-------------------|--------------------|
+| 3.x (‘mu’)        | 2027.1 and above   |
+| 3.x (‘mt’)        | 2026.1 and above   |
+| 3.x (‘ms’)        | 2025.4 and above   |
+| 3.x (`me`)        | 2022.2 and above   |
+| 3.x (`md`)        | 2021.1             |
+* The supported formats are `me`, `mt` and `mu`.
+* The `md` format is used only when upgrading from an existing cluster using
+  `md`. The `sstable_format` parameter is ignored if it is set to `md`.
+* The `ms` format has been superseded by `mt`, and is used only when upgrading
+  from an existing cluster using `ms`. If the `sstable_format` parameter is
+  set to `ms`, `mt` files will be written.
+* The `mt` format is not superseded by `mu`. If the `sstable_format`
+  parameter is set to `mt`, `mt` files will be written.
+* If the `sstable_format` parameter is set to `mu`, but the cluster does not
+  support `mu` yet (for example, during a rolling upgrade), `mt` files will
+  be written if the cluster supports `mt`, and `me` files otherwise.
+* Note: The `sstable_format` parameter specifies the SSTable format used for
+  **writes**. The legacy SSTable formats (`ka`, `la`, `mc`) remain
+  supported for reads, which is essential for restoring clusters from existing
+  backups.
+
+## Trie-Based SSTable Index
+
+The `ms`, `mt` and `mu` formats use a *trie-based* SSTable index.
+
+For a detailed description of the trie index format, see [SSTable Trie-Based Index](https://docs.scylladb.com/manual/master/architecture/sstable/sstable3/sstable-trie-index.md).
 
 
 # index.md
@@ -985,168 +1174,6 @@ Apache®, Apache Cassandra®, Cassandra®, the Apache feather logo and the Apach
 
 # index.md
 
-# Upgrade ScyllaDB
-
-* [ScyllaDB 2026.x to ScyllaDB 2027.1](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x-to-2027.1/index.md)
-* [ScyllaDB 2026.x Patch Upgrades](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md)
-  * [Upgrade Procedure](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#upgrade-procedure)
-  * [Upgrade Steps](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#upgrade-steps)
-    * [Back up the data](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#back-up-the-data)
-    * [Back up the configuration file](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#back-up-the-configuration-file)
-    * [Gracefully stop the node](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#gracefully-stop-the-node)
-    * [Download and install the new release](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#download-and-install-the-new-release)
-    * [Start the node](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#start-the-node)
-    * [Validate](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#validate)
-  * [Rollback Procedure](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#rollback-procedure)
-  * [Rollback Steps](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#rollback-steps)
-    * [Gracefully shutdown ScyllaDB](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#gracefully-shutdown-scylladb)
-    * [Downgrade to the previous release](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#downgrade-to-the-previous-release)
-    * [Restore the configuration file](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#restore-the-configuration-file)
-    * [Start the node](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#id1)
-    * [Validate](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x.y-to-2026.x.z.md#id2)
-* [ScyllaDB Image](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/ami-upgrade.md)
-
-
-# index.md
-
-# Upgrade - ScyllaDB 2026.x to ScyllaDB 2027.1
-
-* [Upgrade from ScyllaDB 2026.x to ScyllaDB 2027.1](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x-to-2027.1/upgrade-guide-from-2026.x-to-2027.1.md)
-* [Metrics Update Between 2026.x and 2027.1](https://docs.scylladb.com/manual/master/upgrade/upgrade-guides/upgrade-guide-from-2026.x-to-2027.1/metric-update-2026.x-to-2027.1.md)
-
-
-# index.md
-
-# Cluster and Node
-
-* [Handling Node Failures](https://docs.scylladb.com/manual/master/troubleshooting/handling-node-failures.md)
-* [Failure to Add, Remove, or Replace a Node](https://docs.scylladb.com/manual/master/troubleshooting/failed-add-remove-replace.md)
-* [Failed Decommission Problem](https://docs.scylladb.com/manual/master/troubleshooting/failed-decommission.md)
-* [Cluster Timeouts](https://docs.scylladb.com/manual/master/troubleshooting/timeouts.md)
-* [Node Joined With No Data](https://docs.scylladb.com/manual/master/troubleshooting/node-joined-without-any-data.md)
-* [Nodetool Throws NullPointerException](https://docs.scylladb.com/manual/master/troubleshooting/nodetool-nullpointerexception.md)
-* [Failed Schema Sync](https://docs.scylladb.com/manual/master/troubleshooting/failed-schema-sync.md)
-
-
-# index.md
-
-# Errors and Support
-
-* [How to Report a ScyllaDB Problem](https://docs.scylladb.com/manual/master/troubleshooting/report-scylla-problem.md)
-* [Error Messages](https://docs.scylladb.com/manual/master/troubleshooting/error-messages/index.md)
-* [How to Change Log Level in Runtime](https://docs.scylladb.com/manual/master/troubleshooting/log-level.md)
-* [What to Do in the Event of a Core Dump](https://docs.scylladb.com/manual/master/troubleshooting/report-scylla-problem.md#report-scylla-problem-core-dump)
-* [What to Do if You’re Having a Performance Issue](https://docs.scylladb.com/manual/master/troubleshooting/report-scylla-problem.md#report-performance-problem)
-
-Also check out the [Onboarding lesson](https://university.scylladb.com/courses/scylla-operations/lessons/onboarding/topic/onboarding/) on ScyllaDB University
-
-
-# index.md
-
-# ScyllaDB Monitor and Manager
-
-
-            <div class="cell my-panel">
-                <div class="panel">
-                    <h5 class="panel_\_title">ScyllaDB Monitor and Manager Issues</h5>
-            </div></div>
-* [Troubleshoot ScyllaDB Monitoring Stack](https://monitoring.docs.scylladb.com/stable/).
-* [Troubleshooting guide for ScyllaDB Manager and ScyllaDB Monitoring integration](https://docs.scylladb.com/manual/master/troubleshooting/manager-monitoring-integration.md)
-* [ScyllaDB Manager is reporting REST API status of healthy nodes as down](https://docs.scylladb.com/manual/master/troubleshooting/reverse-dns-sshd.md)
-
-
-            <div class="cell my-panel">
-                <div class="panel">
-                    <h5 class="panel_\_title">Related lessons on ScyllaDB University</h5>
-            </div></div>
-
-[ScyllaDB Monitoring lesson](https://university.scylladb.com/courses/scylla-operations/lessons/scylla-monitoring/) on ScyllaDB University
-
-[ScyllaDB Manager, Repair and Tombstones lesson](https://university.scylladb.com/courses/scylla-operations/lessons/scylla-manager-repair-and-tombstones/) on ScyllaDB University
-
-
-# index.md
-
-# Error Messages
-
-
-            <div class="cell my-panel">
-                <div class="panel">
-                    <h5 class="panel_\_title">Error Messages</h5>
-            * [“Linux AIO is not supported by filesystem at /var/lib/scylla/data” during setup](https://docs.scylladb.com/manual/master/troubleshooting/error-messages/kb-fs-not-qualified-aio.md)
-* [“Address already in use” messages](https://docs.scylladb.com/manual/master/troubleshooting/error-messages/address-already-in-use.md)
-* [Schema Mismatch](https://docs.scylladb.com/manual/master/troubleshooting/error-messages/schema-mismatch.md)
-* [Critical disk utilization](https://docs.scylladb.com/manual/master/troubleshooting/error-messages/critical-disk-utilization.md)
-
-</div></div>
-
-
-# index.md
-
-# ScyllaDB Startup
-
-* [ScyllaDB Fails to Start Due to Wrong Ownership Problems](https://docs.scylladb.com/manual/master/troubleshooting/change-ownership.md)
-* [ScyllaDB will not Start](https://docs.scylladb.com/manual/master/troubleshooting/scylla-wont-start.md)
-
-
-# index.md
-
-# Installation and Removal
-
-* [Removing ScyllaDB with the “–autoremove” option on Ubuntu breaks system packages](https://docs.scylladb.com/manual/master/troubleshooting/autoremove-ubuntu.md)
-
-
-# index.md
-
-# Data Modeling
-
-* [ScyllaDB Large Partitions Table](https://docs.scylladb.com/manual/master/troubleshooting/large-partition-table.md)
-* [ScyllaDB Large Rows and Cells Tables](https://docs.scylladb.com/manual/master/troubleshooting/large-rows-large-cells-tables.md)
-* [Large Partitions Hunting](https://docs.scylladb.com/manual/master/troubleshooting/debugging-large-partition.md)
-* [Failure to Update the Schema](https://docs.scylladb.com/manual/master/troubleshooting/failed-update-schema.md)
-
-[Data Modeling course](https://university.scylladb.com/courses/data-modeling/) on ScyllaDB University
-
-
-# index.md
-
-# Data Storage and SSTables
-
-* [Space Utilization Keeps Going Up During Normal Operation](https://docs.scylladb.com/manual/master/troubleshooting/space-up.md)
-* [Dropped (or truncated) Table (or keyspace) and Disk Space is not Reclaimed](https://docs.scylladb.com/manual/master/troubleshooting/drop-table-space-up.md)
-* [SSTable Corruption Problem](https://docs.scylladb.com/manual/master/troubleshooting/sstable-corruption.md)
-* [There Are A Lot Of Single SSTable Compactions That Don’t Compact Anything](https://docs.scylladb.com/manual/master/troubleshooting/pointless-compactions.md)
-* [Compaction Takes Lots of Memory and CPU](https://monitoring.docs.scylladb.com/stable/use-monitoring/advisor/heavyCompaction.html)
-
-More information on [SSTables](https://docs.scylladb.com/manual/master/architecture/sstable/index.md).
-
-
-# index.md
-
-# CQL
-
-* [Time Range Queries Do Not Return Some or All of the Data](https://docs.scylladb.com/manual/master/troubleshooting/time-zone.md)
-* [COPY FROM fails - field larger than the field limit](https://docs.scylladb.com/manual/master/troubleshooting/copy-from-failed.md)
-* [CQL active connection table](https://docs.scylladb.com/manual/master/troubleshooting/clients-table.md)
-
-
-# index.md
-
-# ScyllaDB Alternator
-
-ScyllaDB Alternator: DynamoDB-compatible API
-
-Project Alternator is an open-source project for an Amazon DynamoDB™-compatible API written in C++. The goal of this project is to deliver an open source alternative to Amazon’s DynamoDB, deployable wherever a user would want: on-premises, on other public clouds like Microsoft Azure or Google Cloud Platform, or still on AWS (for users who wish to take advantage of other aspects of Amazon’s market-leading cloud ecosystem, such as the high-density i3en instances).
-
-DynamoDB users can keep their same client code unchanged.
-
-* [ScyllaDB Alternator Documentation](https://docs.scylladb.com/manual/master/alternator/alternator.md)
-* [ScyllaDB Alternator project](https://github.com/scylladb/scylla/tree/master/alternator) - Part of the ScyllaDB project
-* [ScyllaDB Alternator course](https://university.scylladb.com/courses/scylla-alternator/) on ScyllaDB University
-
-
-# index.md
-
 # Change Data Capture (CDC)
 
  is a feature that allows you to not only query the current state of a database’s table, but also query the history of all changes made to the table.
@@ -1176,33 +1203,6 @@ DynamoDB users can keep their same client code unchanged.
 * [CDC Source Connector Quickstart](https://docs.scylladb.com/stable/get-started/integrations/scylla-cdc-source-connector-quickstart.html)
 
 </div></div>
-
-
-# index.md
-
-# API Reference
-
-* [Authorization Cache](https://docs.scylladb.com/manual/master/reference/api/authorization-cache.md)
-* [Cache Service](https://docs.scylladb.com/manual/master/reference/api/cache-service.md)
-* [Client Routes](https://docs.scylladb.com/manual/master/reference/api/client-routes.md)
-* [Column Family](https://docs.scylladb.com/manual/master/reference/api/column-family.md)
-* [Commit Log](https://docs.scylladb.com/manual/master/reference/api/commit-log.md)
-* [Compaction Manager](https://docs.scylladb.com/manual/master/reference/api/compaction-manager.md)
-* [Endpoint Snitch Info](https://docs.scylladb.com/manual/master/reference/api/endpoint-snitch-info.md)
-* [Error Injection](https://docs.scylladb.com/manual/master/reference/api/error-injection.md)
-* [Failure Detector](https://docs.scylladb.com/manual/master/reference/api/failure-detector.md)
-* [Gossiper](https://docs.scylladb.com/manual/master/reference/api/gossiper.md)
-* [Hinted Handoff](https://docs.scylladb.com/manual/master/reference/api/hinted-handoff.md)
-* [LSA](https://docs.scylladb.com/manual/master/reference/api/lsa.md)
-* [Messaging Service](https://docs.scylladb.com/manual/master/reference/api/messaging-service.md)
-* [Raft](https://docs.scylladb.com/manual/master/reference/api/raft.md)
-* [Storage Proxy](https://docs.scylladb.com/manual/master/reference/api/storage-proxy.md)
-* [Storage Service](https://docs.scylladb.com/manual/master/reference/api/storage-service.md)
-* [Stream Manager](https://docs.scylladb.com/manual/master/reference/api/stream-manager.md)
-* [System](https://docs.scylladb.com/manual/master/reference/api/system.md)
-* [Task Manager Test](https://docs.scylladb.com/manual/master/reference/api/task-manager-test.md)
-* [Task Manager](https://docs.scylladb.com/manual/master/reference/api/task-manager.md)
-* [Tasks](https://docs.scylladb.com/manual/master/reference/api/tasks.md)
 
 
 # index.md
@@ -27399,6 +27399,11 @@ nodetool help cfstats
 
 # hinted-handoff.md
 
+# Hinted Handoff
+
+
+# hinted-handoff.md
+
 # ScyllaDB Hinted Handoff
 
 A typical write in ScyllaDB works according to the scenarios described in our [Fault Tolerance documentation](https://docs.scylladb.com/manual/master/architecture/architecture-fault-tolerance.md).
@@ -27502,11 +27507,6 @@ Copyright
 © 2016, The Apache Software Foundation.
 
 Apache®, Apache Cassandra®, Cassandra®, the Apache feather logo and the Apache Cassandra® Eye logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. No endorsement by The Apache Software Foundation is implied by the use of these marks.
-
-
-# hinted-handoff.md
-
-# Hinted Handoff
 
 
 # incremental-repair.md
@@ -49726,58 +49726,6 @@ Sets user_task_ttl value to 10 seconds:
 
 # vector-search.md
 
-# Vector Search in ScyllaDB
-
-#### NOTE
-This feature is currently available only in [ScyllaDB Cloud](https://cloud.docs.scylladb.com/).
-
-## What Is Vector Search
-
-Vector Search enables similarity-based queries over high-dimensional data,
-such as text, images, audio, or user behavior. Instead of searching for exact
-matches, it allows applications to find items that are semantically similar to
-a given input.
-
-To do this, Vector Search works on vector embeddings, which are numerical
-representations of data that capture semantic meaning. This enables queries
-such as:
-
-* “Find documents similar to this paragraph”
-* “Find products similar to what the user just viewed”
-* “Find previous tickets related to this support request”
-
-Rather than relying on exact values or keywords, Vector Search returns results
-based on distance or similarity between vectors. This capability is
-increasingly used in modern workloads such as AI-powered search, recommendation
-systems, and retrieval-augmented generation (RAG).
-
-## Why Vector Search Matters
-
-Many applications already rely on ScyllaDB for high throughput, low and
-predictable latency, and large-scale data storage.
-
-Vector Search complements these strengths by enabling new classes of workloads,
-including:
-
-* Semantic search over text or documents
-* Recommendations based on user or item similarity
-* AI and ML applications, including RAG pipelines
-* Anomaly and pattern detection
-
-With Vector Search, ScyllaDB can serve as the similarity search backend for
-AI-driven applications.
-
-## Availability
-
-Vector Search is currently available only in ScyllaDB Cloud, the fully managed
-ScyllaDB service.
-
-👉 For details on using Vector Search, refer to the
-[ScyllaDB Cloud documentation](https://cloud.docs.scylladb.com/stable/vector-search/index.html).
-
-
-# vector-search.md
-
 # Alternator Vector Search
 
 ## Introduction
@@ -50314,6 +50262,58 @@ metrics:
 | `vector_search_returned_items`        | Total number of items actually returned in `SearchResults`, across all `SearchVectors` calls.                                                                                                                                                                                                                                                                                                                 |
 | `vector_search_items_from_vs`         | Total number of nearest-neighbor candidates returned by the vector store itself. Can exceed `vector_search_returned_items` when a `FilterExpression` (a ScyllaDB extension) discards some of them.                                                                                                                                                                                                            |
 | `vector_search_items_from_base_table` | Total number of items read from the base table to serve `SearchVectors` requests. `BaseRead=false` requests never need this - that’s the fast path real DynamoDB always uses - with one known-gap exception: `ProjectionType=ALL`’s default response (see [Projection]()). `BaseRead=true` (a ScyllaDB extension) forces it, at a real latency cost - see `BaseRead` below for the one minor case it doesn’t. |
+
+
+# vector-search.md
+
+# Vector Search in ScyllaDB
+
+#### NOTE
+This feature is currently available only in [ScyllaDB Cloud](https://cloud.docs.scylladb.com/).
+
+## What Is Vector Search
+
+Vector Search enables similarity-based queries over high-dimensional data,
+such as text, images, audio, or user behavior. Instead of searching for exact
+matches, it allows applications to find items that are semantically similar to
+a given input.
+
+To do this, Vector Search works on vector embeddings, which are numerical
+representations of data that capture semantic meaning. This enables queries
+such as:
+
+* “Find documents similar to this paragraph”
+* “Find products similar to what the user just viewed”
+* “Find previous tickets related to this support request”
+
+Rather than relying on exact values or keywords, Vector Search returns results
+based on distance or similarity between vectors. This capability is
+increasingly used in modern workloads such as AI-powered search, recommendation
+systems, and retrieval-augmented generation (RAG).
+
+## Why Vector Search Matters
+
+Many applications already rely on ScyllaDB for high throughput, low and
+predictable latency, and large-scale data storage.
+
+Vector Search complements these strengths by enabling new classes of workloads,
+including:
+
+* Semantic search over text or documents
+* Recommendations based on user or item similarity
+* AI and ML applications, including RAG pipelines
+* Anomaly and pattern detection
+
+With Vector Search, ScyllaDB can serve as the similarity search backend for
+AI-driven applications.
+
+## Availability
+
+Vector Search is currently available only in ScyllaDB Cloud, the fully managed
+ScyllaDB service.
+
+👉 For details on using Vector Search, refer to the
+[ScyllaDB Cloud documentation](https://cloud.docs.scylladb.com/stable/vector-search/index.html).
 
 
 # version.md
